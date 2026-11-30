@@ -1,0 +1,129 @@
+.cta {
+  position: relative;
+  max-width: 1136px;
+  margin: 86px auto;
+  padding: 72px 28px 65px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #214b34;
+  text-align: center;
+}
+
+.routes {
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    ellipse at 105% 100%,
+    transparent 0px,
+    transparent 80px,
+    #b6cf8b0a 81px,
+    #b6cf8b0a 82px,
+    transparent 83px
+  );
+}
+
+.cta .overline {
+  position: relative;
+  justify-content: center;
+  color: #a3bd83;
+  font-size: 7px;
+}
+
+.title {
+  position: relative;
+  margin-top: 25px;
+  color: #e7efd6;
+  font-size: 51px;
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+}
+
+.text {
+  position: relative;
+  margin: 23px 0 26px;
+  color: #a5bd8c;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.footnote {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 24px;
+  color: #9eb684;
+  font-size: 8px;
+}
+
+@media (min-width: 1500px) {
+  .cta {
+    max-width: 1214px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .cta {
+    margin-right: 28px;
+    margin-left: 28px;
+  }
+}
+
+@media (max-width: 800px) {
+  .cta {
+    margin-top: 60px;
+    margin-bottom: 60px;
+    padding-top: 55px;
+    padding-bottom: 50px;
+  }
+
+  .title {
+    font-size: 45px;
+  }
+}
+
+@media (max-width: 580px) {
+  .cta {
+    margin: 51px 22px;
+    padding: 47px 20px 40px;
+    border-radius: 9px;
+  }
+
+  .cta .overline {
+    font-size: 5px;
+    letter-spacing: 1.2px;
+  }
+
+  .title {
+    margin-top: 22px;
+    font-size: 40px;
+    letter-spacing: -1.2px;
+  }
+
+  .text {
+    font-size: 10px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 11px;
+    padding: 0 20px;
+  }
+
+  .actions .button {
+    min-height: 43px;
+    font-size: 10px;
+  }
+
+  .footnote {
+    font-size: 6px;
+  }
+}

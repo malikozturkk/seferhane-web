@@ -1,0 +1,73 @@
+.hero {
+  padding-top: 72px;
+  padding-bottom: 54px;
+  text-align: center;
+}
+
+.hero .overline {
+  justify-content: center;
+}
+
+.title {
+  margin: 23px 0;
+  font-size: 57px;
+  line-height: 1.13;
+  letter-spacing: -2px;
+}
+
+.description {
+  color: #849078;
+  font-size: 12px;
+  line-height: 2;
+}
+
+@media (min-width: 1500px) {
+  .title {
+    font-size: 74px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .title {
+    font-size: 56px;
+    letter-spacing: -2.3px;
+  }
+}
+
+@media (max-width: 800px) {
+  .title {
+    font-size: 65px;
+    letter-spacing: -2.6px;
+  }
+}
+
+@media (max-width: 580px) {
+  .hero {
+    padding-top: 47px;
+    padding-bottom: 36px;
+  }
+
+  .compact {
+    padding-bottom: 40px;
+  }
+
+  .hero .overline {
+    font-size: 5px;
+    letter-spacing: 1.1px;
+  }
+
+  .title {
+    margin: 22px 0;
+    font-size: 39px;
+    line-height: 1.15;
+    letter-spacing: -1.4px;
+  }
+
+  .compact .title {
+    font-size: 38px;
+  }
+
+  .description {
+    font-size: 10px;
+  }
+}

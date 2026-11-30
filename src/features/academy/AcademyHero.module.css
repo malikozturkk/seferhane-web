@@ -1,0 +1,229 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 80px;
+  padding-top: 73px;
+  padding-bottom: 72px;
+}
+
+.title {
+  margin: 24px 0;
+  font-size: 61px;
+}
+
+.lead {
+  color: #8fa07e;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 21px;
+  margin-top: 27px;
+  color: #a2b68c;
+  font-size: 8px;
+}
+
+.stats > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card {
+  position: relative;
+  padding: 37px 33px;
+  overflow: hidden;
+  border: 1px solid #e0e9d0;
+  border-radius: 9px;
+  background: #edf3e3;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  right: -100px;
+  bottom: -100px;
+  width: 200px;
+  height: 200px;
+  border: 30px solid #e3ecd6;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 27px;
+  border: 1px solid #d9e6c7;
+  border-radius: 50%;
+  background: #e4eed6;
+  color: #98b779;
+}
+
+.card .cardOverline {
+  font-size: 6px;
+}
+
+.cardTitle {
+  margin-top: 14px;
+  color: #6e8e53;
+  font-family: var(--font-display);
+  font-size: 33px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+}
+
+.cardText {
+  margin-top: 16px;
+  color: #a1b98a;
+  font-size: 10px;
+}
+
+.cardLink {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 27px;
+  color: #8eae70;
+  font-size: 11px;
+}
+
+@media (min-width: 1500px) {
+  .title {
+    font-size: 74px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    gap: 45px;
+  }
+
+  .title {
+    font-size: 56px;
+    letter-spacing: -2.3px;
+  }
+
+  .card {
+    padding: 30px;
+  }
+
+  .cardTitle {
+    font-size: 29px;
+  }
+
+  .stats {
+    gap: 15px;
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 35px;
+  }
+
+  .title {
+    font-size: 49px;
+    letter-spacing: -1.8px;
+  }
+
+  .lead {
+    font-size: 10px;
+  }
+
+  .card {
+    padding: 27px 24px;
+  }
+
+  .cardTitle {
+    font-size: 26px;
+  }
+
+  .card .cardOverline {
+    font-size: 5px;
+    letter-spacing: 1px;
+  }
+
+  .stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 580px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 33px;
+    padding-top: 43px;
+    padding-bottom: 45px;
+  }
+
+  .title {
+    margin: 22px 0;
+    font-size: 48px;
+    letter-spacing: -1.9px;
+  }
+
+  .lead {
+    font-size: 11px;
+  }
+
+  .stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 23px;
+    font-size: 6px;
+  }
+
+  .stats svg {
+    width: 12px;
+  }
+
+  .card {
+    min-height: 240px;
+    padding: 26px;
+  }
+
+  .badge {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 20px;
+  }
+
+  .badge > svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .card .cardOverline {
+    font-size: 6px;
+  }
+
+  .cardTitle {
+    font-size: 32px;
+  }
+
+  .cardText {
+    margin-top: 14px;
+    font-size: 10px;
+  }
+
+  .cardLink {
+    margin-top: 22px;
+  }
+}

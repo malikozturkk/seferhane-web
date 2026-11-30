@@ -1,0 +1,124 @@
+.sidebar {
+  position: sticky;
+  top: 115px;
+  padding: 24px 21px;
+  border: 1px solid #e1ebd3;
+  border-radius: 8px;
+  background: #f7faf0;
+}
+
+.sidebar .overline {
+  margin-bottom: 20px;
+  font-size: 7px;
+}
+
+.heading {
+  margin-bottom: 20px;
+  color: #b0c29b;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin-bottom: 18px;
+  color: #a1b78b;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.step > span {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #e0ebd1;
+  border-radius: 50%;
+  color: #b5c9a1;
+  font-size: 7px;
+}
+
+.active {
+  color: #749a58;
+}
+
+.active > span {
+  border-color: #cde3b7;
+  background: #e4f0d7;
+  color: #99b97b;
+}
+
+.progress {
+  margin: 24px 0;
+  padding-top: 18px;
+  border-top: 1px solid #e3ecd7;
+}
+
+.progress > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #b2c69e;
+  font-size: 8px;
+}
+
+.progress b {
+  color: #9eba83;
+  font-weight: 400;
+}
+
+.bar {
+  height: 4px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e3edd7;
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  background: #9fbe7e;
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    padding: 20px 15px;
+  }
+
+  .step {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 580px) {
+  .sidebar {
+    position: relative;
+    top: 0;
+    padding: 20px;
+  }
+
+  .sidebar .overline {
+    font-size: 6px;
+  }
+
+  .heading {
+    font-size: 7px;
+  }
+
+  .step {
+    margin-bottom: 15px;
+    font-size: 10px;
+  }
+
+  .progress {
+    margin-bottom: 0;
+  }
+}

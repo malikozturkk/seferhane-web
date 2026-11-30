@@ -1,0 +1,383 @@
+.art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 225px;
+  padding: 32px 24px;
+  overflow: hidden;
+  background: #e8f0dd;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#c8dab235 1px, transparent 1px),
+    linear-gradient(90deg, #c8dab235 1px, transparent 1px);
+  background-size: 25px 25px;
+  mask-image: radial-gradient(ellipse, #000, transparent);
+}
+
+/* Arka plan tonları */
+.tonePlanning {
+  background: #e8f0dd;
+}
+
+.toneOperations {
+  background: #efe9d9;
+}
+
+.toneDocuments {
+  background: #e4edf0;
+}
+
+.toneProfit {
+  background: #e2ecdc;
+}
+
+.toneSettings {
+  background: #f0eadd;
+}
+
+.tonePortal {
+  background: #e4ebee;
+}
+
+/* Planlama kartı */
+.planningCard {
+  position: relative;
+  width: 220px;
+  padding: 15px 12px;
+  border: 1px solid #d5e1c6;
+  border-radius: 6px;
+  background: #fbfdf6;
+  box-shadow: 0 8px 20px #5f783112;
+  transform: rotate(-5deg);
+}
+
+.vehicle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0ba88;
+  font-size: 8px;
+}
+
+.vehicle > span {
+  margin-left: auto;
+  color: #bbcda8;
+  font-size: 6px;
+}
+
+.trip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 13px 0;
+  padding: 14px 10px;
+  border: 1px solid #d8e9c7;
+  border-left: 3px solid #a7c38f;
+  border-radius: 4px;
+  background: #eaf3df;
+  color: #96b77c;
+  font-size: 12px;
+}
+
+.trip > small {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #acc697;
+  font-size: 5px;
+  letter-spacing: 1px;
+}
+
+/* Belge kartı */
+.document {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 160px;
+  padding: 23px 18px;
+  border: 1px solid #d6e4df;
+  border-radius: 5px;
+  background: #fafffb;
+  box-shadow: 0 8px 20px #456b5510;
+  color: #a3bdaf;
+  transform: rotate(6deg);
+}
+
+.document > span {
+  color: #acc4b7;
+  font-size: 5px;
+  letter-spacing: 1px;
+}
+
+.document > strong {
+  color: #87a591;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.document > i {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border: 1px solid #e2eeda;
+  border-radius: 3px;
+  background: #f1f8ec;
+  color: #9dbc9f;
+  font-size: 7px;
+  font-style: normal;
+}
+
+/* Finans kartı */
+.finance {
+  position: relative;
+  width: 210px;
+  padding: 18px;
+  border: 1px solid #d8e4cc;
+  border-radius: 6px;
+  background: #fcfef8;
+  box-shadow: 0 8px 15px #64854b0c;
+  transform: rotate(-3deg);
+}
+
+.finance > span {
+  color: #adc396;
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+
+.finance > strong {
+  display: block;
+  margin-top: 10px;
+  color: #8bad70;
+  font-size: 29px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.finance > div {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 80px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.finance i {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: #bfd5a6;
+}
+
+.finance i:last-child {
+  background: #9abe7d;
+}
+
+/* Telefon */
+.phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 123px;
+  height: 193px;
+  padding: 15px 7px;
+  border: 5px solid #658064;
+  border-radius: 20px;
+  background: #fbfdf7;
+  box-shadow: 0 6px 15px #68774913;
+  color: #b0c696;
+  transform: rotate(7deg);
+}
+
+.phone > span {
+  position: absolute;
+  top: 8px;
+  width: 28px;
+  height: 5px;
+  border-radius: 4px;
+  background: #e2e9d5;
+}
+
+.phone > svg {
+  width: 45px;
+  height: 45px;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 50%;
+  background: #eef6e2;
+}
+
+.phone > strong {
+  margin-top: 8px;
+  color: #9db882;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.phone > p {
+  margin-top: 8px;
+  color: #bfcdad;
+  font-size: 7px;
+}
+
+.phone > i {
+  position: absolute;
+  bottom: 7px;
+  width: 44px;
+  height: 3px;
+  border-radius: 3px;
+  background: #b8cba0;
+}
+
+/* Ekip */
+.team {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  max-width: 215px;
+  padding: 23px 10px;
+}
+
+.team > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-left: -8px;
+  border: 4px solid #f6f4e9;
+  border-radius: 50%;
+  background: #cfdbb7;
+  box-shadow: 0 4px 10px #6b814e10;
+  color: #97ae7b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.team > span:nth-child(2) {
+  background: #e1d6b8;
+  color: #b5a579;
+  transform: translateY(-13px);
+}
+
+.team > span:nth-child(3) {
+  background: #c9d9c9;
+  color: #96b19a;
+}
+
+.team > strong {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  color: #a7b78e;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.team > small {
+  margin-top: 11px;
+  color: #bdc6aa;
+  font-size: 7px;
+}
+
+/* Portal */
+.portal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 210px;
+  padding: 19px;
+  border: 1px solid #d8e3da;
+  border-radius: 6px;
+  background: #fafff9;
+  box-shadow: 0 5px 15px #5b81500d;
+  transform: rotate(-5deg);
+}
+
+.portal .portalSymbol {
+  width: 28px;
+  height: 28px;
+  color: #a7bd9c;
+}
+
+.portal > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #aabf9e;
+  font-size: 7px;
+}
+
+.portal > strong {
+  color: #8eab7d;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Bağlamlar */
+.art.teaser {
+  min-height: 230px;
+}
+
+.art.lesson {
+  min-height: 290px;
+  border: 1px solid #e1ebd3;
+  border-radius: 8px;
+}
+
+.lesson .planningCard {
+  scale: 1.2;
+}
+
+@media (max-width: 800px) {
+  .art.teaser {
+    min-height: 165px;
+    padding: 20px 15px;
+  }
+
+  .teaser .planningCard {
+    width: 190px;
+    margin: -15px;
+    scale: 0.85;
+  }
+}
+
+@media (max-width: 580px) {
+  .art {
+    min-height: 225px;
+    padding: 29px 24px;
+  }
+
+  .art.lesson {
+    min-height: 245px;
+  }
+
+  .art.teaser {
+    min-height: 225px;
+    padding: 20px 9px;
+  }
+
+  .teaser .planningCard {
+    width: 155px;
+    min-width: 155px;
+    margin: 0;
+    scale: 0.8;
+  }
+}

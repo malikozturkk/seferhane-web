@@ -1,0 +1,27 @@
+.overline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7e966e;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  line-height: 1.7;
+}
+
+.dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 5px;
+  border-radius: 50%;
+  background: #92ae79;
+  box-shadow: 0 0 0 4px #e9efdc;
+}
+
+@media (max-width: 580px) {
+  .overline {
+    font-size: 6px;
+    letter-spacing: 1.3px;
+  }
+}

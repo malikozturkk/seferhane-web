@@ -1,0 +1,160 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid #e8ecdf;
+  background: #fbfcf7ed;
+  backdrop-filter: blur(16px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1300px;
+  height: 88px;
+  margin: auto;
+  padding: 0 38px;
+}
+
+.home {
+  display: inline-flex;
+}
+
+.home .brand {
+  font-size: 29px;
+}
+
+.home .symbol {
+  width: 37px;
+  height: 37px;
+}
+
+.links {
+  display: flex;
+  gap: 29px;
+  margin: auto;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #76856d;
+  font-size: 11px;
+}
+
+.link:hover,
+.active {
+  color: #244f33;
+}
+
+.tag {
+  padding: 4px;
+  border-radius: 3px;
+  background: #edf1e2;
+  color: #9dac82;
+  font-size: 6px;
+  letter-spacing: 0.6px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.login {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6e7f61;
+  font-size: 10px;
+}
+
+.menuButton {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .nav {
+    gap: 20px;
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .links {
+    gap: 20px;
+  }
+
+  .actions {
+    gap: 15px;
+  }
+
+  .home .brand {
+    font-size: 25px;
+  }
+
+  .tag {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .nav {
+    height: 76px;
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .links {
+    gap: 17px;
+  }
+
+  .link {
+    font-size: 10px;
+  }
+
+  .contactLink,
+  .login {
+    display: none;
+  }
+
+  .home .brand {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 580px) {
+  .nav {
+    gap: 15px;
+    height: 72px;
+    padding: 0 21px;
+  }
+
+  .links,
+  .actions {
+    display: none;
+  }
+
+  .menuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    color: #739361;
+  }
+
+  .home .brand {
+    gap: 6px;
+    font-size: 27px;
+  }
+
+  .home .symbol {
+    width: 33px;
+    height: 33px;
+  }
+}

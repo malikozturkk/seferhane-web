@@ -1,0 +1,147 @@
+.card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #e1ead4;
+  border-radius: 8px;
+  background: white;
+  text-align: left;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+
+.card:hover {
+  border-color: #bbd29f;
+  box-shadow: 0 6px 20px #5473330d;
+  transform: translateY(-3px);
+}
+
+.artWrap {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  bottom: 13px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid #e2ebd6;
+  border-radius: 3px;
+  background: #fffffff0;
+  color: #a2b98a;
+  font-size: 6px;
+  letter-spacing: 0.6px;
+}
+
+.completed {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  background: #f7fdf0;
+  color: #80a265;
+  font-size: 7px;
+}
+
+.copy {
+  padding: 24px 22px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #a7bb92;
+  font-size: 8px;
+}
+
+.meta > i {
+  width: 2px;
+  height: 2px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: #bdcda9;
+}
+
+.title {
+  min-height: 58px;
+  margin-top: 14px;
+  color: #6f8f58;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.description {
+  min-height: 59px;
+  margin-top: 13px;
+  color: #8fa07e;
+  font-size: 10px;
+  line-height: 1.95;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 23px;
+  padding-top: 17px;
+  border-top: 1px solid #e8efdf;
+  color: #95b17a;
+  font-size: 9px;
+}
+
+@media (max-width: 1100px) {
+  .copy {
+    padding: 22px 17px;
+  }
+
+  .title {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 800px) {
+  .title {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 580px) {
+  .badge {
+    bottom: 14px;
+    left: 17px;
+  }
+
+  .copy {
+    padding: 24px;
+  }
+
+  .meta {
+    font-size: 8px;
+  }
+
+  .title {
+    min-height: 0;
+    font-size: 25px;
+  }
+
+  .description {
+    min-height: 0;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .footer {
+    font-size: 10px;
+  }
+}

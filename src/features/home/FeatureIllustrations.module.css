@@ -1,0 +1,288 @@
+/* Planlama */
+.planning {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  align-items: center;
+  gap: 12px 8px;
+  min-height: inherit;
+  padding: 25px 13px 15px;
+  background-image: linear-gradient(90deg, #e5edda50 1px, transparent 1px);
+  background-size: 36px 100%;
+  font-size: 7px;
+}
+
+.planning > div {
+  display: contents;
+}
+
+.plate {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #97ab83;
+  font-size: 7px;
+}
+
+.trip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 8px;
+  border: 1px solid #d6e4c8;
+  border-left: 3px solid #a3bf88;
+  border-radius: 4px;
+  background: #e8f1df;
+  color: #8ca475;
+  font-size: 7px;
+}
+
+.trip > i {
+  display: block;
+  width: 100%;
+  color: #a8bd92;
+  font-size: 6px;
+  font-style: normal;
+}
+
+/* Belgeler */
+.documents {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 22px 13px 15px;
+}
+
+.document {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ecebdf;
+  color: #b3b18f;
+}
+
+.documentIcon {
+  flex-shrink: 0;
+}
+
+.documentName {
+  flex: 1;
+  color: #a5a583;
+  font-size: 8px;
+}
+
+.documentName > small {
+  display: block;
+  margin-top: 6px;
+  color: #bfc1a8;
+  font-size: 6px;
+}
+
+.status {
+  flex: none;
+  padding: 4px;
+  border-radius: 3px;
+  background: #faf4df;
+  color: #bba772;
+  font-size: 6px;
+}
+
+/* Kârlılık */
+.profit {
+  padding: 15px 13px 0;
+}
+
+.profitLabel {
+  color: #9bb38c;
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+
+.profitValue {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+  color: #6c8f58;
+  font-size: 29px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.profitValue > small {
+  padding: 4px;
+  border-radius: 3px;
+  background: #edf4e7;
+  color: #9fba8c;
+  font-size: 7px;
+  letter-spacing: 0;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  height: 82px;
+  margin-top: 4px;
+  padding: 0 5px;
+  overflow: hidden;
+}
+
+.bars > i {
+  flex: 1;
+  max-height: 80px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(#b1c99d, #dbe6cf);
+}
+
+.bars > i:last-child {
+  background: #83a66a;
+}
+
+@media (max-width: 1100px) {
+  .planning {
+    grid-template-columns: 65px 1fr;
+    gap: 10px 5px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .plate {
+    gap: 3px;
+    font-size: 6px;
+  }
+
+  .plate > svg {
+    width: 12px;
+  }
+
+  .trip {
+    gap: 3px;
+    padding-right: 5px;
+    padding-left: 5px;
+    font-size: 6px;
+  }
+}
+
+@media (max-width: 800px) {
+  .planning {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 7px;
+  }
+
+  .planning > .secondary {
+    display: none;
+  }
+
+  .plate {
+    font-size: 8px;
+  }
+
+  .trip {
+    padding: 15px 7px;
+    font-size: 8px;
+  }
+
+  .documents {
+    padding: 15px 7px;
+  }
+
+  .document {
+    gap: 5px;
+  }
+
+  .documentIcon {
+    width: 15px;
+  }
+
+  .documentName {
+    font-size: 7px;
+  }
+
+  .status {
+    display: none;
+  }
+
+  .profitValue {
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 24px;
+  }
+
+  .bars {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 580px) {
+  .planning {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 13px 10px;
+    padding: 20px 11px;
+  }
+
+  .planning > .secondary {
+    display: contents;
+  }
+
+  .plate {
+    font-size: 8px;
+  }
+
+  .plate > svg {
+    width: 17px;
+  }
+
+  .trip {
+    padding: 12px 8px;
+    font-size: 8px;
+  }
+
+  .documents {
+    gap: 18px;
+    padding: 23px 14px;
+  }
+
+  .document {
+    gap: 10px;
+  }
+
+  .documentIcon {
+    width: 21px;
+  }
+
+  .documentName {
+    font-size: 9px;
+  }
+
+  .documentName > small {
+    font-size: 7px;
+  }
+
+  .status {
+    display: inline;
+    font-size: 6px;
+  }
+
+  .profit {
+    padding: 18px 15px 0;
+  }
+
+  .profitValue {
+    font-size: 31px;
+  }
+
+  .profitValue > small {
+    font-size: 8px;
+  }
+
+  .bars {
+    gap: 9px;
+    height: 85px;
+    margin-top: 12px;
+  }
+}

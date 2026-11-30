@@ -1,0 +1,25 @@
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #173f32;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -1.25px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.symbol {
+  flex-shrink: 0;
+  color: #208165;
+}
+
+.inverse {
+  color: #f4f5e9;
+}
+
+.inverse .symbol {
+  color: #d8ecaa;
+}

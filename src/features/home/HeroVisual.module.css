@@ -1,0 +1,274 @@
+.visual {
+  position: relative;
+  min-width: 0;
+  padding: 53px 0 63px 1px;
+}
+
+.visual::before {
+  content: "";
+  position: absolute;
+  inset: -17px -50px -12px -10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #e3ecce70 10%, #eef3e155 50%, transparent 73%);
+}
+
+.grid {
+  position: absolute;
+  inset: -35px -70px -25px -20px;
+  background-image:
+    linear-gradient(#d7e1c426 1px, transparent 1px),
+    linear-gradient(90deg, #d7e1c426 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse, #000, transparent 70%);
+}
+
+.orbit {
+  position: absolute;
+  top: 0;
+  right: -5px;
+  width: 420px;
+  height: 420px;
+  border: 1px solid #d2dfbc70;
+  border-radius: 50%;
+  transform: rotate(-22deg);
+  pointer-events: none;
+}
+
+.orbit.orbitOuter {
+  top: -45px;
+  right: -50px;
+  width: 510px;
+  height: 510px;
+  border-color: #e3eacc70;
+}
+
+.label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 17px;
+  margin-left: 6px;
+  color: #97ab7e;
+  font-size: 7px;
+  letter-spacing: 1.6px;
+}
+
+.visual .preview {
+  width: 590px;
+  transform: perspective(1800px) rotateY(-6deg) rotateZ(1deg);
+  transform-origin: left center;
+}
+
+.pod {
+  position: absolute;
+  bottom: 23px;
+  left: -27px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 272px;
+  padding: 14px;
+  border: 1px solid #e1e9d5;
+  border-radius: 8px;
+  background: #fffffff5;
+  box-shadow: 0 10px 30px #233e1a10;
+  transform: rotate(-2deg);
+}
+
+.podIcon {
+  display: flex;
+  padding: 9px;
+  border: 1px solid #e5edd8;
+  border-radius: 7px;
+  background: #eff6e5;
+  color: #8eac78;
+}
+
+.podText {
+  flex: 1;
+}
+
+.podText > strong {
+  color: #688457;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.podText > p {
+  margin-top: 6px;
+  color: #a6b595;
+  font-size: 7px;
+}
+
+.podCheck {
+  color: #a4be89;
+}
+
+.stamp {
+  position: absolute;
+  right: -12px;
+  bottom: 29px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a2b28d;
+  font-size: 7px;
+  letter-spacing: 0.3px;
+}
+
+@media (min-width: 1500px) {
+  .visual .preview {
+    width: 630px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .visual {
+    padding-top: 50px;
+    padding-bottom: 60px;
+  }
+
+  .visual .preview {
+    width: 520px;
+  }
+
+  .orbit {
+    top: 40px;
+    width: 360px;
+    height: 360px;
+  }
+
+  .orbit.orbitOuter {
+    top: 0;
+    width: 440px;
+    height: 440px;
+  }
+
+  .stamp {
+    display: none;
+  }
+
+  .pod {
+    bottom: 20px;
+    left: -20px;
+  }
+}
+
+@media (max-width: 800px) {
+  .visual {
+    width: 100%;
+    max-width: 560px;
+    margin: auto;
+    padding: 25px 15px 47px;
+  }
+
+  .visual .preview {
+    width: 100%;
+    transform: rotate(1deg);
+  }
+
+  .label {
+    justify-content: center;
+  }
+
+  .pod {
+    bottom: 6px;
+    left: 0;
+    width: 245px;
+  }
+
+  .podText > strong {
+    font-size: 9px;
+  }
+
+  .podText > p {
+    font-size: 6px;
+  }
+
+  .podIcon {
+    padding: 7px;
+  }
+
+  .orbit {
+    top: 15px;
+    right: 20px;
+    width: 380px;
+    height: 380px;
+  }
+
+  .orbit.orbitOuter {
+    top: -20px;
+    right: -15px;
+    width: 450px;
+    height: 450px;
+  }
+}
+
+@media (max-width: 580px) {
+  .visual {
+    max-width: 380px;
+    padding: 17px 1px 41px;
+  }
+
+  .label {
+    margin-bottom: 12px;
+    font-size: 5px;
+    letter-spacing: 1.3px;
+  }
+
+  .orbit {
+    top: 22px;
+    right: 5px;
+    width: 280px;
+    height: 280px;
+  }
+
+  .orbit.orbitOuter {
+    top: -10px;
+    right: -28px;
+    width: 350px;
+    height: 350px;
+  }
+
+  .grid {
+    inset: -25px;
+  }
+
+  .visual .preview {
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  .pod {
+    bottom: 7px;
+    left: -5px;
+    gap: 8px;
+    width: 214px;
+    padding: 10px;
+    border-radius: 6px;
+  }
+
+  .podIcon {
+    padding: 6px;
+    border-radius: 5px;
+  }
+
+  .podIcon > svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .podText > strong {
+    font-size: 8px;
+  }
+
+  .podText > p {
+    margin-top: 5px;
+    font-size: 5px;
+  }
+
+  .podCheck {
+    width: 13px;
+  }
+}

@@ -1,0 +1,148 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 23px 22px 0;
+  overflow: hidden;
+  border: 1px solid #e0e8d3;
+  border-radius: 9px;
+  background: #f4f7eb;
+  text-align: left;
+  transition:
+    background 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+
+.card:hover {
+  border-color: #b8cda4;
+  box-shadow: 0 8px 20px #3e59200a;
+  transform: translateY(-3px);
+}
+
+.documents {
+  border-color: #e9e4d5;
+  background: #f5f4ed;
+}
+
+.profit {
+  border-color: #dde6da;
+  background: #edf3ed;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 31px;
+  color: #99b083;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid #dce7cf;
+  border-radius: 8px;
+  background: #eef3e4;
+}
+
+.documents .icon {
+  border-color: #e3ddc9;
+  background: #eeece0;
+  color: #b2a17d;
+}
+
+.profit .icon {
+  border-color: #d7e3d0;
+  background: #e5eee2;
+  color: #8bab78;
+}
+
+.card .overline {
+  margin-bottom: 10px;
+  color: #a3b38b;
+  font-size: 7px;
+}
+
+.title {
+  color: #587447;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.text {
+  max-width: 260px;
+  margin-top: 13px;
+  color: #8a987a;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.illustration {
+  width: 100%;
+  min-height: 152px;
+  margin-top: 28px;
+  border: 1px solid #dfe8d2;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: #fbfcf6;
+}
+
+@media (max-width: 1100px) {
+  .card {
+    padding: 22px 17px 0;
+  }
+
+  .title {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 800px) {
+  .card {
+    padding: 20px 13px 0;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .text {
+    min-height: 72px;
+    font-size: 9px;
+  }
+
+  .illustration {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 580px) {
+  .card {
+    padding: 24px 24px 0;
+  }
+
+  .top {
+    margin-bottom: 26px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .text {
+    max-width: 270px;
+    min-height: 0;
+    font-size: 11px;
+    line-height: 1.95;
+  }
+
+  .illustration {
+    min-height: 165px;
+    margin-top: 26px;
+  }
+}

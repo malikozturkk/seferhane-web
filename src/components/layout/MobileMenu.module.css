@@ -1,0 +1,34 @@
+.menu {
+  display: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 0;
+  border-bottom: 1px solid #e7eede;
+  color: #88a771;
+  font-size: 13px;
+  text-align: left;
+}
+
+.demo {
+  margin-top: 20px;
+}
+
+@media (max-width: 580px) {
+  .menu {
+    position: absolute;
+    top: 72px;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 23px 25px;
+    border-bottom: 1px solid #e0e9d5;
+    background: #fbfdf7;
+    box-shadow: 0 15px 20px #3556280a;
+  }
+}

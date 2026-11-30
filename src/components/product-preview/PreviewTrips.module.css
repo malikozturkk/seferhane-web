@@ -1,0 +1,164 @@
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0 8px;
+}
+
+.heading > strong {
+  color: #71865e;
+  font-size: 7px;
+  font-weight: 500;
+}
+
+.heading > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #b0c09b;
+  font-size: 5px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 0;
+  border-top: 1px solid #edf2e5;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 20px;
+  border: 1px solid #e8ecde;
+  border-radius: 3px;
+  background: #f3f5e8;
+  color: #abaf83;
+  font-size: 8px;
+}
+
+.trip {
+  min-width: 100px;
+}
+
+.trip > strong {
+  display: block;
+  color: #7a8d67;
+  font-size: 6px;
+  font-weight: 500;
+}
+
+.trip > small {
+  display: block;
+  margin-top: 3px;
+  color: #b2c09f;
+  font-size: 5px;
+}
+
+.route {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  color: #9cad88;
+  font-size: 6px;
+}
+
+.status {
+  min-width: 36px;
+  padding: 3px 4px;
+  border-radius: 2px;
+  background: #eef6e7;
+  color: #7ea56b;
+  font-size: 5px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.amber {
+  background: #faf5e4;
+  color: #b4a16d;
+}
+
+@media (min-width: 581px) {
+  [data-size="showcase"] .row {
+    padding: 12px 0;
+  }
+
+  [data-size="showcase"] .trip {
+    width: 150px;
+  }
+
+  [data-size="showcase"] .trip > strong {
+    font-size: 9px;
+  }
+
+  [data-size="showcase"] .trip > small {
+    font-size: 7px;
+  }
+
+  [data-size="showcase"] .route {
+    font-size: 9px;
+  }
+
+  [data-size="showcase"] .status {
+    padding: 5px 7px;
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 580px) {
+  .heading {
+    padding-top: 10px;
+    padding-bottom: 6px;
+  }
+
+  .heading > strong {
+    font-size: 5px;
+  }
+
+  .heading > span {
+    font-size: 4px;
+  }
+
+  .row {
+    gap: 4px;
+    padding: 5px 0;
+  }
+
+  .avatar {
+    width: 14px;
+    height: 16px;
+    font-size: 6px;
+  }
+
+  .trip {
+    min-width: 65px;
+  }
+
+  .trip > strong {
+    font-size: 4px;
+  }
+
+  .trip > small {
+    font-size: 3px;
+  }
+
+  .route {
+    gap: 3px;
+    font-size: 4px;
+  }
+
+  .route > svg {
+    width: 6px;
+  }
+
+  .status {
+    min-width: 24px;
+    padding: 2px 3px;
+    font-size: 4px;
+  }
+}

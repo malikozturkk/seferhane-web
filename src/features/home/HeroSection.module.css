@@ -1,0 +1,168 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 45px;
+  padding-top: 77px;
+  padding-bottom: 79px;
+}
+
+.copy {
+  padding: 9px 0 12px;
+}
+
+.title {
+  margin: 25px 0;
+}
+
+.lead {
+  max-width: 405px;
+  color: #849078;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 31px 0 21px;
+}
+
+.assurance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: #9aa78b;
+  font-size: 8px;
+}
+
+.assurance > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.assurance svg {
+  color: #88a571;
+}
+
+@media (min-width: 1500px) {
+  .hero {
+    gap: 65px;
+    padding-top: 95px;
+    padding-bottom: 97px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    gap: 35px;
+    padding-top: 60px;
+    padding-bottom: 65px;
+  }
+
+  .lead {
+    font-size: 12px;
+  }
+
+  .buttons {
+    gap: 5px;
+  }
+
+  .buttons .button {
+    padding-right: 15px;
+    padding-left: 15px;
+    font-size: 10px;
+  }
+
+  .assurance {
+    gap: 10px;
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-top: 53px;
+    padding-bottom: 58px;
+  }
+
+  .copy {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+  }
+
+  .copy .overline {
+    justify-content: center;
+  }
+
+  .lead {
+    max-width: 450px;
+    margin: auto;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .assurance {
+    justify-content: center;
+    gap: 18px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 580px) {
+  .hero {
+    gap: 27px;
+    padding-top: 45px;
+    padding-bottom: 52px;
+  }
+
+  .copy {
+    padding: 0;
+  }
+
+  .title {
+    margin-top: 23px;
+    margin-bottom: 23px;
+  }
+
+  .lead {
+    max-width: 320px;
+    font-size: 11px;
+    line-height: 1.95;
+  }
+
+  .buttons {
+    gap: 4px;
+    margin-top: 26px;
+    margin-bottom: 20px;
+  }
+
+  .buttons .button {
+    gap: 8px;
+    min-height: 44px;
+    padding-right: 13px;
+    padding-left: 13px;
+    font-size: 9px;
+  }
+
+  .buttons .quiet {
+    padding-right: 0;
+    padding-left: 10px;
+  }
+
+  .assurance {
+    gap: 11px;
+    font-size: 6px;
+  }
+
+  .assurance svg {
+    width: 10px;
+  }
+}

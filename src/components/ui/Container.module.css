@@ -1,0 +1,41 @@
+.container {
+  max-width: 1192px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 28px;
+  padding-left: 28px;
+}
+
+.narrow {
+  max-width: 1000px;
+}
+
+.section {
+  padding-top: 96px;
+  padding-bottom: 94px;
+}
+
+@media (min-width: 1500px) {
+  .container:not(.narrow) {
+    max-width: 1270px;
+  }
+}
+
+@media (max-width: 800px) {
+  .section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+}
+
+@media (max-width: 580px) {
+  .container {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .section {
+    padding-top: 58px;
+    padding-bottom: 58px;
+  }
+}

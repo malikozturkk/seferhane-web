@@ -1,0 +1,64 @@
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 27px;
+  padding: 0 10px;
+  border-bottom: 1px solid #edf1e5;
+  background: #fcfdfa;
+  color: #bac5a8;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #dbe4cb;
+}
+
+.dot:nth-child(1) {
+  background: #d5c1a9;
+}
+
+.dot:nth-child(2) {
+  background: #e0d5b0;
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 180px;
+  margin: auto;
+  padding: 3px;
+  border: 1px solid #eaf0df;
+  border-radius: 3px;
+  background: #f2f6ea;
+  font-size: 6px;
+}
+
+@media (max-width: 580px) {
+  .chrome {
+    gap: 3px;
+    height: 21px;
+    padding: 0 7px;
+  }
+
+  .dot {
+    width: 3px;
+    height: 3px;
+  }
+
+  .address {
+    gap: 3px;
+    width: 120px;
+    padding: 2px;
+    font-size: 4px;
+  }
+
+  .address > svg {
+    width: 6px;
+    height: 6px;
+  }
+}

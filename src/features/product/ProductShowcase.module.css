@@ -1,0 +1,79 @@
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding-bottom: 25px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  border-bottom: 1px solid transparent;
+  color: #a5b68b;
+  font-size: 10px;
+}
+
+.active {
+  border-color: #8eaf73;
+  color: #64884a;
+}
+
+.stage {
+  max-width: 830px;
+  margin: auto;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 830px;
+  margin: 20px auto 0;
+}
+
+.footer > span,
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a2b38b;
+  font-size: 9px;
+}
+
+.footer .contact {
+  color: #7f9c65;
+}
+
+@media (max-width: 580px) {
+  .tabs {
+    justify-content: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    overflow: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    gap: 6px;
+    font-size: 8px;
+  }
+
+  .tab > svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 18px;
+  }
+
+  .footer > span,
+  .contact {
+    font-size: 8px;
+  }
+}

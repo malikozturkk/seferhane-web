@@ -1,0 +1,198 @@
+.footer {
+  padding-top: 58px;
+  padding-bottom: 23px;
+  background: #193d2c;
+}
+
+.inner {
+  max-width: 1192px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 0.8fr 1fr;
+  gap: 45px;
+  padding-bottom: 50px;
+}
+
+.about > p {
+  margin-top: 24px;
+  color: #b8caa6;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.about > span {
+  display: block;
+  margin-top: 18px;
+  color: #8da77a;
+  font-size: 9px;
+}
+
+.columnTitle {
+  margin: 9px 0 24px;
+  color: #8caa73;
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 1.7px;
+}
+
+.link {
+  display: block;
+  margin-bottom: 17px;
+  color: #aec298;
+  font-size: 10px;
+  text-align: left;
+}
+
+.link:hover,
+.contactButton:hover {
+  color: #e6f0cd;
+}
+
+.contact > p {
+  color: #a6bd90;
+  font-size: 10px;
+  line-height: 1.95;
+}
+
+.contactButton {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 23px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #718c5f70;
+  color: #d3e4b8;
+  font-size: 12px;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 22px;
+  border-top: 1px solid #73935e30;
+  color: #7d9a69;
+  font-size: 8px;
+}
+
+.locale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.localeDot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #94b676;
+}
+
+.note {
+  margin-top: 18px;
+  color: #6e8c5d;
+  font-size: 7px;
+  line-height: 1.9;
+}
+
+@media (min-width: 1500px) {
+  .inner {
+    max-width: 1270px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .top {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 800px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 60px;
+  }
+
+  .about {
+    grid-row: span 2;
+  }
+
+  .contact {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 580px) {
+  .footer {
+    padding-top: 40px;
+    padding-bottom: 22px;
+  }
+
+  .inner {
+    padding: 0 22px;
+  }
+
+  .top {
+    gap: 33px 25px;
+    padding-bottom: 34px;
+  }
+
+  .about {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-bottom: 2px;
+  }
+
+  .about .brand {
+    font-size: 28px;
+  }
+
+  .about > p {
+    margin-top: 21px;
+    font-size: 15px;
+  }
+
+  .about > span {
+    margin-top: 13px;
+    font-size: 8px;
+  }
+
+  .contact {
+    grid-column: 1 / -1;
+    padding-top: 22px;
+    border-top: 1px solid #73935e30;
+  }
+
+  .columnTitle {
+    margin-top: 3px;
+    margin-bottom: 22px;
+    font-size: 6px;
+    letter-spacing: 1.5px;
+  }
+
+  .contact > p {
+    font-size: 11px;
+  }
+
+  .contactButton {
+    font-size: 13px;
+  }
+
+  .bottom {
+    flex-wrap: wrap;
+    gap: 17px;
+    padding-top: 23px;
+    font-size: 7px;
+  }
+
+  .note {
+    font-size: 6px;
+    line-height: 2;
+  }
+}

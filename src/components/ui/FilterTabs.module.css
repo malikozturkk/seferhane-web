@@ -1,0 +1,47 @@
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 30px;
+  padding-bottom: 4px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #a4b28e;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  background: #f1f5e8;
+  color: #78965a;
+}
+
+.active {
+  border-color: #dce8cd;
+  background: #eef5e4;
+  color: #759556;
+}
+
+@media (max-width: 580px) {
+  .tabs {
+    gap: 3px;
+    margin-right: -22px;
+    margin-bottom: 20px;
+    padding-right: 22px;
+  }
+
+  .tab {
+    padding: 9px 12px;
+    font-size: 9px;
+  }
+}

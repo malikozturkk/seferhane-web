@@ -1,0 +1,13 @@
+.heroAction {
+  margin-top: 27px;
+}
+
+@media (max-width: 580px) {
+  .heroAction {
+    margin-top: 25px;
+  }
+
+  .heroAction > button {
+    font-size: 10px;
+  }
+}

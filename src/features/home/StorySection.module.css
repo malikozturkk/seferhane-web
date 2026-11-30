@@ -1,0 +1,225 @@
+.story {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 82px;
+  padding-top: 5px;
+  padding-bottom: 100px;
+}
+
+.media {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+  border-radius: 11px;
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, #152f1bc2);
+  pointer-events: none;
+}
+
+.image {
+  object-fit: cover;
+  object-position: 45% center;
+  filter: saturate(0.55);
+}
+
+.caption {
+  position: absolute;
+  bottom: 39px;
+  left: 34px;
+  z-index: 2;
+}
+
+.caption > span {
+  color: #d0dec0;
+  font-size: 7px;
+  letter-spacing: 1.8px;
+}
+
+.caption > p {
+  margin-top: 16px;
+  color: #f2f4e5;
+  font-family: var(--font-display);
+  font-size: 33px;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.credit {
+  position: absolute;
+  right: 13px;
+  bottom: 12px;
+  z-index: 2;
+  color: #dbe7ca9c;
+  font-size: 6px;
+}
+
+.title {
+  margin: 17px 0 20px;
+  font-size: 35px;
+}
+
+.lead {
+  margin-bottom: 30px;
+  color: #849078;
+  font-size: 11px;
+  line-height: 1.95;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.stepNumber {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e4ebd6;
+  border-radius: 50%;
+  background: #f1f5e7;
+  color: #9fb58a;
+  font-size: 8px;
+}
+
+.stepTitle {
+  margin-top: 1px;
+  color: #718c5d;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.stepText {
+  margin-top: 8px;
+  color: #93a283;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.link {
+  margin-top: 12px;
+}
+
+@media (max-width: 1100px) {
+  .story {
+    gap: 50px;
+  }
+
+  .media {
+    height: 480px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 800px) {
+  .story {
+    gap: 35px;
+  }
+
+  .media {
+    height: 460px;
+  }
+
+  .caption {
+    bottom: 33px;
+    left: 23px;
+  }
+
+  .caption > p {
+    font-size: 28px;
+  }
+
+  .copy .overline {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .lead {
+    margin-bottom: 22px;
+    font-size: 10px;
+  }
+
+  .step {
+    gap: 11px;
+    margin: 20px 0;
+  }
+
+  .stepTitle {
+    font-size: 11px;
+  }
+
+  .stepText {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 580px) {
+  .story {
+    grid-template-columns: 1fr;
+    gap: 39px;
+    padding-top: 2px;
+    padding-bottom: 55px;
+  }
+
+  .media {
+    height: 390px;
+    border-radius: 9px;
+  }
+
+  .image {
+    object-position: center 46%;
+  }
+
+  .caption {
+    bottom: 32px;
+    left: 26px;
+  }
+
+  .caption > p {
+    font-size: 34px;
+  }
+
+  .title {
+    margin-top: 16px;
+    font-size: 31px;
+  }
+
+  .lead {
+    font-size: 11px;
+  }
+
+  .step {
+    gap: 14px;
+    margin: 24px 0;
+  }
+
+  .stepNumber {
+    width: 31px;
+    height: 31px;
+  }
+
+  .stepTitle {
+    font-size: 12px;
+  }
+
+  .stepText {
+    font-size: 9px;
+  }
+}

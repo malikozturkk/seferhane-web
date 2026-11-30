@@ -1,0 +1,11 @@
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #718b5a;
+  font-size: 11px;
+}
+
+.textLink:hover {
+  color: #285b3b;
+}

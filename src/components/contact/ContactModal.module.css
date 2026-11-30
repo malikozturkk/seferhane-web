@@ -1,0 +1,204 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: #15351d70;
+  backdrop-filter: blur(5px);
+}
+
+.modal {
+  position: relative;
+  width: 490px;
+  max-height: 92vh;
+  padding: 33px;
+  overflow: auto;
+  border: 1px solid #d7e7c9;
+  border-radius: 12px;
+  background: #fbfdf7;
+  box-shadow: 0 20px 100px #193d2330;
+}
+
+.close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  padding: 5px;
+  color: #a3bc8c;
+}
+
+.symbol {
+  width: 41px;
+  height: 41px;
+  margin-bottom: 22px;
+}
+
+.modal .overline {
+  margin-bottom: 14px;
+  color: #a8bf92;
+  font-size: 6px;
+}
+
+.title {
+  color: #789d5e;
+  font-size: 31px;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.lead {
+  margin-top: 16px;
+  color: #a2bb8c;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.form {
+  margin-top: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+  color: #99b580;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #deebd0;
+  border-radius: 5px;
+  background: white;
+  color: #87a66f;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.field input::placeholder {
+  color: #b8cca4;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.submit {
+  margin-top: 6px;
+}
+
+.disclaimer {
+  margin-top: 17px;
+  color: #b0c49b;
+  font-size: 8px;
+  line-height: 1.9;
+}
+
+/* Onay görünümü */
+.confirmation {
+  padding: 20px 0;
+  text-align: center;
+}
+
+.confirmationIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 61px;
+  height: 61px;
+  margin: 0 auto 24px;
+  border: 1px solid #d5e9c2;
+  border-radius: 50%;
+  background: #e8f4da;
+  color: #a2c485;
+}
+
+.confirmation .confirmationOverline {
+  justify-content: center;
+  margin-bottom: 16px;
+  font-size: 7px;
+}
+
+.confirmationText {
+  margin-top: 18px;
+  color: #a6be91;
+  font-size: 12px;
+  line-height: 1.95;
+}
+
+.confirmationText strong {
+  color: #94b27e;
+  font-weight: 500;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin-top: 21px;
+  padding: 16px;
+  border: 1px solid #e0ecd3;
+  border-radius: 6px;
+  background: #f3f9ec;
+  font-size: 11px;
+}
+
+.preview > span {
+  color: #adc398;
+  font-size: 8px;
+}
+
+.preview > strong {
+  font-weight: 500;
+  color: #94b27e;
+}
+
+.confirmationButton {
+  margin-top: 24px;
+}
+
+@media (max-width: 580px) {
+  .modal {
+    max-height: 94vh;
+    padding: 28px 23px;
+  }
+
+  .modal .overline {
+    font-size: 5px;
+    letter-spacing: 1px;
+  }
+
+  .title {
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+
+  .lead {
+    font-size: 11px;
+  }
+
+  .field input,
+  .field select {
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .fieldRow {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .disclaimer {
+    font-size: 7px;
+  }
+}
