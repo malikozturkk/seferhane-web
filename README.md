@@ -22,10 +22,10 @@ Ortam değişkeni (isteğe bağlı):
 | Rota | İçerik |
 | --- | --- |
 | `/` | Ana sayfa |
-| `/urun` | Ürün vitrini ve modül kataloğu |
-| `/akademi` | Akademi: kurulum yolu ve rehber kütüphanesi |
-| `/akademi/[slug]` | Adım adım rehber (statik üretilir) |
-| `/fiyatlandirma` | Paketler, eklentiler ve SSS |
+| `/product` | Ürün vitrini ve modül kataloğu |
+| `/academy` | Akademi: kurulum yolu ve rehber kütüphanesi |
+| `/academy/[slug]` | Adım adım rehber (statik üretilir) |
+| `/pricing` | Paketler, eklentiler ve SSS |
 
 ## Yapı
 

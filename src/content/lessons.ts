@@ -26,7 +26,7 @@ export type Lesson = {
 
 export const lessons: Lesson[] = [
   {
-    slug: "kurulum-sirket",
+    slug: "setup-company",
     title: "Şirketinizi Seferhane’ye taşıyın",
     category: "Kurulum",
     description:
@@ -54,7 +54,7 @@ export const lessons: Lesson[] = [
     tip: "Kurulumda tanımladığınız kategori ve şablonlar, sonradan açacağınız her sefer dosyasını otomatik doldurur; bu adıma ayırdığınız zaman her gün geri döner.",
   },
   {
-    slug: "kurulum-kullanici",
+    slug: "setup-users",
     title: "Kullanıcı ekleyin, rolleri belirleyin",
     category: "Kurulum",
     description:
@@ -82,7 +82,7 @@ export const lessons: Lesson[] = [
     tip: "Az rolle başlayın; ekip alıştıkça yetki genişletmek, baştan geniş verilen yetkiyi daraltmaktan her zaman kolaydır.",
   },
   {
-    slug: "kurulum-arac",
+    slug: "setup-vehicles",
     title: "Araçlarınızı ve şoförlerinizi tanımlayın",
     category: "Kurulum",
     description:
@@ -110,7 +110,7 @@ export const lessons: Lesson[] = [
     tip: "Araç ve şoför tanımlanır tanımlanmaz “yola çıkabilir mi?” ışığı çalışmaya başlar; eksik belge daha ilk atamada kendini gösterir.",
   },
   {
-    slug: "kurulum-veri",
+    slug: "setup-data-import",
     title: "Excel’den verilerinizi aktarın",
     category: "Kurulum",
     description:
@@ -138,7 +138,7 @@ export const lessons: Lesson[] = [
     tip: "İlk denemeyi 5–10 satırlık küçük bir dosyayla yapın; şablona alıştıktan sonra tüm listeyi tek seferde aktarın.",
   },
   {
-    slug: "ilk-sefer",
+    slug: "first-trip",
     title: "İlk seferinizi birlikte planlayalım",
     category: "Operasyon",
     description:
@@ -166,7 +166,7 @@ export const lessons: Lesson[] = [
     tip: "Şoför notuna yükleme kapısını ve yetkili kişiyi eklemek, sahadaki telefon trafiğini azaltır.",
   },
   {
-    slug: "sefer-kapanis",
+    slug: "trip-closing",
     title: "Sefer kapanışını girin: yakıt, km, avans",
     category: "Operasyon",
     description:
@@ -222,7 +222,7 @@ export const lessons: Lesson[] = [
     tip: "Fotoğrafta tarih, teslim alan kişi ve evrak üzerindeki yazılar net görünmelidir; okunmayan fotoğrafı şoförden yeniden isteyin.",
   },
   {
-    slug: "belge-uyum",
+    slug: "document-compliance",
     title: "Süresi dolmadan belgelerinizi yenileyin",
     category: "Belge & uyum",
     description:
@@ -250,7 +250,7 @@ export const lessons: Lesson[] = [
     tip: "Sigorta, muayene, SRC ve psikoteknik belgeleri için 30, 15 ve 7 günlük hatırlatma eşikleri kullanın.",
   },
   {
-    slug: "sefer-kari",
+    slug: "trip-profitability",
     title: "Bir seferin gerçek kârını görün",
     category: "Finans",
     description:
@@ -278,7 +278,7 @@ export const lessons: Lesson[] = [
     tip: "Brüt kâr = gelir − gider. Brüt kâr marjı = brüt kâr / gelir. Bu ekran muhasebe defteri yerine geçmez.",
   },
   {
-    slug: "cari-hesaplar",
+    slug: "customer-accounts",
     title: "Cari hesapları vadesinde takip edin",
     category: "Finans",
     description:
@@ -306,7 +306,7 @@ export const lessons: Lesson[] = [
     tip: "Cari hesaplar operasyonel takip içindir; resmî muhasebe ve fatura kayıtları ERP’nizde kalmaya devam eder.",
   },
   {
-    slug: "arac-maliyet",
+    slug: "vehicle-costs",
     title: "Araç maliyetlerinizi dönem dönem izleyin",
     category: "Finans",
     description:
@@ -334,7 +334,7 @@ export const lessons: Lesson[] = [
     tip: "Aynı masrafı hem sefer kapanışına hem araç maliyetine girmeyin; hangi masrafın hangi ekranda tutulacağını ekipçe baştan kararlaştırın.",
   },
   {
-    slug: "gorev-akis",
+    slug: "task-flows",
     title: "Görevlerle her işi sahiplendirin",
     category: "Yönetim",
     description:
@@ -362,7 +362,7 @@ export const lessons: Lesson[] = [
     tip: "Geciken görevler panoda ve raporlarda görünür; haftalık toplantıya geciken görevler listesiyle başlamak takibi kolaylaştırır.",
   },
   {
-    slug: "raporlar",
+    slug: "reports",
     title: "Raporları görüntüleyin ve paylaşın",
     category: "Yönetim",
     description:
@@ -390,7 +390,7 @@ export const lessons: Lesson[] = [
     tip: "Haftalık yönetim toplantısına sefer kâr özeti ve belge & uyum raporlarıyla girin; iki rapor toplantının yarısını kısaltır.",
   },
   {
-    slug: "portal-kullanim",
+    slug: "customer-portal",
     title: "Müşterinizle aynı sayfada olun",
     category: "Portal",
     description:

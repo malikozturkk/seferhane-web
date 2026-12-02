@@ -71,7 +71,7 @@ export function StorySection() {
             </li>
           ))}
         </ol>
-        <TextLink href={routes.lesson("belge-uyum")} className={styles.link}>
+        <TextLink href={routes.lesson("document-compliance")} className={styles.link}>
           Belge & uyum nasıl çalışır?
           <ArrowRight size={17} />
         </TextLink>

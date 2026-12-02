@@ -1,9 +1,9 @@
 export const routes = {
   home: "/",
-  product: "/urun",
-  academy: "/akademi",
-  pricing: "/fiyatlandirma",
-  lesson: (slug: string) => `/akademi/${slug}`,
+  product: "/product",
+  academy: "/academy",
+  pricing: "/pricing",
+  lesson: (slug: string) => `/academy/${slug}`,
 } as const;
 
 export type NavItem = {

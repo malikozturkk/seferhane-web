@@ -7,13 +7,13 @@ export function generateStaticParams() {
   return lessons.map((lesson) => ({ slug: lesson.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/akademi/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/academy/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const lesson = getLesson(slug);
   return lesson ? { title: lesson.title, description: lesson.description } : {};
 }
 
-export default async function LessonPage({ params }: PageProps<"/akademi/[slug]">) {
+export default async function LessonPage({ params }: PageProps<"/academy/[slug]">) {
   const { slug } = await params;
   const lesson = getLesson(slug);
   if (!lesson) notFound();
