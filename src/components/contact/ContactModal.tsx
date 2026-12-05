@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { ContactConfirmation } from "./ContactConfirmation";
 import { ContactForm } from "./ContactForm";
-import type { DemoRequest } from "./useDemoRequest";
+import { type DemoRequest, submitDemoRequest } from "./useDemoRequest";
 import styles from "./ContactModal.module.css";
 
 type ContactModalProps = {
@@ -15,7 +15,8 @@ type ContactModalProps = {
 };
 
 export function ContactModal({ title, request, onChange, onClose }: ContactModalProps) {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"form" | "sending" | "done">("form");
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
@@ -24,6 +25,18 @@ export function ContactModal({ title, request, onChange, onClose }: ContactModal
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [onClose]);
+
+  const handleSubmit = async () => {
+    setStatus("sending");
+    setError(null);
+    const result = await submitDemoRequest(request);
+    if (result.ok) {
+      setStatus("done");
+    } else {
+      setError(result.message);
+      setStatus("form");
+    }
+  };
 
   return (
     <div className={styles.overlay} onClick={onClose}>
@@ -37,14 +50,16 @@ export function ContactModal({ title, request, onChange, onClose }: ContactModal
         <button type="button" className={styles.close} aria-label="Kapat" onClick={onClose}>
           <X size={21} />
         </button>
-        {submitted ? (
+        {status === "done" ? (
           <ContactConfirmation request={request} onClose={onClose} />
         ) : (
           <ContactForm
             title={title}
             request={request}
             onChange={onChange}
-            onSubmit={() => setSubmitted(true)}
+            onSubmit={handleSubmit}
+            submitting={status === "sending"}
+            error={error}
           />
         )}
       </section>

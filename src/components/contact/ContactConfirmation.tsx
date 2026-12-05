@@ -12,31 +12,34 @@ type ContactConfirmationProps = {
 };
 
 export function ContactConfirmation({ request, onClose }: ContactConfirmationProps) {
+  const firstName = request.name.trim().split(" ")[0] || "";
   return (
     <div className={styles.confirmation}>
       <span className={styles.confirmationIcon}>
         <Check size={28} />
       </span>
-      <Overline className={styles.confirmationOverline}>TALEP ÖNİZLEMESİ</Overline>
+      <Overline className={styles.confirmationOverline}>TALEBİNİZ ALINDI</Overline>
       <h2 className={styles.title}>
-        Tanışmaya hazırız,
-        <br />
-        {request.name.split(" ")[0]}.
+        Teşekkürler{firstName ? "," : "."}
+        {firstName && (
+          <>
+            <br />
+            {firstName}.
+          </>
+        )}
       </h2>
       <p className={styles.confirmationText}>
-        <strong>{request.company}</strong> için {request.fleet.toLocaleLowerCase("tr")} ölçeğinde bir
-        demo talebi hazırladınız. Ekibimiz sizinle iletişime geçer, operasyonunuzu dinler ve şirketinize
-        özel demo hesabınızı hazırlar.
+        <strong>{request.company}</strong> için talebiniz ekibimize ulaştı. En kısa sürede
+        bu numaradan veya e-postanızdan sizinle iletişime geçeceğiz, operasyonunuzu dinleyip
+        şirketinize özel demo hesabınızı hazırlayacağız.
       </p>
       <div className={styles.preview}>
-        <span>İletişim e-postası</span>
+        <span>İletişim bilgileriniz</span>
         <strong>{request.email}</strong>
+        <strong>{request.phone}</strong>
       </div>
-      <p className={styles.disclaimer}>
-        Bu bir tasarım önizlemesidir. Talebiniz gönderilmedi ve bilgileriniz saklanmadı.
-      </p>
       <Button className={styles.confirmationButton} onClick={onClose}>
-        Anladım, teşekkürler
+        Harika, teşekkürler
         <Check size={16} />
       </Button>
     </div>

@@ -12,9 +12,11 @@ type ContactFormProps = {
   request: DemoRequest;
   onChange: <K extends keyof DemoRequest>(key: K, value: DemoRequest[K]) => void;
   onSubmit: () => void;
+  submitting: boolean;
+  error: string | null;
 };
 
-export function ContactForm({ title, request, onChange, onSubmit }: ContactFormProps) {
+export function ContactForm({ title, request, onChange, onSubmit, submitting, error }: ContactFormProps) {
   return (
     <>
       <BrandSymbol className={styles.symbol} />
@@ -27,7 +29,7 @@ export function ContactForm({ title, request, onChange, onSubmit }: ContactFormP
         className={styles.form}
         onSubmit={(event) => {
           event.preventDefault();
-          onSubmit();
+          if (!submitting) onSubmit();
         }}
       >
         <label className={styles.field}>
@@ -50,6 +52,17 @@ export function ContactForm({ title, request, onChange, onSubmit }: ContactFormP
             value={request.email}
             onChange={(event) => onChange("email", event.target.value)}
             placeholder="adiniz@sirketiniz.com"
+          />
+        </label>
+        <label className={styles.field}>
+          Telefon numaranız
+          <input
+            required
+            type="tel"
+            autoComplete="tel"
+            value={request.phone}
+            onChange={(event) => onChange("phone", event.target.value)}
+            placeholder="0 (5xx) xxx xx xx"
           />
         </label>
         <div className={styles.fieldRow}>
@@ -75,12 +88,17 @@ export function ContactForm({ title, request, onChange, onSubmit }: ContactFormP
             </select>
           </label>
         </div>
-        <Button type="submit" block className={styles.submit}>
-          Demo talebini önizle
-          <ArrowRight size={16} />
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
+        <Button type="submit" block className={styles.submit} disabled={submitting}>
+          {submitting ? "Gönderiliyor…" : "Demo talebi gönder"}
+          {!submitting && <ArrowRight size={16} />}
         </Button>
         <p className={styles.disclaimer}>
-          Bu prototipte form gönderilmez ve kişisel bilgileriniz kalıcı olarak saklanmaz.
+          Bilgileriniz yalnızca sizinle iletişime geçmek için kullanılır.
         </p>
       </form>
     </>
