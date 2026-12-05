@@ -9,6 +9,8 @@ type ContainerProps = {
   /** Standart bölüm dikey boşluğunu uygular. */
   section?: boolean;
   size?: "default" | "narrow";
+  /** Anchor hedefi (ör. footer bağlantıları için). */
+  id?: string;
 };
 
 export function Container({
@@ -17,9 +19,11 @@ export function Container({
   className,
   section = false,
   size = "default",
+  id,
 }: ContainerProps) {
   return (
     <Component
+      id={id}
       className={cx(
         styles.container,
         size === "narrow" && styles.narrow,

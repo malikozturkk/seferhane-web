@@ -12,16 +12,15 @@ const footerColumns = [
     title: "ÜRÜN",
     links: [
       { label: "Tüm özellikler", href: routes.product },
-      { label: "Sefer planlama", href: routes.product },
-      { label: "Sefer kapanışı & WhatsApp akışı", href: routes.product },
-      { label: "Müşteri portalı", href: routes.product },
+      { label: "Modüller", href: `${routes.product}#moduller` },
+      { label: "Canlı önizleme", href: `${routes.product}#onizleme` },
+      { label: "Fiyatlandırma", href: routes.pricing },
     ],
   },
   {
     title: "KAYNAKLAR",
     links: [
       { label: "Seferhane Akademi", href: routes.academy },
-      { label: "Fiyatlandırma", href: routes.pricing },
       { label: "Kurulum rehberi", href: routes.lesson(firstLesson.slug) },
     ],
   },

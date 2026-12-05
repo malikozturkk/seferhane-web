@@ -79,7 +79,7 @@ export const previewVariants: Record<PreviewVariant, VariantContent> = {
 export const previewDocuments: PreviewDocument[] = [
   { name: "Trafik sigortası", owner: "34 HZN 614", status: "5 gün kaldı", tone: "warning" },
   { name: "SRC 4 belgesi", owner: "Galip Erdoğan", status: "15 gün kaldı", tone: "warning" },
-  { name: "Taşıma sözleşmesi", owner: "Arçelik A.Ş.", status: "Geçerli", tone: "valid" },
+  { name: "Taşıma sözleşmesi", owner: "Anadolu Beyaz Eşya A.Ş.", status: "Geçerli", tone: "valid" },
 ];
 
 export type PreviewTrip = {
@@ -91,9 +91,9 @@ export type PreviewTrip = {
 };
 
 export const previewTrips: PreviewTrip[] = [
-  { number: "0842", customer: "Arçelik A.Ş.", from: "İstanbul", to: "Ankara", status: "Yolda" },
-  { number: "0841", customer: "Hayat Kimya", from: "Kocaeli", to: "İzmir", status: "Yüklemede" },
-  { number: "0840", customer: "Şişecam", from: "Bursa", to: "Gaziantep", status: "Planlandı" },
+  { number: "0842", customer: "Anadolu Beyaz Eşya A.Ş.", from: "İstanbul", to: "Ankara", status: "Yolda" },
+  { number: "0841", customer: "Ege Kimya San.", from: "Kocaeli", to: "İzmir", status: "Yüklemede" },
+  { number: "0840", customer: "Marmara Cam San.", from: "Bursa", to: "Gaziantep", status: "Planlandı" },
 ];
 
 export const chartDays = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];

@@ -47,7 +47,7 @@ export default function ProductPage() {
         </div>
       </PageHero>
       <ProductShowcase contactTitle={CONTACT_TITLE} />
-      <Container as="section" section>
+      <Container as="section" section id="moduller">
         <SectionHeading
           overline="TÜM OPERASYONUNUZ İÇİN"
           title={

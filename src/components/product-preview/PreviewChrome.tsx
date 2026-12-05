@@ -9,7 +9,7 @@ export function PreviewChrome() {
       <span className={styles.dot} />
       <div className={styles.address}>
         <ShieldCheck size={9} />
-        app.seferhane.com
+        demo.seferhane.com
       </div>
       <LayoutDashboard size={11} />
     </div>

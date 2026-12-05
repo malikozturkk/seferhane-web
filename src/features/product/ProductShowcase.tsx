@@ -19,7 +19,7 @@ export function ProductShowcase({ contactTitle }: { contactTitle: string }) {
   const [view, setView] = useState<PreviewVariant>("dashboard");
 
   return (
-    <Container as="section" size="narrow">
+    <Container as="section" size="narrow" id="onizleme">
       <div className={styles.tabs} role="tablist" aria-label="Ürün görünümleri">
         {views.map(({ id, label, icon: Icon }) => (
           <button
