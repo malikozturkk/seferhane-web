@@ -5,7 +5,7 @@ export type BillingCycle = "monthly" | "annual";
 /**
  * Tüm fiyatlar yıllık ödemedeki ay karşılığı olarak (KDV hariç) tanımlanır.
  * Aylık ödeme bunun 1,5 katıdır; böylece yıllık ödeme her kalemde aynı oranda
- * (%33,3) avantajlıdır — paketlerde, eklentilerde ve ek kapasitede.
+ * (%33,3) avantajlıdır — paketlerde ve eklentilerde.
  */
 export const MONTHLY_BILLING_MULTIPLIER = 1.5;
 
@@ -120,12 +120,6 @@ export type PricedItem = {
   annualMonthlyPrice: number;
 };
 
-/** Ek kapasite seçenekleri. */
-export const capacityOptions: PricedItem[] = [
-  { label: "Ek 5 araç", annualMonthlyPrice: 800 },
-  { label: "Ek 3 ofis kullanıcısı", annualMonthlyPrice: 1000 },
-];
-
 /** Başlangıç paketine eklenebilen, Profesyonel pakette dahil olan eklentiler. */
 export const starterAddons: PricedItem[] = [
   { label: "Ticari eklentisi", annualMonthlyPrice: 2500 },
@@ -156,16 +150,16 @@ export const faqs: Faq[] = [
   {
     question: "Paketimi daha sonra büyütebilir miyim?",
     answer:
-      "Evet. Başlangıç paketine Ticari ve Uyum eklentilerini, Profesyonel pakete Dış dünya ve Analitik & otomasyon eklentilerini ekleyebilir; ek araç ve ofis kullanıcısı kapasitesi alabilirsiniz. Eklenti ve kapasite ücretleri, yukarıda seçtiğiniz ödeme dönemine göre gösterilir; yıllık ödemede paketlerle aynı oranda avantajlıdır.",
+      "Evet. Başlangıç paketine Ticari ve Uyum eklentilerini, Profesyonel pakete Dış dünya ve Analitik & otomasyon eklentilerini ekleyebilirsiniz. Daha fazla araç veya ofis kullanıcısı gerektiğinde bir üst pakete geçersiniz. Eklenti ücretleri, yukarıda seçtiğiniz ödeme dönemine göre gösterilir; yıllık ödemede paketlerle aynı oranda avantajlıdır.",
   },
   {
     question: "Kurulum ve veri taşıma dahil mi?",
     answer:
-      "Veri taşıma, şablon kurulumu ve eğitim gereksinimleri şirketinize göre değerlendirilir. Ürün planında tek seferlik kurulum ve veri taşıma bedeli ₺20.000–₺60.000 aralığında öngörülmüştür.",
+      "Veri taşıma, şablon kurulumu ve eğitim gereksinimleri şirketinize göre değerlendirilir. Tek seferlik kurulum ve veri taşıma bedeli, kapsama göre ₺20.000–₺60.000 arasındadır.",
   },
   {
-    question: "Buradaki fiyatlar kesin mi?",
+    question: "Fiyatlara KDV dahil mi?",
     answer:
-      "Bu sayfa ürün planına dayalı bir tasarım önizlemesidir. Fiyatlar örnektir; satışa sunulmadan önce ticari koşullar, kapsam ve güncel ücretler doğrulanmalıdır. Tüm fiyatlar KDV hariç gösterilir.",
+      "Hayır. Sayfadaki tüm fiyatlar KDV hariçtir; faturaya %20 KDV eklenir. Yıllık ödemede yıllık tutar tek faturayla, aylık ödemede her ay faturalandırılır.",
   },
 ];

@@ -84,8 +84,7 @@ export async function SiteFooter() {
           </span>
         </div>
         <p className={styles.note}>
-          Tasarım önizlemesi · Veriler ve fiyatlar ürün planındaki örneklerdir. Demo formu gerçek bir
-          talep göndermez.
+          Demo formu henüz gerçek bir talep göndermez.
         </p>
       </div>
     </footer>

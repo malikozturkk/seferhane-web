@@ -15,8 +15,7 @@ export function PriceGrid() {
       <Container className={styles.note}>
         <ShieldCheck size={15} />
         <span>
-          Tüm paketlerde sınırsız şoför kaydı ve müşteri portalı kullanıcısı. Fiyatlar KDV hariç, örnek
-          ürün planı fiyatlarıdır.
+          Tüm paketlerde sınırsız şoför kaydı ve müşteri portalı kullanıcısı. Fiyatlar KDV hariçtir.
         </span>
       </Container>
     </>

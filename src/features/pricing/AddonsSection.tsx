@@ -1,7 +1,7 @@
-import { Sparkles, Truck } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { capacityOptions, starterAddons } from "@/content/pricing";
+import { starterAddons } from "@/content/pricing";
 import { AddonPicker } from "./AddonPicker";
 import { CapacityStrip } from "./CapacityStrip";
 import { PriceList } from "./PriceList";
@@ -23,14 +23,6 @@ export function AddonsSection() {
         }
       />
       <AddonPicker />
-      <CapacityStrip
-        icon={Truck}
-        title="Daha fazla kapasite mi?"
-        actionLabel="Birlikte hesaplayalım"
-        contactTitle="Kapasite ihtiyacımızı konuşalım"
-      >
-        <PriceList items={capacityOptions} />.
-      </CapacityStrip>
       <CapacityStrip
         icon={Sparkles}
         title="Başlangıç paketini mi kullanıyorsunuz?"
