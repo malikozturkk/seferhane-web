@@ -95,14 +95,31 @@
   outline-offset: 1px;
 }
 
-.field .phone select {
+/* Kapalıyken yalnızca bayrak ve kod görünür; ülke adlı listeyi üstteki saydam select açar. */
+.country {
+  position: relative;
+  display: flex;
   flex: 0 0 auto;
-  width: 92px;
-  border: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-width: 82px;
+  padding: 0 10px 0 13px;
   border-right: 1px solid #deebd0;
-  border-radius: 5px 0 0 5px;
-  background: transparent;
+  color: #87a66f;
+  font-size: 11px;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.field .country select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .field .phone input {
@@ -236,6 +253,10 @@
   .field input,
   .field select {
     padding: 12px;
+    font-size: 12px;
+  }
+
+  .country {
     font-size: 12px;
   }
 

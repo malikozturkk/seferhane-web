@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import {
   DEFAULT_PHONE_COUNTRY,
   formatNational,
@@ -28,22 +29,29 @@ export function PhoneField({ value, onChange, required }: PhoneFieldProps) {
 
   return (
     <div className={styles.phone}>
-      <select
-        aria-label="Ülke kodu"
-        value={country.iso}
-        onChange={(event) => {
-          const next = phoneCountry(event.target.value) ?? country;
-          setChosen(next.iso);
-          onChange(compose(next.dial, national.slice(0, next.max)));
-        }}
-      >
-        {PHONE_COUNTRIES.map((c) => (
-          <option key={c.iso} value={c.iso}>
-            {phoneFlag(c.iso)} +{c.dial} {c.name}
-          </option>
-        ))}
-      </select>
+      <span className={styles.country}>
+        <span aria-hidden="true">
+          {phoneFlag(country.iso)} +{country.dial}
+        </span>
+        <ChevronDown size={12} aria-hidden="true" />
+        <select
+          aria-label="Ülke kodu"
+          value={country.iso}
+          onChange={(event) => {
+            const next = phoneCountry(event.target.value) ?? country;
+            setChosen(next.iso);
+            onChange(compose(next.dial, national.slice(0, next.max)));
+          }}
+        >
+          {PHONE_COUNTRIES.map((c) => (
+            <option key={c.iso} value={c.iso}>
+              {phoneFlag(c.iso)} +{c.dial} {c.name}
+            </option>
+          ))}
+        </select>
+      </span>
       <input
+        aria-label="Telefon numaranız"
         required={required}
         type="tel"
         inputMode="tel"

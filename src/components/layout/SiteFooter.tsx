@@ -82,9 +82,6 @@ export async function SiteFooter() {
             Türkiye için tasarlandı.
           </span>
         </div>
-        <p className={styles.note}>
-          Demo formu henüz gerçek bir talep göndermez.
-        </p>
       </div>
     </footer>
   );

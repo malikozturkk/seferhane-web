@@ -94,13 +94,6 @@
   background: #94b676;
 }
 
-.note {
-  margin-top: 18px;
-  color: #6e8c5d;
-  font-size: 7px;
-  line-height: 1.9;
-}
-
 @media (min-width: 1500px) {
   .inner {
     max-width: 1270px;
@@ -189,10 +182,5 @@
     gap: 17px;
     padding-top: 23px;
     font-size: 7px;
-  }
-
-  .note {
-    font-size: 6px;
-    line-height: 2;
   }
 }
