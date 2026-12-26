@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toE164 } from "@/lib/phone";
 
 export const fleetSizes = ["10 araca kadar", "10–50 araç", "50+ araç"] as const;
 
@@ -35,6 +36,8 @@ export type SubmitResult = { ok: true } | { ok: false; message: string };
 
 /** Sends the demo request to the backend. Never throws; returns a friendly result. */
 export async function submitDemoRequest(request: DemoRequest): Promise<SubmitResult> {
+  if (!toE164(request.phone))
+    return { ok: false, message: "Lütfen telefon numaranızı ülke koduyla birlikte eksiksiz girin." };
   try {
     const response = await fetch(CONTACT_ENDPOINT, {
       method: "POST",
@@ -42,7 +45,7 @@ export async function submitDemoRequest(request: DemoRequest): Promise<SubmitRes
       body: JSON.stringify({
         name: request.name,
         email: request.email,
-        phone: request.phone,
+        phone: toE164(request.phone),
         company: request.company,
         fleetSize: request.fleet,
       }),

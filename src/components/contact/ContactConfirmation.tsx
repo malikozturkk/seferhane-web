@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Overline } from "@/components/ui/Overline";
 import type { DemoRequest } from "./useDemoRequest";
 import styles from "./ContactModal.module.css";
+import { formatPhone } from "@/lib/phone";
 
 type ContactConfirmationProps = {
   request: DemoRequest;
@@ -36,7 +37,7 @@ export function ContactConfirmation({ request, onClose }: ContactConfirmationPro
       <div className={styles.preview}>
         <span>İletişim bilgileriniz</span>
         <strong>{request.email}</strong>
-        <strong>{request.phone}</strong>
+        <strong>{formatPhone(request.phone)}</strong>
       </div>
       <Button className={styles.confirmationButton} onClick={onClose}>
         Harika, teşekkürler

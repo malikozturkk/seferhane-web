@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { BrandSymbol } from "@/components/brand/BrandSymbol";
 import { Button } from "@/components/ui/Button";
 import { Overline } from "@/components/ui/Overline";
+import { PhoneField } from "./PhoneField";
 import { fleetSizes, type DemoRequest } from "./useDemoRequest";
 import styles from "./ContactModal.module.css";
 
@@ -56,14 +57,7 @@ export function ContactForm({ title, request, onChange, onSubmit, submitting, er
         </label>
         <label className={styles.field}>
           Telefon numaranız
-          <input
-            required
-            type="tel"
-            autoComplete="tel"
-            value={request.phone}
-            onChange={(event) => onChange("phone", event.target.value)}
-            placeholder="0 (5xx) xxx xx xx"
-          />
+          <PhoneField required value={request.phone} onChange={(value) => onChange("phone", value)} />
         </label>
         <div className={styles.fieldRow}>
           <label className={styles.field}>

@@ -82,6 +82,41 @@
   font-weight: 400;
 }
 
+.phone {
+  display: flex;
+  min-width: 0;
+  border: 1px solid #deebd0;
+  border-radius: 5px;
+  background: white;
+}
+
+.phone:focus-within {
+  outline: 2px solid #c9ddb6;
+  outline-offset: 1px;
+}
+
+.field .phone select {
+  flex: 0 0 auto;
+  width: 92px;
+  border: 0;
+  border-right: 1px solid #deebd0;
+  border-radius: 5px 0 0 5px;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.field .phone input {
+  flex: 1;
+  border: 0;
+  border-radius: 0 5px 5px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.field .phone select:focus,
+.field .phone input:focus {
+  outline: none;
+}
+
 .field input::placeholder {
   color: #b8cca4;
 }
