@@ -64,8 +64,8 @@ export default function ProductPage() {
       <ProductNote icon={Sparkles} title="Çekirdek pakette hazır gelen güçler.">
         WhatsApp’tan gelen bilgiyle sefer kapanışı (yakıt, km, avans mutabakatı) · Süre kural motoru ve
         30/15/7 gün uyarıları · Atamada uygunluk & çakışma kontrolü · Magic-link ile müşteriden belge
-        toplama ve teklif onayı · Otomatik görev üretimi · Cari hesaplar ve vade uyarıları · Araç bazlı
-        dönemsel maliyetler · Excel/CSV içe-dışa aktarma · Aktivite ve denetim kaydı.
+        toplama · Otomatik görev üretimi · Cari hesaplar ve vade uyarıları · Araç bazlı dönemsel
+        maliyetler ve bakım planı · Excel/CSV içe-dışa aktarma · Aktivite ve denetim kaydı.
       </ProductNote>
       <ProductNote icon={ShieldCheck} title="Ne yaptığımız kadar, ne yapmadığımız da net.">
         Seferhane fatura hazırlığını yapar; fatura kesmez, muhasebe defteri tutmaz. GPS takibi, rota

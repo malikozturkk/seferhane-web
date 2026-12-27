@@ -100,7 +100,7 @@ export const lessons: Lesson[] = [
       },
       {
         title: "Bakım planını kurun",
-        body: "Her araç için kilometre veya tarih bazlı bakım planı tanımlayın. Yaklaşan bakım, uyarı ve görev olarak ilgili kişiye düşer; arıza ve servis kayıtları araç geçmişinde birikir.",
+        body: "Araç maliyetleri sekmesinde her aracın sıradaki bakımını tarih, kilometre veya ikisiyle birden planlayın. Yaklaşan bakım listede öne çıkar, uyarı ve görev olarak ilgili kişiye düşer; bakım yapılınca masrafını ve bir sonraki planı aynı formda girersiniz.",
       },
       {
         title: "Şoförü araca zimmetleyin",
@@ -408,7 +408,7 @@ export const lessons: Lesson[] = [
       },
       {
         title: "Teklifi onaya sunun",
-        body: "Müşteri açık teklifini inceleyip tek tıkla kabul edebilir; kabul edilen teklif operasyon ekibine bildirilir ve sefere dönüştürülmeye hazır hale gelir.",
+        body: "Her teklifin firmanızın bilgileriyle hazırlanan kendi sayfası vardır; bağlantısını WhatsApp veya e-postayla gönderin. Müşteri giriş yapmadan inceler, e-postasına gelen onay koduyla kabul eder veya reddeder; yanıtı size bildirim olarak gelir ve kabul edilen teklif aynı bilgilerle sefere dönüşür.",
       },
       {
         title: "Magic-link ile evrak toplayın",
