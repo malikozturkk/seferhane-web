@@ -30,7 +30,7 @@ export const lessons: Lesson[] = [
     title: "Şirketinizi Seferhane’ye taşıyın",
     category: "Kurulum",
     description:
-      "Şirket bilgilerini, belge kategorilerini ve operasyon şablonlarını tanımlayarak sağlam bir temel kurun.",
+      "Şirket bilgilerinizi, zorunlu belgelerinizi ve bildirim tercihlerinizi tanımlayarak sağlam bir temel kurun.",
     duration: "7 dk",
     art: "settings",
     steps: [
@@ -39,19 +39,19 @@ export const lessons: Lesson[] = [
         body: "Ayarlar & kullanıcılar ekranında şirket unvanını, vergi bilgilerini, adresi ve iletişim bilgilerini tamamlayın. Şubeleriniz ve departmanlarınız, ekiplerin ve kayıtların organizasyonunu belirler.",
       },
       {
-        title: "Belge kategorilerinizi tanımlayın",
-        body: "Ruhsat, trafik sigortası, kasko, muayene, SRC, psikoteknik, ehliyet ve sözleşme gibi kategorileri şirketinize göre düzenleyin. Her kategori için 30, 15 ve 7 günlük hatırlatma eşiklerini belirleyin.",
+        title: "Zorunlu belgelerinizi seçin",
+        body: "Zorunlu belgeler sekmesinde her araçta ve her şoförde bulunması gereken belgeleri yazın: ruhsat, trafik sigortası, muayene, ehliyet, SRC, psikoteknik… Eksik olanlar ayrıca listelenir; süresi yaklaşanlar 30, 15 ve 7 gün kala hatırlatılır.",
       },
       {
-        title: "Operasyon tiplerini ve şablonları seçin",
-        body: "Yurt içi, uluslararası, ADR veya frigo gibi operasyon tiplerini tanımlayın. Tip seçildiğinde zorunlu belge listesi ve görevler her yeni sefer dosyasında otomatik oluşur.",
+        title: "Sefer evraklarınızı belirleyin",
+        body: "Aynı sekmede yurt içi, uluslararası veya ADR gibi her operasyon tipi için sefer dosyasında istenecek belgeleri seçin. Yeni açılan her sefer bu listeyle başlar.",
       },
       {
         title: "Bildirim tercihlerinizi ayarlayın",
-        body: "Belge uyarılarının, görev bildirimlerinin ve günlük operasyon özetinin kimlere gideceğini belirleyin. Doğru bildirim, doğru kişiye sormadan görünürlük sağlar.",
+        body: "Bildirimler sekmesinde belgeler, görevler, teklif yanıtları ve günlük özet gibi konuları tek tek açıp kapatın. Her bildirim, o işi görmeye yetkili kişilere gider.",
       },
     ],
-    tip: "Kurulumda tanımladığınız kategori ve şablonlar, sonradan açacağınız her sefer dosyasını otomatik doldurur; bu adıma ayırdığınız zaman her gün geri döner.",
+    tip: "Kurulumda seçtiğiniz zorunlu belgeler, sonradan açacağınız her sefer dosyasına kendiliğinden gelir; bu adıma ayırdığınız zaman her gün geri döner.",
   },
   {
     slug: "setup-users",
@@ -148,11 +148,11 @@ export const lessons: Lesson[] = [
     steps: [
       {
         title: "Yük talebini açın",
-        body: "Sefer planlama ekranında planlanmamış yükler alanını açın. Müşteriyi, yükleme ve teslimat şehirlerini, tonajı ve planlanan zamanı kontrol edin. Yeni sefer düğmesiyle yeni bir talep de oluşturabilirsiniz.",
+        body: "Sefer planlama ekranındaki Bekleyen yükler alanına bakın. Müşteriyi, yükleme ve teslimat şehirlerini, tonajı ve planlanan zamanı kontrol edin. Yeni gelen talebi aynı alandan ekleyebilirsiniz.",
       },
       {
         title: "Araç ve şoförü eşleştirin",
-        body: "Yükü müsait araç satırına sürükleyin veya yük kartını seçin. Açılan atama ekranında plaka ve şoförü belirleyin. Sistem, belge uygunluğunu ve saat çakışmalarını kontrol eder.",
+        body: "Yükü aracın o günkü sütununa sürükleyin veya Araç ata düğmesine basın. Açılan ekranda tarihleri ve aracı belirleyin. Sistem, belge uygunluğunu, şoförün iznini ve aracın dolu olduğu günleri kontrol eder.",
       },
       {
         title: "Uygunluğu doğrulayın",
@@ -160,7 +160,7 @@ export const lessons: Lesson[] = [
       },
       {
         title: "Şoföre WhatsApp’tan iletin",
-        body: "Atamayı onaylayın. Sefer planlananlar arasına eklenir; sefer bilgisini şoföre WhatsApp’tan iletirsiniz. Operasyon dosyasında araç, şoför, zorunlu belgeler ve görev listesi birlikte görünür.",
+        body: "Atamayı onaylayın; sefer dosyası kendiliğinden açılır. Planı şoförlere ilet penceresinden hazır mesajı kopyalayıp WhatsApp’tan gönderin. Operasyon dosyasında araç, şoför, zorunlu belgeler ve kapanış birlikte görünür.",
       },
     ],
     tip: "Şoför notuna yükleme kapısını ve yetkili kişiyi eklemek, sahadaki telefon trafiğini azaltır.",
@@ -180,18 +180,18 @@ export const lessons: Lesson[] = [
       },
       {
         title: "Yakıt ve kilometreyi girin",
-        body: "Çıkışta ve dönüşte depodaki yakıtı (litre), yolda alınan yakıtı ve yapılan yolu (km) girin. Sistem harcanan yakıtı ve 100 kilometredeki tüketimi otomatik hesaplar; sapma varsa fark edersiniz.",
+        body: "Çıkış ve dönüş kilometresini, çıkışta ve dönüşte depodaki yakıtı (litre) girin. Sistem yapılan yolu, harcanan yakıtı ve 100 kilometredeki tüketimi otomatik hesaplar; dönüş kilometresi aracın kartına da işlenir.",
       },
       {
         title: "Avans ve yol harcamalarını işleyin",
-        body: "Sefer öncesi verilen avansı ve HGS, köprü, yemek, otopark, tamir gibi harcamaları kalem kalem girin. Avans mutabakatı otomatik hesaplanır: şoförden iade mi alınacak, şoföre ödeme mi yapılacak, netleşir.",
+        body: "Sefer öncesi verilen avansı yazın; yakıt, HGS, yemek ve tamir gibi harcamaları seferin gider listesine kalem kalem girin. Şoförün ödediklerini “Şoför ödedi” diye işaretleyin. Avans hesabı otomatik çıkar: şoförden iade mi alınacak, şoföre ödeme mi yapılacak, netleşir.",
       },
       {
         title: "Sevkiyat faturalarını yükleyin",
         body: "Sevkiyat faturalarının PDF’lerini kapanışa ekleyin. Kapanış özeti, sefer bittikten sonra da dosyada görünür ve gerektiğinde düzenlenebilir; tüm kalemler sefer kârına yansır.",
       },
     ],
-    tip: "Kapanışı girilmemiş sefer için pano uyarısı ve görev oluşur; günü kapatmadan önce açık kapanışları tamamlamayı alışkanlık edinin.",
+    tip: "Gideri girilmemiş seferin kârı olduğundan yüksek görünür; fişleri şoför döner dönmez girmeyi alışkanlık edinin.",
   },
   {
     slug: "pod-whatsapp",
@@ -212,11 +212,11 @@ export const lessons: Lesson[] = [
       },
       {
         title: "Fotoğrafı belge olarak yükleyin",
-        body: "Teslimat kanıtı (POD) satırındaki Yükle düğmesiyle WhatsApp’tan kaydettiğiniz fotoğrafı seçin. Belge, sefer dosyasına versiyonlu olarak bağlanır; sayaç 4/4 olduğunda dosya kapanmaya hazırdır.",
+        body: "Teslimat kanıtı (POD) satırındaki Yükle düğmesiyle WhatsApp’tan kaydettiğiniz fotoğrafı seçin. Belge sefer dosyasına bağlanır; zorunlu belgelerin hepsi tamamlandığında dosya kapanmaya hazırdır.",
       },
       {
         title: "Durumu güncelleyin ve dosyayı kapatın",
-        body: "Seferin yolculuğu adımlarından Teslim edildi’yi işaretleyin. Tüm zorunlu belgeler tamamlandığında Dosyayı kapat düğmesi seferi fatura hazırlığına aktarır.",
+        body: "Seferin yolculuğu adımlarından Teslim edildi’yi işaretleyin ve teslim saatini yazın. Tüm zorunlu belgeler tamamlandığında Dosyayı kapat düğmesi seferi fatura hazırlığına aktarır.",
       },
     ],
     tip: "Fotoğrafta tarih, teslim alan kişi ve evrak üzerindeki yazılar net görünmelidir; okunmayan fotoğrafı şoförden yeniden isteyin.",
@@ -264,11 +264,11 @@ export const lessons: Lesson[] = [
       },
       {
         title: "Giderin kaynağını izleyin",
-        body: "Yakıt, şoför masrafı, HGS ve sabit maliyet paylarını ayrı ayrı kontrol edin. Sefer kapanışına girilen harcamalar ve avans buraya otomatik yansır; aynı gideri ikinci kez kaydetmeyin.",
+        body: "Yakıt, HGS, yemek ve diğer tüm harcamalar bu tek listede durur. Şoförün ödedikleri sefer kapanışındaki avans hesabından kendiliğinden düşer; aynı gideri ikinci kez girmeniz gerekmez.",
       },
       {
         title: "Eksik kalemi ekleyin",
-        body: "Gider adı ve pozitif tutarı girip Gider ekle düğmesini kullanın. Toplam gider, brüt kâr ve marj aynı anda güncellenir. Eklenen kalem seferle ilişkili olarak saklanır.",
+        body: "Gider ekle düğmesiyle giderin türünü, tutarını ve tarihini girin. Toplam gider, brüt kâr ve marj aynı anda güncellenir. Yanlış girilen kalemi sonradan düzeltebilirsiniz.",
       },
       {
         title: "Hat ve müşteri bazında karşılaştırın",
@@ -288,7 +288,7 @@ export const lessons: Lesson[] = [
     steps: [
       {
         title: "Cari kaydı açın",
-        body: "Cari hesaplar ekranında cari adını, yönünü (alacak: cari size borçlu; borç: siz cariye borçlusunuz), tutarı, vadeyi ve açıklamayı girin.",
+        body: "Fatura dosyalarınızın alacağı cari hesaba kendiliğinden düşer. Diğerleri için firmayı, yönünü (alacak: firma size borçlu; borç: siz firmaya borçlusunuz), tutarı ve vadeyi girin.",
       },
       {
         title: "Ödemeleri parça parça işleyin",
@@ -300,7 +300,7 @@ export const lessons: Lesson[] = [
       },
       {
         title: "Toplamları okuyun",
-        body: "Ekranın üstünde toplam alacak, toplam borç ve net cari durum görünür. Tamamı ödenen kayıtlar Kapananlar sekmesine taşınır; geçmiş her zaman elinizin altındadır.",
+        body: "Ekranın üstünde toplam alacak, toplam borç ve net cari durum görünür. Firmalar sekmesinde her firmanın bakiyesini ve hesap ekstresini açarsınız. Tamamı ödenen kayıtlar Kapananlar sekmesine taşınır; geçmiş her zaman elinizin altındadır.",
       },
     ],
     tip: "Cari hesaplar operasyonel takip içindir; resmî muhasebe ve fatura kayıtları ERP’nizde kalmaya devam eder.",
@@ -338,21 +338,21 @@ export const lessons: Lesson[] = [
     title: "Görevlerle her işi sahiplendirin",
     category: "Yönetim",
     description:
-      "Görev oluşturun, şablonları kullanın ve otomatik görevlerle hiçbir işin unutulmamasını sağlayın.",
+      "Görev oluşturun, adımlarını yazın ve otomatik görevlerle hiçbir işin unutulmamasını sağlayın.",
     duration: "6 dk",
     art: "documents",
     steps: [
       {
         title: "Görev oluşturun",
-        body: "Başlık, sorumlu, son tarih ve önceliği belirleyin; gerekiyorsa kontrol listesi ve ek dosya ekleyin. Sahipsiz ve tarihsiz görev kaydedilmez; her işin bir sahibi olur.",
+        body: "Başlık, sorumlu, son tarih ve önceliği belirleyin. Sahipsiz ve tarihsiz görev kaydedilmez; her işin bir sahibi olur.",
       },
       {
-        title: "Şablonlardan yararlanın",
-        body: "Yeni araç kaydı, yeni müşteri açılışı veya uluslararası sefer evrak seti gibi şablonlar, tekrarlayan işlerin adımlarını tek tıkla oluşturur.",
+        title: "Adımlarını yazın",
+        body: "Birkaç adımlı işlerde göreve kontrol listesi ekleyin; her satır bir madde olur. Görevi yapan kişi tamamladıkça işaretler, işin neresinde olduğunu sormadan görürsünüz.",
       },
       {
         title: "Görevi kayda bağlayın",
-        body: "Görevi ilgili sefere, araca, belgeye veya hasar dosyasına bağlayın. Bağlı görevler, o kaydın dosyasında birlikte görünür; bağlam hiç kaybolmaz.",
+        body: "Göreve sefer numarasını veya plakayı yazın. Görevi açan kişi tek tıkla sefer dosyasına geçer; bağlam hiç kaybolmaz.",
       },
       {
         title: "Otomatik görevleri izleyin",
@@ -411,11 +411,11 @@ export const lessons: Lesson[] = [
         body: "Her teklifin firmanızın bilgileriyle hazırlanan kendi sayfası vardır; bağlantısını WhatsApp veya e-postayla gönderin. Müşteri giriş yapmadan inceler, e-postasına gelen onay koduyla kabul eder veya reddeder; yanıtı size bildirim olarak gelir ve kabul edilen teklif aynı bilgilerle sefere dönüşür.",
       },
       {
-        title: "Magic-link ile evrak toplayın",
-        body: "Portal kullanmayan müşteriden tek kullanımlık, süreli bir bağlantıyla belge isteyin. Müşteri giriş yapmadan evrakını yükler, ekibiniz onaylar; evrak doğru dosyaya düşer.",
+        title: "Bağlantıyla evrak toplayın",
+        body: "Portal kullanmayan müşteriye süreli bir evrak bağlantısı gönderin. Müşteri giriş yapmadan seferin eksik belgelerini tek tek yükler, ekibiniz onaylar; hepsi tamamlanınca bağlantı kendiliğinden kapanır.",
       },
     ],
-    tip: "Müşteriden eksik belge istemeden önce doğru seferi ve belge türünü seçtiğinizden emin olun.",
+    tip: "Müşteriden belge istemeden önce doğru seferi seçtiğinizden emin olun; bağlantı o seferin tüm eksik belgelerini ister.",
   },
 ];
 

@@ -149,11 +149,11 @@ export const productModules: ProductModule[] = [
   },
   {
     id: "messages",
-    name: "İletişim & duyurular",
+    name: "Duyurular",
     group: "YÖNETİM",
     icon: MessagesSquare,
     phase: "Faz 2",
-    description: "Konuşmalar kaybolmasın, operasyonunuzda kalsın.",
+    description: "Ekibinizin görmesi gerekenler; herkese bildirim olarak gider.",
   },
   {
     id: "reports",
