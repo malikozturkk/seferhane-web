@@ -1,0 +1,59 @@
+.routines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.routines h3 {
+  color: #22402f;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.routines section > p {
+  margin-top: 3px;
+  color: #5d6f59;
+  font-size: 14px;
+}
+
+.routines ul {
+  margin-top: 14px;
+}
+
+.routines li {
+  border-top: 1px solid #dde5d1;
+}
+
+.routines a {
+  display: block;
+  padding: 13px 0;
+}
+
+.routines strong {
+  display: block;
+  color: #1c5f44;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.routines a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.routines a > span {
+  display: block;
+  margin-top: 3px;
+  color: #55684f;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+@media (max-width: 800px) {
+  .routines {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}

@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { Brand } from "@/components/brand/Brand";
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { routes } from "@/config/site";
-import { firstLesson } from "@/content/lessons";
 import styles from "./SiteFooter.module.css";
 
 const footerColumns = [
@@ -21,7 +20,7 @@ const footerColumns = [
     title: "KAYNAKLAR",
     links: [
       { label: "Seferhane Akademi", href: routes.academy },
-      { label: "Kurulum rehberi", href: routes.lesson(firstLesson.slug) },
+      { label: "Kurulum rehberi", href: routes.guide("step-by-step-setup") },
     ],
   },
 ];

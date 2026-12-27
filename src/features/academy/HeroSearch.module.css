@@ -1,0 +1,41 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  max-width: 560px;
+  height: 58px;
+  padding: 0 18px 0 20px;
+  border: 1px solid #d5dfc8;
+  border-radius: 12px;
+  background: #fff;
+  color: #5f7359;
+  box-shadow: 0 10px 30px #49613212;
+  font-size: 16px;
+  text-align: left;
+}
+
+.trigger:hover {
+  border-color: #aac39c;
+  box-shadow: 0 12px 34px #4961321f;
+}
+
+.trigger > span {
+  flex: 1;
+}
+
+.shortcut {
+  padding: 3px 8px;
+  border: 1px solid #dfe6d3;
+  border-radius: 6px;
+  background: #f7f9f2;
+  color: #64745f;
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .shortcut {
+    display: none;
+  }
+}

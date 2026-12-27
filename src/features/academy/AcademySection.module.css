@@ -1,0 +1,37 @@
+.section {
+  padding: 72px 0;
+  scroll-margin-top: 60px;
+}
+
+.tinted {
+  border-top: 1px solid var(--site-line);
+  border-bottom: 1px solid var(--site-line);
+  background: #f3f6ec;
+}
+
+.title {
+  font-size: 34px;
+}
+
+.description {
+  max-width: 640px;
+  margin: 10px 0 32px;
+  color: #4d614c;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (max-width: 580px) {
+  .section {
+    padding: 48px 0;
+  }
+
+  .title {
+    font-size: 27px;
+  }
+
+  .description {
+    margin-bottom: 24px;
+    font-size: 15px;
+  }
+}

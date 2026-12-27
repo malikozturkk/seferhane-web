@@ -1,0 +1,258 @@
+.aside {
+  position: sticky;
+  top: 88px;
+  align-self: start;
+  max-height: calc(100dvh - 88px);
+  padding: 0 14px 40px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d8e0cc transparent;
+}
+
+.searchArea {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 32px 0 14px;
+  background: linear-gradient(var(--site-paper) 86%, transparent);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 42px;
+  padding: 0 10px 0 13px;
+  border: 1px solid #dbe3cf;
+  border-radius: 9px;
+  background: #fff;
+  color: #5f7359;
+  font-size: 14px;
+  text-align: left;
+}
+
+.search:hover {
+  border-color: #b3c8a5;
+}
+
+.search > span {
+  flex: 1;
+}
+
+.search > kbd {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #f1f5ea;
+  color: #64745f;
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.tree > li + li {
+  margin-top: 2px;
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #3a5341;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.category:hover {
+  background: #f0f4e8;
+}
+
+.currentCategory {
+  color: #1f6a4c;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: #7c8f76;
+  transition: transform 0.16s;
+}
+
+.opened {
+  transform: rotate(180deg);
+}
+
+.guides {
+  margin: 2px 0 10px 10px;
+  border-left: 1px solid #e0e7d5;
+}
+
+.guides[hidden] {
+  display: none;
+}
+
+.guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-left: -1px;
+  padding: 7px 10px 7px 14px;
+  border-left: 2px solid transparent;
+  color: #526552;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.guide:hover {
+  color: #1f6a4c;
+}
+
+.guide > svg {
+  flex-shrink: 0;
+  color: #2f8a63;
+}
+
+.currentGuide {
+  border-left-color: #2f8a63;
+  border-radius: 0 8px 8px 0;
+  background: #eaf3e6;
+  color: #17543b;
+  font-weight: 600;
+}
+
+.bar {
+  display: none;
+}
+
+.drawer {
+  width: min(340px, calc(100vw - 48px));
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 auto 0 0;
+  background: #fff;
+  color: var(--site-ink);
+  box-shadow: 0 0 60px #20382a38;
+}
+
+.drawer::backdrop {
+  background: #20382a52;
+}
+
+.drawerPanel {
+  min-height: 100%;
+  padding: 0 14px 40px;
+}
+
+.drawerHead {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  margin-bottom: 8px;
+  padding-left: 10px;
+  border-bottom: 1px solid #edf1e5;
+  background: #fff;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.drawerHead > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: #5f7359;
+}
+
+.drawer .category {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.drawer .guide {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 14.5px;
+}
+
+@media (max-width: 1100px) {
+  .aside {
+    display: none;
+  }
+
+  .bar {
+    position: sticky;
+    z-index: 20;
+    top: 88px;
+    display: flex;
+    gap: 8px;
+    margin: 0 -28px;
+    padding: 9px 28px;
+    border-bottom: 1px solid var(--site-line);
+    background: #fbfcf7f2;
+    backdrop-filter: blur(10px);
+  }
+
+  .barMenu,
+  .barSearch {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    border: 1px solid #dbe3cf;
+    border-radius: 9px;
+    background: #fff;
+    color: #3f5a47;
+  }
+
+  .barMenu {
+    flex: 1;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 13px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .barMenu > span {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .barMenu > svg {
+    flex-shrink: 0;
+  }
+
+  .barSearch {
+    justify-content: center;
+    width: 44px;
+  }
+}
+
+@media (max-width: 800px) {
+  .bar {
+    top: 76px;
+  }
+}
+
+@media (max-width: 580px) {
+  .bar {
+    top: 72px;
+    margin: 0 -22px;
+    padding: 9px 22px;
+  }
+}

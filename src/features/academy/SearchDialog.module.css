@@ -1,0 +1,176 @@
+.dialog {
+  width: min(620px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(620px, calc(100dvh - 48px));
+  margin: 12vh auto auto;
+  overflow: hidden;
+  border: 1px solid #dfe6d3;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--site-ink);
+  box-shadow: 0 30px 80px #20382a33;
+}
+
+.dialog::backdrop {
+  background: #20382a52;
+  backdrop-filter: blur(3px);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px 6px 20px;
+  border-bottom: 1px solid #e9eddf;
+  color: #6f8569;
+}
+
+.field > input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  color: #22382a;
+  font-size: 16px;
+}
+
+/* Odak, pencerenin tek alanında olduğu için çizgiyle gösterilir. */
+.field > input:focus {
+  outline: none;
+}
+
+.field:focus-within {
+  border-bottom-color: #7fb595;
+}
+
+.field > input::placeholder {
+  color: #8a9885;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: #6f8569;
+}
+
+.close:hover {
+  background: #f1f5ea;
+}
+
+.results {
+  overflow-y: auto;
+}
+
+.results:not(:empty) {
+  padding: 8px;
+}
+
+.hit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 12px;
+  border-radius: 9px;
+}
+
+.activeHit {
+  background: #edf4e8;
+}
+
+.hitText {
+  flex: 1;
+  min-width: 0;
+}
+
+.hitText > strong {
+  display: block;
+  color: #24402f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hitText > span {
+  display: block;
+  overflow: hidden;
+  color: #64745f;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.category {
+  flex-shrink: 0;
+  color: #64745f;
+  font-size: 12px;
+}
+
+.enter {
+  flex-shrink: 0;
+  color: #6f8569;
+  visibility: hidden;
+}
+
+.activeHit .enter {
+  visibility: visible;
+}
+
+.empty {
+  padding: 24px 22px 26px;
+  color: #55664f;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.suggestions > span {
+  width: 100%;
+  margin-bottom: 2px;
+  color: #64745f;
+  font-size: 12px;
+}
+
+.suggestions > button {
+  min-height: 34px;
+  padding: 5px 13px;
+  border: 1px solid #dde6d1;
+  border-radius: 17px;
+  color: #3f6249;
+  font-size: 13px;
+}
+
+.suggestions > button:hover {
+  border-color: #b9ceab;
+  background: #f3f7ed;
+}
+
+@media (max-width: 580px) {
+  .dialog {
+    margin-top: 16px;
+    max-height: calc(100dvh - 32px);
+  }
+
+  .category,
+  .enter {
+    display: none;
+  }
+
+  .hitText > span {
+    white-space: normal;
+  }
+}

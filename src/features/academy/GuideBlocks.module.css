@@ -1,0 +1,256 @@
+.blocks {
+  color: #40543f;
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.blocks > * + * {
+  margin-top: 20px;
+}
+
+.blocks > figure,
+.blocks > .phones {
+  margin-top: 26px;
+  margin-bottom: 28px;
+}
+
+.blocks strong {
+  color: #22382a;
+  font-weight: 600;
+}
+
+.blocks a {
+  color: #1c6f4e;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #a8ccb9;
+  text-underline-offset: 3px;
+}
+
+.blocks a:hover {
+  text-decoration-color: currentColor;
+}
+
+.phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Adımlar */
+.steps {
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding-bottom: 16px;
+  counter-increment: step;
+}
+
+.steps > li:last-child {
+  padding-bottom: 0;
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #dfeedd;
+  color: #1c6246;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 0;
+  left: 13.5px;
+  width: 1px;
+  background: #d8e4cf;
+}
+
+/* Görüntüdeki turuncu numaraların açıklaması */
+.legend {
+  counter-reset: mark;
+  display: grid;
+  gap: 12px;
+}
+
+.legend > li {
+  display: flex;
+  gap: 13px;
+  counter-increment: mark;
+}
+
+.legend > li::before {
+  content: counter(mark);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #b9561a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+.list > li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.list > li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7fae8c;
+}
+
+/* İpucu, bilgi, dikkat */
+.callout {
+  display: flex;
+  gap: 13px;
+  padding: 15px 18px;
+  border: 1px solid;
+  border-radius: 11px;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.callout > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.calloutLabel {
+  font-weight: 700;
+}
+
+.tip {
+  border-color: #cfe3cd;
+  background: #eff7ec;
+}
+
+.tip > svg,
+.tip .calloutLabel {
+  color: #1f7350;
+}
+
+.info {
+  border-color: #d3dfeb;
+  background: #f1f6fb;
+}
+
+.info > svg,
+.info .calloutLabel {
+  color: #2f6291;
+}
+
+.warning {
+  border-color: #efd9b8;
+  background: #fdf6ea;
+}
+
+.warning > svg,
+.warning .calloutLabel {
+  color: #96590f;
+}
+
+/* Tablolar */
+.tableScroll {
+  overflow-x: auto;
+  border: 1px solid #dfe6d5;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 12px 16px;
+  vertical-align: top;
+}
+
+.table thead th {
+  background: #f4f7ee;
+  color: #55684f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.table tbody tr {
+  border-top: 1px solid #e9eee1;
+}
+
+.table tbody th {
+  min-width: 140px;
+  color: #22382a;
+  font-weight: 600;
+}
+
+.wide {
+  min-width: 620px;
+}
+
+.wide th:first-child {
+  width: 34%;
+}
+
+@media (max-width: 580px) {
+  .blocks {
+    font-size: 15px;
+  }
+
+  .steps > li {
+    gap: 13px;
+  }
+
+  .callout {
+    padding: 14px 15px;
+  }
+
+  .table th,
+  .table td {
+    padding: 11px 13px;
+  }
+
+  .table tbody th {
+    min-width: 112px;
+  }
+
+  .wide th:first-child {
+    width: 168px;
+  }
+}

@@ -36,8 +36,22 @@
 }
 
 .art {
+  position: relative;
   flex-shrink: 0;
   width: 47%;
+  min-height: 150px;
+  overflow: hidden;
+  border-right: 1px solid #e6ecdb;
+  background: #f5f8f0;
+}
+
+.art > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  max-width: none;
+  height: 118%;
 }
 
 .cardBody {

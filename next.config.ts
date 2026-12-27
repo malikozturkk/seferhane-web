@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-/** Eski Türkçe akademi adresleri → İngilizce karşılıkları (paylaşılmış linkler kırılmasın). */
-const legacyLessonSlugs: [string, string][] = [
+/** Eski Türkçe akademi adresleri → bugünkü rehberler (paylaşılmış linkler kırılmasın). */
+const legacyGuideSlugs: [string, string][] = [
   ["kurulum-sirket", "setup-company"],
   ["kurulum-kullanici", "setup-users"],
   ["kurulum-arac", "setup-vehicles"],
@@ -12,9 +12,10 @@ const legacyLessonSlugs: [string, string][] = [
   ["sefer-kari", "trip-profitability"],
   ["cari-hesaplar", "customer-accounts"],
   ["arac-maliyet", "vehicle-costs"],
-  ["gorev-akis", "task-flows"],
+  ["gorev-akis", "tasks"],
   ["raporlar", "reports"],
   ["portal-kullanim", "customer-portal"],
+  ["pod-whatsapp", "trip-documents"],
 ];
 
 const nextConfig: NextConfig = {
@@ -25,8 +26,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      ...legacyLessonSlugs.map(([from, to]) => ({ source: `/akademi/${from}`, destination: `/academy/${to}`, permanent: true })),
-      { source: "/akademi/pod-whatsapp", destination: "/academy/pod-whatsapp", permanent: true },
+      ...legacyGuideSlugs.map(([from, to]) => ({ source: `/akademi/${from}`, destination: `/academy/${to}`, permanent: true })),
+      { source: "/academy/pod-whatsapp", destination: "/academy/trip-documents", permanent: true },
+      { source: "/academy/task-flows", destination: "/academy/tasks", permanent: true },
       { source: "/akademi", destination: "/academy", permanent: true },
       { source: "/urun", destination: "/product", permanent: true },
       { source: "/fiyatlandirma", destination: "/pricing", permanent: true },

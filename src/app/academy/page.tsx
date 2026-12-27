@@ -1,34 +1,49 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getGuide, setupStages } from "@/content/academy";
 import { AcademyHelp } from "@/features/academy/AcademyHelp";
 import { AcademyHero } from "@/features/academy/AcademyHero";
-import { LessonLibrary } from "@/features/academy/LessonLibrary";
+import { AcademySection } from "@/features/academy/AcademySection";
+import { CategoryGrid } from "@/features/academy/CategoryGrid";
+import { Routines } from "@/features/academy/Routines";
 import { SetupPath } from "@/features/academy/SetupPath";
 
 export const metadata: Metadata = {
-  title: "Akademi",
+  title: "Akademi · Kullanım rehberi",
+  description:
+    "Seferhane panelinin adım adım kullanım rehberi: kurulum, sefer, belge, filo, müşteri, fatura ve raporlar; gerçek ekran görüntüleriyle.",
 };
+
+const stages = setupStages.map(({ title, description, slugs }) => ({
+  title,
+  description,
+  guides: slugs.flatMap((slug) => {
+    const guide = getGuide(slug);
+    return guide ? { slug, title: guide.title } : [];
+  }),
+}));
 
 export default function AcademyPage() {
   return (
     <>
       <AcademyHero />
-      <Container as="section" section>
-        <SectionHeading
-          overline="KURULUM YOLU"
-          title={
-            <>
-              Sıfırdan canlıya,
-              <br />
-              dört adımda.
-            </>
-          }
-          description="Seferhane’yi yeni satın alan bir şirket için sıralı kurulum rehberleri: şirket ayarları, kullanıcılar, araç & şoför tanımları ve veri aktarımı."
-        />
-        <SetupPath />
-      </Container>
-      <LessonLibrary />
+      <AcademySection
+        id="kurulum"
+        title="Sıfırdan başlıyorsanız bu sırayı izleyin"
+        description="Dört aşamanın sonunda paneliniz kurulmuş, ilk seferiniz faturaya hazır olur. Bitirdiğiniz rehberi “Tamamladım” diye işaretleyin, kaldığınız yerden devam edin."
+      >
+        <SetupPath stages={stages} />
+      </AcademySection>
+      <AcademySection
+        id="rehberler"
+        tinted
+        title="Bütün rehberler"
+        description="Modüller, paneldeki menü sırasıyla kategorilere ayrıldı."
+      >
+        <CategoryGrid />
+      </AcademySection>
+      <AcademySection title="Ne zaman, neye bakmalı?" description="Kurulum bittikten sonra en sık dönülen rehberler.">
+        <Routines />
+      </AcademySection>
       <AcademyHelp />
     </>
   );

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routes, siteConfig } from "@/config/site";
-import { lessons } from "@/content/lessons";
+import { guides } from "@/content/academy";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     routes.product,
     routes.academy,
     routes.pricing,
-    ...lessons.map((lesson) => routes.lesson(lesson.slug)),
+    ...guides.map((guide) => routes.guide(guide.slug)),
   ];
 
   return paths.map((path) => ({

@@ -1,0 +1,28 @@
+.guides {
+  display: grid;
+  grid-template-columns: 262px minmax(0, 840px) 200px;
+  gap: 0 44px;
+  justify-content: space-between;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+@media (max-width: 1320px) {
+  .guides {
+    grid-template-columns: 250px minmax(0, 1fr);
+    justify-content: start;
+  }
+}
+
+@media (max-width: 1100px) {
+  .guides {
+    display: block;
+  }
+}
+
+@media (max-width: 580px) {
+  .guides {
+    padding: 0 22px;
+  }
+}

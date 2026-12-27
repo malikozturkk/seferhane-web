@@ -1,27 +1,21 @@
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, LifeBuoy } from "lucide-react";
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { Container } from "@/components/ui/Container";
-import { textLinkClassName } from "@/components/ui/TextLink";
+import { buttonClassName } from "@/components/ui/buttonStyles";
 import styles from "./AcademyHelp.module.css";
 
 export function AcademyHelp() {
   return (
     <Container className={styles.help}>
       <span className={styles.icon}>
-        <BookOpen size={25} />
+        <LifeBuoy size={24} aria-hidden="true" />
       </span>
       <div className={styles.copy}>
-        <h3>Okuyun, sonra demo hesabınızda uygulayın.</h3>
-        <p>
-          Bize ulaşın; ekibimiz şirketinize özel bir demo hesabı hazırlasın. Rehberleri kendi
-          verinizle, güvenle deneyin.
-        </p>
+        <h2>Aradığınızı bulamadınız mı?</h2>
+        <p>Nerede takıldığınızı yazın; ekibimiz kurulumu ve ilk seferi sizinle birlikte tamamlasın.</p>
       </div>
-      <ContactTrigger
-        title="Demo hesabınızı birlikte planlayalım"
-        className={textLinkClassName(styles.link)}
-      >
-        Demo hesabı isteyin
+      <ContactTrigger title="Size nasıl yardımcı olalım?" className={buttonClassName({ variant: "outline" })}>
+        Bize yazın
         <ArrowRight size={16} />
       </ContactTrigger>
     </Container>

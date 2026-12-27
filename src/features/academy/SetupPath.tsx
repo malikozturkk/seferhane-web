@@ -1,37 +1,61 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Check, Clock3 } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { routes } from "@/config/site";
-import { setupLessons } from "@/content/lessons";
-import { padStep } from "@/lib/format";
-import { useCompletedLessons } from "./useCompletedLessons";
+import { cx } from "@/lib/format";
+import { useCompletedGuides } from "./useCompletedGuides";
 import styles from "./SetupPath.module.css";
 
-export function SetupPath() {
-  const { isCompleted } = useCompletedLessons();
+type Stage = { title: string; description: string; guides: { slug: string; title: string }[] };
+
+/** Sıfırdan başlayan şirketin izleyeceği sıra; tamamlanan adımlar işaretli görünür. */
+export function SetupPath({ stages }: { stages: Stage[] }) {
+  const { completed } = useCompletedGuides();
+  const steps = stages.flatMap((stage) => stage.guides);
+  const done = steps.filter((step) => completed.has(step.slug)).length;
+  const upcoming = steps.find((step) => !completed.has(step.slug));
 
   return (
-    <ol className={styles.path}>
-      {setupLessons.map((lesson, index) => {
-        const done = isCompleted(lesson.slug);
-        return (
-          <li key={lesson.slug}>
-            <Link href={routes.lesson(lesson.slug)} className={styles.step}>
-              <span className={styles.number}>{done ? <Check size={15} /> : padStep(index)}</span>
-              <span className={styles.copy}>
-                <h3>{lesson.title}</h3>
-                <small>
-                  <Clock3 size={11} />
-                  {lesson.duration}
-                  {done && <span className={styles.done}>· Tamamlandı</span>}
-                </small>
-              </span>
-              <ArrowUpRight size={17} />
-            </Link>
+    <>
+      <div className={styles.progress}>
+        <div className={styles.track} role="progressbar" aria-label="Kurulum ilerlemesi" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={done}>
+          <span style={{ width: `${(done / steps.length) * 100}%` }} />
+        </div>
+        <p>
+          {done ? `${steps.length} adımın ${done} tanesi tamam` : `Toplam ${steps.length} adım`}
+        </p>
+        {upcoming && done > 0 && (
+          <Link href={routes.guide(upcoming.slug)}>
+            Devam edin: {upcoming.title}
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+      <ol className={styles.stages}>
+        {stages.map((stage, i) => (
+          <li key={stage.title} className={styles.stage}>
+            <span className={styles.number} aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3>{stage.title}</h3>
+            <p>{stage.description}</p>
+            <ol className={styles.steps}>
+              {stage.guides.map((guide) => {
+                const isDone = completed.has(guide.slug);
+                return (
+                  <li key={guide.slug}>
+                    <Link href={routes.guide(guide.slug)} className={cx(isDone && styles.done)}>
+                      <span className={styles.tick}>{isDone && <Check size={12} strokeWidth={3} aria-label="Tamamlandı" />}</span>
+                      {guide.title}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
           </li>
-        );
-      })}
-    </ol>
+        ))}
+      </ol>
+    </>
   );
 }

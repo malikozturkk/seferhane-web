@@ -1,0 +1,42 @@
+.toc {
+  position: sticky;
+  top: 88px;
+  align-self: start;
+  max-height: calc(100dvh - 88px);
+  padding: 44px 0 30px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.title {
+  margin-bottom: 12px;
+  padding-left: 15px;
+  color: #3a5341;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.link {
+  display: block;
+  padding: 6px 0 6px 14px;
+  border-left: 2px solid #e2e8d8;
+  color: #5d6f59;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.link:hover {
+  color: #1f6a4c;
+}
+
+.active {
+  border-left-color: #2f8a63;
+  color: #17543b;
+  font-weight: 600;
+}
+
+@media (max-width: 1320px) {
+  .toc {
+    display: none;
+  }
+}
