@@ -29,6 +29,7 @@ export type Section = {
 export type PackageKey = "commercial" | "compliance" | "external" | "analytics";
 
 export type Guide = {
+  /** Adresi. Paneldeki “Rehber” bağlantıları da bunu kullanır (`seferhane-fe/src/modules/registry.ts`); değişirse orada da değişmeli. */
   slug: string;
   title: string;
   /** Kartlarda, aramada ve başlığın altında görünen tek cümle. */

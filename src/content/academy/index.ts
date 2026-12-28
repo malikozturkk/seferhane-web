@@ -95,8 +95,8 @@ export const setupStages: { title: string; description: string; slugs: string[] 
   },
   {
     title: "Ekibi ve filoyu ekleyin",
-    description: "Kullanıcılar, şoförler, araçlar ve belgeleri.",
-    slugs: ["setup-users", "setup-employees", "setup-vehicles", "upload-documents"],
+    description: "Kullanıcılar, şoförler, araçlar ve belgeleri; listeniz varsa Excel’den aktarın.",
+    slugs: ["setup-users", "setup-data-import", "setup-employees", "setup-vehicles", "upload-documents"],
   },
   {
     title: "Müşterileri girin",

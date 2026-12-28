@@ -26,6 +26,14 @@ export const finance: GuideCategory = {
           ],
         },
         {
+          id: "fiyat-bekliyor",
+          title: "Navlunu girilmemiş sefer varsa",
+          blocks: [
+            { p: "Fiyatı konuşulmadan yola çıkan sefer bu listede **Fiyat bekliyor** diye görünür ve navlunu yazılana kadar faturaya eklenemez. Operasyona geri dönmeniz gerekmez: satırına basın, tutarı yazın, **Navlunu kaydet** deyin. Müşteriyle o hat için [tarife](tariffs) varsa tutar kendiliğinden gelir." },
+            { shot: "invoice-price", alt: "Navlunu gir penceresi: sefer, müşteri, güzergâh ve navlun tutarı" },
+          ],
+        },
+        {
           id: "olusturun",
           title: "Dosyayı oluşturun",
           blocks: [
@@ -60,7 +68,7 @@ export const finance: GuideCategory = {
         },
       ],
       related: ["trip-closing", "collections", "customer-accounts"],
-      keywords: "fatura kdv tevkifat vade erp muhasebe faturalanacak",
+      keywords: "fatura kdv tevkifat vade erp muhasebe faturalanacak fiyat bekliyor navlun gir",
     },
     {
       slug: "collections",
@@ -123,9 +131,16 @@ export const finance: GuideCategory = {
           id: "ekleyin",
           title: "Borç veya alacak ekleyin",
           blocks: [
-            { steps: ["**Borç / alacak ekle**’ye basın.", "Firmayı seçin; listede yoksa **Listede yok, yeni firma yaz** ile adını girin.", "**Kimin kime borcu var?** sorusunu yanıtlayın.", "**Tutar**, **Kayıt tarihi** ve **Vade** yazın. Vadesi gelince panel bildirimle hatırlatır.", "**Kaydı ekle**’ye basın."] },
+            { steps: ["**Borç / alacak ekle**’ye basın.", "Firmayı seçin; listede yoksa **Listede yok, yeni firma yaz** ile adını girin.", "**Kimin kime borcu var?** sorusunu yanıtlayın.", "**Tutar**, **Kayıt tarihi** ve **Vade** yazın.", "**Kaydı ekle**’ye basın."] },
             { shot: "ledger-add", alt: "Borç / alacak ekle penceresi: firma, yön, tutar, tarih ve vade" },
             { warning: "Fatura dosyasından gelen alacağı burada yeniden eklemeyin; faturayı aktardığınızda cari hesaba kendiliğinden düşer." },
+          ],
+        },
+        {
+          id: "vade",
+          title: "Vadeyi panel takip etsin",
+          blocks: [
+            { p: "Vadesi o gün gelen ve gecikmeye düşen kayıtlar bildirim olarak gelir; tahsil edilecekler ile ödenecekler ayrı bildirilir. Bildirime bastığınızda **Vadesi gelenler** sekmesi açılır. İstemezseniz [Bildirim tercihleri](notifications)’nden **Alacak & borç vadesi**’ni kapatın." },
           ],
         },
         {
@@ -137,12 +152,12 @@ export const finance: GuideCategory = {
         },
       ],
       related: ["account-statement", "collections", "customer-card"],
-      keywords: "cari borç alacak bakiye tedarikçi vade ödeme",
+      keywords: "cari borç alacak bakiye tedarikçi vade ödeme hatırlatma geciken",
     },
     {
       slug: "account-statement",
       title: "Hesap ekstresi",
-      description: "Bir firmayla olan hareketlerin tarih sıralı dökümünü alın ve paylaşın.",
+      description: "Bir firmayla olan hareketlerin dökümünü antetli PDF ya da Excel olarak alın ve paylaşın.",
       purpose: "Firmayla mutabakat yapmanızı sağlar: hangi tarihte ne borç yazıldı, ne ödendi, bugün ne kaldı.",
       when: ["Müşteriyle ay sonu mutabakatı yaparken", "Firma hesap dökümü istediğinde", "Bakiyede uyuşmazlık çıktığında"],
       who: "Finans, Müdür ve Şirket yöneticisi",
@@ -152,13 +167,23 @@ export const finance: GuideCategory = {
           id: "alin",
           title: "Ekstreyi alın",
           blocks: [
-            { steps: ["**Cari hesaplar › Firmalar** sekmesinde firmaya basın. Müşteri kartındaki **Hesap ekstresi** de aynı yeri açar.", "Tarih aralığını seçin.", "Hareketleri ve kalan bakiyeyi kontrol edin.", "**Ekstreyi indir** ile Excel’de açılan dosyayı alıp firmaya gönderin."] },
-            { shot: "ledger-statement", alt: "Hesap ekstresi: tarih aralığı, hareketler, bakiye ve Ekstreyi indir düğmesi" },
+            { steps: ["**Cari hesaplar › Firmalar** sekmesinde firmaya basın. Müşteri kartındaki **Hesap ekstresi** de aynı yeri açar.", "Tarih aralığını seçin.", "Hareketleri ve kalan bakiyeyi kontrol edin."] },
+            { shot: "ledger-statement", alt: "Hesap ekstresi penceresi: bakiye, tarih aralığı, hareketler, Excel uyumlu indir ve PDF / yazdır düğmeleri" },
+          ],
+        },
+        {
+          id: "gonderin",
+          title: "Firmaya gönderin",
+          blocks: [
+            { steps: ["**PDF / yazdır**’a basın; logonuzla hazırlanmış ekstre sayfası açılır.", "**Yazdır / PDF kaydet**’e basın. Yazdırma penceresinde hedef olarak **PDF olarak kaydet**’i ya da yazıcınızı seçin.", "Kaydettiğiniz PDF’i e-posta veya WhatsApp ile gönderin; dosya adı firmayı ve tarihi içerir."] },
+            { shot: "statement-page", alt: "Antetli hesap ekstresi: firma logosu ve vergi bilgileri, müşteri, bakiye, borç ve alacak hareketleri" },
+            { list: ["Antetteki logo, adres ve vergi bilgileri [Şirket bilgileri](setup-company)’nden gelir.", "Ekstre firmanın gözüyle yazılır: bakiyenin yanındaki **B** firmanın borçlu, **A** alacaklı olduğunu gösterir.", "Tarih aralığı seçtiyseniz ilk satırdaki **Önceki dönemden devreden**, o tarihten önceki bakiyedir."] },
+            { tip: "Hareketleri kendi listenizle karşılaştıracaksanız **Excel uyumlu indir**’i kullanın." },
           ],
         },
       ],
       related: ["customer-accounts", "collections"],
-      keywords: "ekstre mutabakat döküm bakiye",
+      keywords: "ekstre mutabakat döküm bakiye pdf yazdır antetli excel",
     },
     {
       slug: "trip-profitability",

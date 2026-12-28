@@ -19,7 +19,7 @@ export const account: GuideCategory = {
           title: "Kullanımınızı görün",
           blocks: [
             { shot: "usage", alt: "Kullanımınız kartı: depolama, ofis kullanıcıları, araçlar, şoför kayıtları ve portal kullanıcıları" },
-            { p: "Sınıra ulaştığınızda yeni araç ya da kullanıcı eklenmez, panel nedenini yazar. Artık kullanmadığınız aracı [filodan çıkararak](offboarding) ya da kullanıcıyı pasifleştirerek yer açabilirsiniz. Şoför ve portal kullanıcısı sayısı sınırsızdır." },
+            { p: "Sınıra ulaştığınızda yeni araç ya da kullanıcı eklenmez, panel nedenini yazar. Artık kullanmadığınız aracı [filodan çıkararak](offboarding) ya da kullanıcıyı pasifleştirerek yer açabilirsiniz. Şoför ve portal kullanıcısı sayısı sınırsızdır; dorseler araç sayısına dahil değildir." },
           ],
         },
         {
@@ -70,7 +70,7 @@ export const account: GuideCategory = {
           id: "arayin",
           title: "Değişikliği bulun",
           blocks: [
-            { steps: ["Aramaya kullanıcı adı, sefer numarası, plaka ya da işlem yazın.", "Gerekirse **Filtrele** ile kişi veya tarihe göre daraltın.", "**Görünen kayıtları aktar** ile listeyi indirin."] },
+            { steps: ["Aramaya kullanıcı adı, sefer numarası, plaka ya da işlem yazın.", "Gerekirse **Filtrele** ile kişi veya tarihe göre daraltın.", "Kayıtları indirmek için kartın köşesindeki **… kaydı dışa aktar** düğmesine basın; süzdüğünüz kayıtların tamamı iner, sayısı düğmede yazar."] },
             { shot: "activity-log", alt: "Aktivite kayıtları: zaman, kullanıcı, kayıt ve yapılan işlem" },
             { tip: "Tek bir kaydın geçmişine bakacaksanız buraya gelmenize gerek yok: sefer, araç, müşteri ve fatura pencerelerinin altında kendi **İşlem geçmişi** vardır." },
           ],
@@ -124,11 +124,12 @@ export const account: GuideCategory = {
               table: {
                 head: ["Soru", "Yanıt"],
                 rows: [
-                  ["Araca neden sefer atayamıyorum?", "Pencerede kırmızı kutuda nedeni yazar: süresi dolan belge, bakım, izin ya da çakışma. Bkz. [Uygunluk kontrolü](vehicle-check)."],
-                  ["Aynı güne ikinci seferi neden açamıyorum?", "İki seferin de yükleme ve teslim saatini yazın; saatler çakışmıyorsa atama yapılır."],
+                  ["Araca neden sefer atayamıyorum?", "Nedeni araç listesinde plakanın yanında, pencerede kırmızı kutuda yazar: süresi dolan belge, bakım, izin ya da çakışma. Bkz. [Uygunluk kontrolü](vehicle-check)."],
+                  ["Aynı güne ikinci seferi neden açamıyorum?", "İki seferin de yükleme ve teslim saatini yazın; saatler çakışmıyorsa atama yapılır. Yükler aynı araçta birlikte gidecekse [Parsiyel yük](loads#parsiyel) seçin."],
                   ["“Dosyayı kapat” düğmesi neden yok?", "Zorunlu belge eksiktir ya da onay yetkiniz yoktur. Bkz. [Sefer kapanışı](trip-closing)."],
+                  ["Dosya kendiliğinden kapandı, neden?", "Son zorunlu belge yüklendiğinde ya da **Gerekmiyor** dendiğinde teslim edilmiş seferin dosyası kapanır. Bkz. [Sefer kapanışı](trip-closing)."],
                   ["Yanlış adıma bastım, nasıl geri alırım?", "Sefer dosyasında **Seferin yolculuğu** bölümünde doğru adıma basın."],
-                  ["Kapanan dosyaya gider ekleyebilir miyim?", "Evet, dosyayı yeniden açmadan ekleyebilirsiniz."],
+                  ["Kapanan dosyaya gider ekleyebilir miyim?", "Evet, gider ve avansı dosyayı yeniden açmadan ekleyebilirsiniz."],
                 ],
               },
             },
@@ -160,6 +161,7 @@ export const account: GuideCategory = {
                 rows: [
                   ["Seferhane fatura keser mi?", "Hayır, faturayı hazırlar. Kesimi muhasebe programınızda yaparsınız. Bkz. [Fatura dosyası](invoices)."],
                   ["Sefer neden faturalanacaklar listesinde yok?", "Dosyası henüz kapatılmamıştır."],
+                  ["Seferi neden faturaya ekleyemiyorum?", "Navlunu girilmemiştir; listede **Fiyat bekliyor** yazar. Satırına basıp [navlunu girin](invoices#fiyat-bekliyor)."],
                   ["Yanlış tahsilat girdim.", "Kaydı açıp **Geri al**’a basın, doğrusunu yeniden girin."],
                   ["Kâr neden “Gider girilmedi” diyor?", "Seferin hiç gideri yoktur. [Gider ekleyin](trip-costs), kâr hesaplanır."],
                 ],

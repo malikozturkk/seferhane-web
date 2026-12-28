@@ -24,8 +24,8 @@ export const gettingStarted: GuideCategory = {
                 "**Teklif:** Müşteriye fiyat verirsiniz, müşteri kendi sayfasından kabul eder. Bkz. [Teklif hazırlama ve gönderme](quotes).",
                 "**Planlama:** Yük bekleyen yüklere düşer ya da doğrudan araca atanır. Bkz. [Sefer planlama tahtası](planning).",
                 "**Sefer dosyası:** Atama yapılınca dosya açılır; yükleme, yol ve teslimat adımları burada işlenir. Bkz. [Sefer dosyası ve adımlar](trip-file).",
-                "**Belgeler:** İrsaliye, kantar fişi ve teslimat kanıtı (POD) dosyaya yüklenir. Bkz. [Sefer belgeleri ve POD](trip-documents).",
-                "**Giderler ve kapanış:** Yakıt, HGS, şoför masrafları ve avans farkı girilir; dosya kapatılır. Bkz. [Sefer kapanışı ve avans hesabı](trip-closing).",
+                "**Giderler:** Yakıt, HGS ve şoförün masrafları girilir; şoförün ödedikleri avans hesabından düşer. Bkz. [Sefer giderleri](trip-costs).",
+                "**Belgeler ve kapanış:** İrsaliye, kantar fişi ve teslimat kanıtı (POD) yüklenir. Son belgeyle birlikte dosya kendiliğinden kapanır. Bkz. [Sefer belgeleri ve POD](trip-documents).",
                 "**Fatura:** Kapanan sefer faturalanacaklar listesine düşer, fatura dosyası hazırlanır. Bkz. [Fatura dosyası hazırlama](invoices).",
                 "**Tahsilat:** Alacak cari hesaba işlenir, ödeme gelince kapatılır. Bkz. [Tahsilat takibi](collections).",
               ],
@@ -43,7 +43,7 @@ export const gettingStarted: GuideCategory = {
                 rows: [
                   ["Operasyon", "Genel bakış, Sefer planlama, Operasyon dosyaları", "Günün özeti, araç–yük eşleştirme, seferlerin takibi"],
                   ["Uyum & belge", "Belge & uyum, Kalite & denetim", "Araç, şoför ve şirket belgeleri; denetim, uygunsuzluk ve eğitim"],
-                  ["Kaynaklar", "Filo & bakım, Çalışanlar & İK", "Araç kartları, bakım, masraf; çalışan, izin ve avans kayıtları"],
+                  ["Kaynaklar", "Filo & bakım, Çalışanlar & İK", "Araç ve dorse kartları, bakım, masraf; çalışan, izin ve avans hesapları"],
                   ["Ticari", "Müşteri & teklif, Maliyet & kârlılık, Fatura & tahsilat, Cari hesaplar", "Müşteri ilişkisi, fiyat, kâr ve para takibi"],
                   ["Yönetim", "Görev & iş akışı, Hasar & şikâyet, Duyurular, Raporlar & analitik, Otomasyon, Müşteri portalı", "Ekibin işleri, sorunların çözümü, raporlama"],
                   ["Sistem", "Ayarlar & kullanıcılar", "Şirket bilgileri, kullanıcılar, zorunlu belgeler, paket"],
@@ -79,7 +79,7 @@ export const gettingStarted: GuideCategory = {
       when: ["Seferhane’yi yeni kullanmaya başlarken", "Yeni bir şirket için çalışma alanı açıldığında", "Eksik kalan kurulum adımlarını kontrol ederken"],
       who: "Şirket yöneticisi",
       place: "Ayarlar & kullanıcılar, Çalışanlar & İK, Filo & bakım, Müşteri & teklif",
-      before: ["Vergi numarası, adres ve şirket logonuz", "Araç listesi (plaka, tip, kilometre) ve şoför listesi", "Araç ve şoför belgelerinin fotoğrafı ya da PDF’i", "Çalıştığınız müşterilerin listesi"],
+      before: ["Vergi numarası, adres ve şirket logonuz", "Elinizdeki araç, dorse ve şoför listeleri; Excel’i olduğu gibi kullanabilirsiniz", "Muayene, sigorta ve ehliyet bitiş tarihlerinin listesi", "Çalıştığınız müşterilerin listesi"],
       sections: [
         {
           id: "sirket",
@@ -89,7 +89,7 @@ export const gettingStarted: GuideCategory = {
               steps: [
                 "[Davet e-postanızdaki bağlantıyla](sign-in) şifrenizi belirleyip panele girin.",
                 "[Şirket bilgilerini ve logonuzu](setup-company) girin.",
-                "[Zorunlu belgeleri](required-documents) seçin: hangi seferde, hangi araçta, hangi şoförde ne istenecek?",
+                "[Zorunlu belgeleri](required-documents) seçin: hangi seferde, araçta, dorsede ve şoförde ne istenecek?",
                 "[Bildirim tercihlerini](notifications) gözden geçirin.",
               ],
             },
@@ -104,11 +104,13 @@ export const gettingStarted: GuideCategory = {
               steps: [
                 "Paneli kullanacak ofis ekibini [davet edin ve rollerini verin](setup-users).",
                 "[Çalışanları ve şoförleri](setup-employees) ekleyin.",
-                "[Araçları](setup-vehicles) ekleyin ve şoförlerini atayın.",
-                "[Araç ve şoför belgelerini](upload-documents) bitiş tarihleriyle yükleyin.",
+                "[Araçları ve dorseleri](setup-vehicles) ekleyin, şoförlerini atayın.",
+                "[Belgelerin bitiş tarihlerini](upload-documents) girin.",
+                "[Bakım aralığını](maintenance) bir kez verin; sıradaki bakımlar kendiliğinden hesaplanır.",
               ],
             },
-            { p: "Önce şoförleri, sonra araçları eklemek işinizi kolaylaştırır: araç kartını açarken şoförü listeden seçebilirsiniz. Listeniz uzunsa hepsini [CSV dosyasıyla topluca](setup-data-import) aktarın." },
+            { tip: "Bunların hiçbirini tek tek yazmanız gerekmez. Elinizdeki Excel listelerini [olduğu gibi yükleyin](setup-data-import); 500 araçlık bir liste birkaç saniyede aktarılır." },
+            { p: "Önce şoförleri, sonra araçları aktarın: araç listenizde şoför adı ya da dorse plakası varsa eşleştirme de kendiliğinden yapılır." },
           ],
         },
         {
@@ -118,7 +120,7 @@ export const gettingStarted: GuideCategory = {
             {
               steps: [
                 "[Müşteri kartlarını](setup-customers) açın ya da topluca aktarın.",
-                "Anlaşmalı fiyatlarınız varsa [tarife](tariffs) olarak ekleyin; sefer açarken fiyat kendiliğinden önerilir.",
+                "Anlaşmalı fiyatlarınız varsa [tarife](tariffs) olarak ekleyin; sefer açarken fiyat kendiliğinden yazılır.",
                 "Seferhane’den önceki açık borç ve alacakları [cari hesaplara](customer-accounts) yazın.",
               ],
             },
@@ -133,7 +135,7 @@ export const gettingStarted: GuideCategory = {
                 "[Yeni sefer oluşturun](first-trip) ve aracın uygunluk sonucunu okuyun.",
                 "[Planı şoföre iletin](driver-dispatch).",
                 "Seferi [adım adım ilerletin](trip-file): yükleme, yola çıkış, varış, teslim.",
-                "[Belgeleri yükleyin](trip-documents), [giderleri](trip-costs) girin, [dosyayı kapatın](trip-closing).",
+                "[Giderleri](trip-costs) girin, [belgeleri yükleyin](trip-documents); son belgeyle [dosya kapanır](trip-closing).",
                 "[Fatura dosyasını](invoices) hazırlayın.",
               ],
             },
@@ -150,7 +152,8 @@ export const gettingStarted: GuideCategory = {
                 rows: [
                   ["Teklif sayfasında logomuz görünüyor", "Ayarlar & kullanıcılar › Şirket bilgileri"],
                   ["Eksik belge kalmadı", "Belge & uyum › Eksik belgeler"],
-                  ["Her yük aracının şoförü var", "Filo & bakım › Araçlar"],
+                  ["Her yük aracının şoförü, her çekicinin dorsesi var", "Filo & bakım › Araçlar"],
+                  ["Araçların bakım aralığı girildi", "Filo & bakım › Araç maliyetleri › Sıradaki bakımlar"],
                   ["Ofis ekibi davetini kabul etti", "Ayarlar & kullanıcılar › Kullanıcılar & roller"],
                   ["Müşterilerin yetkili e-postası yazılı", "Müşteri & teklif › Müşteriler"],
                 ],
@@ -207,7 +210,7 @@ export const gettingStarted: GuideCategory = {
     {
       slug: "navigation",
       title: "Paneli tanıyın",
-      description: "Sol menü, hızlı arama, bildirimler ve telefonda kullanım.",
+      description: "Sol menü, hızlı arama, bildirimler, yardım ve telefonda kullanım.",
       purpose: "Panelin sabit bölümlerini bir kez öğrenmeniz yeterli: menü, arama ve bildirimler her sayfada aynı yerdedir.",
       when: ["Panele ilk girişte", "Bir sefer, plaka ya da müşteriyi hızla bulmak isterken", "Sizden beklenen işleri görmek isterken"],
       who: "Paneli kullanan herkes",
@@ -217,7 +220,7 @@ export const gettingStarted: GuideCategory = {
           id: "ekranin-bolumleri",
           title: "Ekranın bölümleri",
           blocks: [
-            { shot: "panel-tour", alt: "Panelin ana ekranı; menü, arama, ana işlem düğmesi, bildirimler ve kullanıcı menüsü numaralı işaretlerle gösterilmiş" },
+            { shot: "panel-tour", alt: "Panelin ana ekranı; menü, arama, ana işlem düğmesi, bildirimler, kullanıcı menüsü ve Rehber bağlantısı numaralı işaretlerle gösterilmiş" },
             {
               legend: [
                 "**Çalışma alanı:** Hangi şirkette olduğunuzu gösterir. Birden fazla şirketiniz varsa buradan geçersiniz.",
@@ -226,8 +229,17 @@ export const gettingStarted: GuideCategory = {
                 "**Ana işlem düğmesi:** Her sayfanın sağ üstünde, o sayfada en çok yapılan iş durur (Yeni sefer, Araç ekle, Belge yükle…).",
                 "**Bildirimler:** Size gelen onaylar, uyarılar, duyurular ve davetler.",
                 "**Kullanıcı menüsü:** Ayarlar, şifre değiştirme ve çıkış.",
+                "**Rehber:** O sayfanın nasıl kullanıldığını anlatan rehberi açar.",
               ],
             },
+          ],
+        },
+        {
+          id: "yardim",
+          title: "Takıldığınızda rehberi açın",
+          blocks: [
+            { p: "Her sayfanın başlığında **Rehber** bağlantısı vardır; bulunduğunuz sayfayı anlatan rehber yeni sekmede açılır. Sol menünün altındaki **Yardım merkezi** aynı rehberi, bütün rehberleri ve destek bilgilerini tek pencerede toplar." },
+            { shot: "help", alt: "Yardım merkezi penceresi: Bu sayfanın rehberi, Tüm rehberler ve destek iletişim bilgileri" },
           ],
         },
         {
@@ -243,7 +255,7 @@ export const gettingStarted: GuideCategory = {
           title: "Bildirimleri okuyun",
           blocks: [
             { p: "Zil simgesindeki nokta okunmamış bildirim olduğunu söyler. Bildirime basınca ilgili kayıt açılır; hepsini birden kapatmak için **Tümünü okundu işaretle**’yi kullanın." },
-            { shot: "notifications", alt: "Bildirimler penceresi: duyuru, onay bekleyen belge, portaldan gelen şikâyet ve izin onayı" },
+            { shot: "notifications", alt: "Bildirimler penceresi: bakımı yaklaşan araçlar, vadesi gelen ve geçen ödemeler" },
             { p: "Hangi konularda bildirim gideceğini şirketiniz belirler. Bkz. [Bildirim tercihleri](notifications)." },
           ],
         },
@@ -257,7 +269,7 @@ export const gettingStarted: GuideCategory = {
         },
       ],
       related: ["lists", "dashboard", "glossary"],
-      keywords: "menü arama kısayol mobil telefon bildirim zil",
+      keywords: "menü arama kısayol mobil telefon bildirim zil yardım merkezi rehber",
     },
     {
       slug: "lists",
@@ -278,7 +290,7 @@ export const gettingStarted: GuideCategory = {
                 "**Sekmeler** aynı modülün alt listelerini açar.",
                 "**Arama** yazdıkça listeyi daraltır.",
                 "**Filtrele** ayrıntılı süzme panelini açar.",
-                "**İçe aktar** kayıtları dosyadan topluca ekler (müşteri, araç ve çalışan listelerinde).",
+                "**İçe aktar** kayıtları Excel’den topluca ekler (müşteri, araç, çalışan ve belge listelerinde).",
                 "**Dışa aktar** gördüğünüz listeyi indirir.",
                 "**Satıra basın:** kaydın ayrıntısı açılır.",
               ],
@@ -296,6 +308,15 @@ export const gettingStarted: GuideCategory = {
           ],
         },
         {
+          id: "toplu",
+          title: "Birçok kayıtta aynı işi yapın",
+          blocks: [
+            { p: "Satırların başında kutu bulunan listelerde işaretlediğiniz kayıtlarla topluca işlem yaparsınız; düğmeler listenin üstünde çıkar." },
+            { list: ["**Operasyon dosyaları:** durumu değiştirme, seçilenleri dışa aktarma.", "**Araçlar:** bakım aralığı verme.", "**Tarifeler:** zam yapma.", "**Faturalanacak seferler:** tek fatura dosyasında birleştirme."] },
+            { p: "Başlıktaki kutu sayfadaki bütün satırları işaretler. Liste birkaç sayfaysa hepsini birden seçme seçeneği de çıkar. Yapılamayan kayıt olursa hangisi olduğu ve nedeni gösterilir." },
+          ],
+        },
+        {
           id: "disa-aktarma",
           title: "Excel’e aktarın",
           blocks: [
@@ -305,7 +326,7 @@ export const gettingStarted: GuideCategory = {
         },
       ],
       related: ["navigation", "data-export", "setup-data-import"],
-      keywords: "filtre arama sıralama csv excel dışa aktar liste tablo",
+      keywords: "filtre arama sıralama csv excel dışa aktar liste tablo toplu işlem seç",
     },
     {
       slug: "glossary",
@@ -330,6 +351,9 @@ export const gettingStarted: GuideCategory = {
                   ["POD", "Teslimat kanıtı: teslim alanın imzaladığı belge veya fotoğrafı."],
                   ["CMR", "Uluslararası karayolu taşıma senedi."],
                   ["Navlun", "Taşıma ücreti; seferin geliridir."],
+                  ["Dorse", "Çekicinin çektiği, yükün taşındığı kısım. Kendi plakası, muayenesi ve bakımı vardır."],
+                  ["Parsiyel yük", "Aracın tamamını doldurmayan yük; aynı araçta başka müşterilerin yükleriyle birlikte gider."],
+                  ["Avans hesabı", "Çalışana verilen para, onun yolda harcadığı ve geri verdiği tutarların toplandığı tek hesap."],
                   ["Tevkifat", "KDV’nin müşteri tarafından doğrudan vergi dairesine ödenen kısmı."],
                   ["Cari hesap", "Bir firmayla aranızdaki toplam borç ve alacak."],
                   ["SLA", "Şikâyet ve hasarlarda ilk yanıt için tanınan süre."],
@@ -361,7 +385,7 @@ export const gettingStarted: GuideCategory = {
                 ],
               },
             },
-            { p: "Durumun yanında ayrıca **Gecikti** görürseniz planlanan teslim zamanı geçmiş demektir." },
+            { p: "Durumun yanında ayrıca **Gecikti** görürseniz planlanan teslim zamanı geçmiş, **Fiyat bekliyor** görürseniz navlun henüz girilmemiş demektir." },
           ],
         },
         {
@@ -373,7 +397,7 @@ export const gettingStarted: GuideCategory = {
         },
       ],
       related: ["what-is-seferhane", "trip-file", "document-compliance"],
-      keywords: "terimler kısaltma pod cmr sla döf navlun tevkifat durum renk etiket",
+      keywords: "terimler kısaltma pod cmr sla döf navlun tevkifat durum renk etiket dorse parsiyel avans hesabı fiyat bekliyor",
     },
   ],
 };

@@ -49,7 +49,7 @@ export const customers: GuideCategory = {
           id: "hazirlayin",
           title: "Teklifi hazırlayın",
           blocks: [
-            { steps: ["**Teklifler** sekmesinde **Teklif oluştur**’a basın.", "**Müşteri**, **Yetkili kişi** ve **Yetkili e-postası** alanlarını kontrol edin.", "Taşıma bilgilerini girin: yükleme ve teslimat şehri, araç tipi, tonaj, yük ve yükleme tarihi.", "**Sefer fiyatı**nı KDV hariç yazın; **Ödeme vadesi** ve **Teklifin geçerlilik tarihi**ni girin.", "İsterseniz müşteriye kısa bir mesaj yazın ve teklif koşullarını seçin. Her satır teklif sayfasında ayrı bir madde olur.", "Teklifi kaydedin."] },
+            { steps: ["**Teklifler** sekmesinde **Teklif oluştur**’a basın.", "**Müşteri**, **Yetkili kişi** ve **Yetkili e-postası** alanlarını kontrol edin.", "Taşıma bilgilerini girin: yükleme ve teslimat şehri (il ya da ilçe; yazarken önerilir), araç tipi, tonaj, yük ve yükleme tarihi.", "**Sefer fiyatı**nı KDV hariç yazın; **Ödeme vadesi** ve **Teklifin geçerlilik tarihi**ni girin.", "İsterseniz müşteriye kısa bir mesaj yazın ve teklif koşullarını seçin. Her satır teklif sayfasında ayrı bir madde olur.", "Teklifi kaydedin."] },
             { shot: "quote-new", alt: "Teklif oluşturma penceresi: müşteri, güzergâh, fiyat, vade, geçerlilik ve koşullar" },
           ],
         },
@@ -120,8 +120,8 @@ export const customers: GuideCategory = {
     {
       slug: "tariffs",
       title: "Tarifeler ve anlaşmalı fiyatlar",
-      description: "Müşteriyle anlaştığınız hat fiyatlarını kaydedin, sefer açarken panel önersin.",
-      purpose: "Hat bazlı anlaşmalı fiyatları tutar. Yeni sefer ya da teklif hazırlarken fiyatı hatırlamanız gerekmez.",
+      description: "Müşteriyle anlaştığınız hat fiyatlarını kaydedin, sefer açarken navlun kendiliğinden gelsin.",
+      purpose: "Hat bazlı anlaşmalı fiyatları tutar. Yeni sefer açarken fiyatı hatırlamanız ya da listeden bakmanız gerekmez; zam geldiğinde hepsini birlikte güncellersiniz.",
       when: ["Bir müşteriyle dönemlik fiyat anlaşması yaptığınızda", "Fiyatlara zam geldiğinde", "Sefer açarken doğru navlunu kullanmak için"],
       who: "Satış, Müdür ve Şirket yöneticisi",
       place: "Müşteri & teklif › Tarifeler",
@@ -131,22 +131,32 @@ export const customers: GuideCategory = {
           id: "ekleyin",
           title: "Tarife ekleyin",
           blocks: [
-            { steps: ["**Tarifeler** sekmesinde **Tarife ekle**’ye basın.", "**Müşteri**’yi, yükleme ve teslimat şehrini girin.", "**Araç tipi**ni ve **Geçerlilik bitişi**ni seçin.", "**Anlaşılan fiyat**ı sefer başına, KDV hariç yazın.", "**Tarifeyi ekle**’ye basın."] },
+            { steps: ["**Tarifeler** sekmesinde **Tarife ekle**’ye basın.", "**Müşteri**’yi seçin, yükleme ve teslimat şehrini girin; il ve ilçe adları yazarken önerilir.", "**Araç tipi**ni ve **Geçerlilik bitişi**ni seçin.", "**Anlaşılan fiyat**ı sefer başına, KDV hariç yazın.", "**Tarifeyi ekle**’ye basın."] },
             { shot: "tariff-add", alt: "Tarife ekle penceresi: müşteri, yükleme ve teslimat şehri, araç tipi, geçerlilik bitişi ve anlaşılan fiyat" },
-            { shot: "tariffs", alt: "Tarife listesi: müşteri, hat, fiyat ve geçerlilik" },
+            { shot: "tariffs", alt: "Tarife listesi: seçim kutuları, müşteri, hat, geçerlilik, durum ve anlaşılan fiyat" },
+            { p: "Süresi dolan tarifeyi yeniden yazmayın: satırına basıp yeni bir **Geçerlilik bitişi** seçmeniz yeterlidir." },
+          ],
+        },
+        {
+          id: "zam",
+          title: "Fiyatlara topluca zam yapın",
+          blocks: [
+            { steps: ["Zam yapılacak tarifeleri satır başındaki kutulardan işaretleyin. Tek müşterinin bütün tarifeleri için önce **Filtrele** ile müşteriyi seçin, sonra başlıktaki kutuyla hepsini işaretleyin.", "**Zam yap**’a basın.", "**Zam oranı (%)** ve **Başlangıç tarihi**ni girin. İndirim için eksi yazın (ör. -5).", "Yeni fiyatlar yeni bir dönemi kapsıyorsa **Yeni bitiş tarihi** seçin; boş bırakırsanız her tarifenin kendi bitiş tarihi kalır.", "Örnek satırda eski ve yeni fiyatı kontrol edip **Zammı uygula**’ya basın."] },
+            { shot: "tariff-raise", alt: "Zam yap penceresi: zam oranı, başlangıç tarihi, yeni bitiş tarihi ve eski–yeni fiyat örneği" },
+            { p: "Eski fiyatlar başlangıç tarihinden bir gün önce biter. Yükleme günü o tarihten önce olan seferde eski fiyat, sonra olanda yeni fiyat gelir." },
           ],
         },
         {
           id: "kullanim",
           title: "Sefer açarken kullanın",
           blocks: [
-            { p: "[Yeni sefer](first-trip) penceresinde aynı müşteri ve hattı seçtiğinizde **Anlaşmalı fiyat** kutusu çıkar. **Bu fiyatı kullan**’a basınca navlun dolar; farklı bir fiyat yazmakta serbestsiniz." },
-            { info: "Tarifeyi sonradan değiştirmek açılmış seferlerin navlununu etkilemez." },
+            { p: "[Yeni sefer](first-trip), [yük talebi](loads) ve [teklif](quotes) pencerelerinde aynı müşteriyi, hattı ve araç tipini seçtiğinizde fiyat kendiliğinden yazılır. Farklı bir fiyat yazmakta serbestsiniz; **Bu fiyatı kullan** anlaşılan fiyatı geri getirir." },
+            { info: "Tarifeyi sonradan değiştirmek ya da zam yapmak, açılmış seferlerin navlununu etkilemez." },
           ],
         },
       ],
       related: ["first-trip", "quotes"],
-      keywords: "fiyat listesi anlaşma hat fiyatı zam kontrat",
+      keywords: "fiyat listesi anlaşma hat fiyatı zam oranı yüzde toplu fiyat güncelleme indirim kontrat",
     },
     {
       slug: "meeting-notes",

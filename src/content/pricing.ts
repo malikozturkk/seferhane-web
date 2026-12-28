@@ -135,7 +135,7 @@ export const faqs: Faq[] = [
   {
     question: "Şoförlerim için kullanıcı açmam gerekir mi?",
     answer:
-      "Hayır. Şoförler Seferhane’ye giriş yapmaz; fotoğraf ve bilgileri WhatsApp’tan iletir, ofis ekibiniz dosyaya işler. Müşteri portalı kullanıcıları tüm paketlerde ücretsizdir. Fiyatlandırma araç kapasitesi ve ofis kullanıcısı dilimi üzerinden yapılır.",
+      "Hayır. Şoförler Seferhane’ye giriş yapmaz; fotoğraf ve bilgileri WhatsApp’tan iletir, ofis ekibiniz dosyaya işler. Müşteri portalı kullanıcıları tüm paketlerde ücretsizdir. Fiyatlandırma araç kapasitesi ve ofis kullanıcısı dilimi üzerinden yapılır. Dorseler araç sayısına dahil edilmez.",
   },
   {
     question: "TMS veya muhasebe programım varsa kullanabilir miyim?",

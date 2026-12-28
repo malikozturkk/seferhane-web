@@ -28,6 +28,7 @@ export const compliance: GuideCategory = {
           blocks: [
             { steps: ["Belgenin satırına basın.", "**Yenile** düğmesine basın.", "Yeni **Bitiş tarihi**ni girip yeni dosyayı seçin.", "Kaydedin. Belge yeni bir sürüm numarası alır (v2, v3…)."] },
             { info: "Yeni sürüm onaylanana kadar eskisi geçerli kalır. Onaylandığında eskisi kendiliğinden arşive geçer; elle silmeniz gerekmez." },
+            { tip: "Çok sayıda belgenin tarihi birlikte değiştiyse (ör. filo sigortası) tek tek açmayın; bitiş tarihlerini [Excel’den aktarın](upload-documents#excelden)." },
           ],
         },
         {
@@ -72,8 +73,8 @@ export const compliance: GuideCategory = {
           id: "eksikler",
           title: "Eksik belgeler",
           blocks: [
-            { p: "[Zorunlu belgeler](required-documents) listesinde olup hiç yüklenmemiş belgeler burada çıkar. Satırdaki **Yükle** düğmesi, belge adı ve sahibi doldurulmuş pencereyi açar." },
-            { shot: "documents-missing", alt: "Eksik belgeler: SRC belgesi eksik olan şoför" },
+            { p: "[Zorunlu belgeler](required-documents) listesinde olup araçta, dorsede ya da şoförde hiç bulunmayan belgeler burada çıkar. Satırdaki **Yükle** düğmesi, belge adı ve sahibi doldurulmuş pencereyi açar." },
+            { shot: "documents-missing", alt: "Eksik belgeler: muayenesi girilmemiş dorse ve SRC belgesi eksik şoför" },
           ],
         },
         {
@@ -81,7 +82,7 @@ export const compliance: GuideCategory = {
           title: "Panel sizi ne zaman uyarır?",
           blocks: [
             { list: ["Bitişe 30 ve 7 gün kala bildirim gider.", "Bitişe 15 gün kala belgenin sorumlusuna yenileme görevi açılır.", "Yeni belge yüklendiğinde görev kendiliğinden tamamlanır."] },
-            { p: "Bu zamanları değiştirebilir ya da yeni kural ekleyebilirsiniz. Bkz. [Otomasyon](automation)." },
+            { p: "Bu zamanları değiştirebilir ya da yeni kural ekleyebilirsiniz. Bkz. [Otomasyon](automation). Önümüzdeki 60 ya da 90 günü topluca görmek için [Belge & uyum raporu](reports#belge-raporu)’nu açın." },
           ],
         },
       ],
@@ -153,7 +154,7 @@ export const compliance: GuideCategory = {
           id: "egitimler",
           title: "Eğitimler",
           blocks: [
-            { p: "**Eğitimler** sekmesinde **Eğitim planla**’ya basın, katılımcıları seçin. Eğitim yapılınca **Eğitim tamamlandı** deyin; kayıt her katılımcının [çalışan kartında](setup-employees) da görünür." },
+            { p: "**Eğitimler** sekmesinde **Eğitim planla**’ya basın, katılımcıları seçin; **Tüm şoförler** düğmesi bütün şoförleri tek seferde ekler. Eğitim yapılınca **Eğitim tamamlandı** deyin; kayıt her katılımcının [çalışan kartında](setup-employees) da görünür." },
             { shot: "quality-training", alt: "Eğitimler sekmesi: planlanan ADR eğitimi ve tamamlanan yük emniyeti eğitimi" },
           ],
         },

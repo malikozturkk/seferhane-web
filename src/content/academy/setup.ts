@@ -9,8 +9,8 @@ export const setup: GuideCategory = {
       slug: "setup-company",
       title: "Şirket bilgileri ve logo",
       description: "Unvan, vergi, iletişim ve logo: müşterinizin gördüğü sayfalarda kullanılan bilgiler.",
-      purpose: "Şirketinizin resmî bilgilerini ve logosunu tanımlar. Müşterinize giden teklif sayfası bu bilgilerle hazırlanır.",
-      when: ["Çalışma alanını ilk kez kurarken", "Adres, telefon ya da unvan değiştiğinde", "Müşteriye ilk teklifi göndermeden önce"],
+      purpose: "Şirketinizin resmî bilgilerini ve logosunu tanımlar. Müşterinize giden teklif sayfası ve hesap ekstresi bu bilgilerle hazırlanır.",
+      when: ["Çalışma alanını ilk kez kurarken", "Adres, telefon ya da unvan değiştiğinde", "Müşteriye ilk teklifi ya da ekstreyi göndermeden önce"],
       who: "Şirket yöneticisi ve Müdür",
       place: "Ayarlar & kullanıcılar › Şirket bilgileri",
       sections: [
@@ -18,7 +18,7 @@ export const setup: GuideCategory = {
           id: "bilgileri-girin",
           title: "Şirket bilgilerini girin",
           blocks: [
-            { steps: ["Sol menünün altındaki **Ayarlar & kullanıcılar**’ı açın; **Şirket bilgileri** sekmesi karşınıza gelir.", "**Şirket unvanı**, **Vergi dairesi**, **Vergi numarası** ve **Merkez adresi** alanlarını doldurun.", "**Telefon** ve **E-posta** yazın. Müşteriniz teklif sayfasından bu bilgilerle size ulaşır.", "**Merkez / şube adı** ile **Departmanlar**’ı yazın; departmanları virgülle ayırın.", "**Değişiklikleri kaydet**’e basın."] },
+            { steps: ["Sol menünün altındaki **Ayarlar & kullanıcılar**’ı açın; **Şirket bilgileri** sekmesi karşınıza gelir.", "**Şirket unvanı**, **Vergi dairesi**, **Vergi numarası** ve **Merkez adresi** alanlarını doldurun.", "**Telefon** ve **E-posta** yazın. Müşteriniz teklif sayfasından bu bilgilerle size ulaşır.", "Varsa **Departmanlar**’ı virgülle ayırarak yazın; çalışan eklerken departman bu listeden seçilir.", "**Değişiklikleri kaydet**’e basın."] },
             { shot: "settings-company", alt: "Ayarlar sayfasında şirket bilgileri formu, firma logosu ve departman listesi" },
           ],
         },
@@ -26,14 +26,14 @@ export const setup: GuideCategory = {
           id: "logo",
           title: "Logonuzu ekleyin",
           blocks: [
-            { p: "**Firma logosu** kartından logonuzu yükleyin. Logo, müşterinize gönderdiğiniz teklif sayfasının başında görünür." },
+            { p: "**Firma logosu** kartından logonuzu yükleyin. Logo, müşterinize gönderdiğiniz tekliflerin ve hesap ekstrelerinin başında görünür." },
             { shot: "settings-logo", alt: "Firma logosu kartı: Logoyu değiştir ve Kaldır düğmeleri" },
             { list: ["PNG, JPG veya WEBP olmalı, 2 MB’ı geçmemeli.", "Zemini şeffaf ya da beyaz olan logo en iyi sonucu verir."] },
           ],
         },
       ],
       related: ["required-documents", "quotes", "setup-users"],
-      keywords: "unvan vergi adres logo departman şube",
+      keywords: "unvan vergi adres logo departman antet",
     },
     {
       slug: "setup-users",
@@ -149,8 +149,8 @@ export const setup: GuideCategory = {
           id: "belirleyin",
           title: "Listeleri belirleyin",
           blocks: [
-            { steps: ["**Zorunlu belgeler** sekmesini açın.", "**Operasyon dosyası** kartında her sefer türü için istenen belgeleri kontrol edin.", "Eklemek için belge adını yazıp **Enter**’a basın; çıkarmak için etiketteki çarpıya basın.", "**Araç ve şoför** kartında **Her yük aracında** ve **Her şoförde** bulunması gerekenleri aynı şekilde düzenleyin."] },
-            { shot: "required-documents", alt: "Zorunlu belgeler ayarı: operasyon tiplerine göre sefer belgeleri, araç ve şoför belgeleri" },
+            { steps: ["**Zorunlu belgeler** sekmesini açın.", "**Operasyon dosyası** kartında her sefer türü için istenen belgeleri kontrol edin.", "Eklemek için belge adını yazıp **Enter**’a basın; çıkarmak için etiketteki çarpıya basın.", "**Araç, dorse ve şoför** kartında **Her çekici ve kamyonda**, **Her dorsede** ve **Her şoförde** bulunması gerekenleri aynı şekilde düzenleyin."] },
+            { shot: "required-documents", alt: "Zorunlu belgeler ayarı: operasyon tiplerine göre sefer belgeleri; araç, dorse ve şoför belgeleri" },
           ],
         },
         {
@@ -165,7 +165,8 @@ export const setup: GuideCategory = {
                   ["Uluslararası", "Navlun sözleşmesi, CMR, TIR karnesi, Gümrük beyannamesi, Teslimat kanıtı (POD)"],
                   ["ADR · Tehlikeli madde", "Sevk irsaliyesi, ADR taşıma evrakı, Kantar fişi, Teslimat kanıtı (POD)"],
                   ["Frigo · Soğuk zincir", "Sevk irsaliyesi, Sıcaklık kaydı, Kantar fişi, Teslimat kanıtı (POD)"],
-                  ["Her yük aracında", "Muayene, Trafik sigortası"],
+                  ["Her çekici ve kamyonda", "Muayene, Trafik sigortası"],
+                  ["Her dorsede", "Muayene"],
                   ["Her şoförde", "Ehliyet, SRC"],
                 ],
               },
@@ -180,7 +181,7 @@ export const setup: GuideCategory = {
             {
               list: [
                 "**Sefer dosyası:** Belgeler tamamlanmadan ya da “Gerekmiyor” denmeden dosya kapanmaz.",
-                "**Araç ve şoför:** Eksik olan **Belge & uyum › Eksik belgeler** sekmesinde listelenir ve sefer planlarken uyarı çıkar.",
+                "**Araç, dorse ve şoför:** Eksik olan **Belge & uyum › Eksik belgeler** sekmesinde listelenir ve sefer planlarken uyarı çıkar.",
                 "**Hizmet araçları:** Yük taşımadıkları için bu listeden muaftır.",
               ],
             },
@@ -190,7 +191,7 @@ export const setup: GuideCategory = {
         },
       ],
       related: ["upload-documents", "trip-documents", "expiring-documents"],
-      keywords: "evrak şablon irsaliye ruhsat muayene sigorta ehliyet src psikoteknik pod cmr adr",
+      keywords: "evrak şablon irsaliye ruhsat muayene sigorta ehliyet src psikoteknik pod cmr adr dorse",
     },
     {
       slug: "notifications",
@@ -218,6 +219,7 @@ export const setup: GuideCategory = {
                   ["Teklif yanıtları", "Müşteri teklifi kabul ettiğinde veya reddettiğinde"],
                   ["Hasar & şikâyet", "Yeni dosya açıldığında ve yanıt süresi dolduğunda"],
                   ["Araç bakımı", "Bakım tarihi ya da kilometresi yaklaştığında"],
+                  ["Alacak & borç vadesi", "Bir tahsilatın ya da ödemenin vadesi geldiğinde ve geçtiğinde"],
                   ["Haftalık raporlar", "Zamanlanan rapor hazır olduğunda"],
                   ["Duyurular", "Yeni duyuru yayınlandığında"],
                 ],
@@ -234,7 +236,7 @@ export const setup: GuideCategory = {
         },
       ],
       related: ["navigation", "automation", "announcements"],
-      keywords: "bildirim e-posta mail günlük özet uyarı",
+      keywords: "bildirim e-posta mail günlük özet uyarı vade hatırlatma",
     },
     {
       slug: "setup-employees",
@@ -249,7 +251,7 @@ export const setup: GuideCategory = {
           id: "ekleyin",
           title: "Çalışan ekleyin",
           blocks: [
-            { steps: ["**Çalışan ekle** düğmesine basın.", "**Ad soyad** yazın, **Rol** seçin: Şoför, Ofis çalışanı, Müdür ya da Şirket yöneticisi.", "**Telefon** ve **İşe giriş tarihi**ni girin.", "Şoförse **SRC belgesi** türünü ve varsa **Atanan araç**’ı seçin; ofis çalışanıysa **Departman** yazın.", "**Kaydı oluştur**’a basın."] },
+            { steps: ["**Çalışan ekle** düğmesine basın.", "**Ad soyad** yazın, **Rol** seçin: Şoför, Ofis çalışanı, Müdür ya da Şirket yöneticisi.", "**Telefon** ve **İşe giriş tarihi**ni girin.", "Şoförse **SRC belgesi** türünü ve varsa **Atanan araç**’ı seçin; ofis çalışanıysa **Departman**’ı listeden seçin (departmanlar [Şirket bilgileri](setup-company)’nde tanımlanır).", "**Kaydı oluştur**’a basın."] },
             { shot: "employee-add", alt: "Çalışan ekle penceresi: ad soyad, rol, telefon, işe giriş tarihi, atanan araç ve SRC belgesi" },
             { tip: "Şoförün telefonunu eksiksiz yazın. Sefer planını iletirken bu numara karşınıza çıkar." },
           ],
@@ -266,7 +268,7 @@ export const setup: GuideCategory = {
           title: "Listeyi okuyun",
           blocks: [
             { shot: "people", alt: "Çalışan listesi: atanan araç, belge ve iletişim bilgisi, durum" },
-            { p: "Üstteki kutular aktif çalışan sayısını, bugün seferde olanları, aracı olmayan şoförleri ve belgesi dolan şoförleri gösterir. Bir satıra bastığınızda kart açılır; kartta eğitimler ve işlem geçmişi de vardır." },
+            { p: "Üstteki kutular aktif çalışan sayısını, bugün seferde olanları, aracı olmayan şoförleri, belgesi dolan ve belgesi eksik şoförleri gösterir. Bir satıra bastığınızda kart açılır; kartta eğitimler ve işlem geçmişi de vardır." },
             { shot: "employee-card", alt: "Şoför kartı: rol, telefon, atanan araç, SRC belgesi, eğitimler ve işten ayrılış" },
           ],
         },
@@ -277,7 +279,7 @@ export const setup: GuideCategory = {
     {
       slug: "setup-vehicles",
       title: "Araçlar",
-      description: "Çekici, kamyon ve hizmet araçlarınızı ekleyin, şoförlerini atayın.",
+      description: "Çekici, kamyon, dorse ve hizmet araçlarınızı ekleyin, şoförlerini atayın.",
       purpose: "Filonuzu tanımlar. Sefer planlama, belge takibi, bakım ve araç masrafı bu kartlar üzerinden yürür.",
       when: ["Kurulumda, şoförleri ekledikten sonra", "Filoya yeni araç katıldığında", "Aracın şoförü değiştiğinde"],
       who: "Şirket yöneticisi, Müdür ve Filo",
@@ -288,23 +290,33 @@ export const setup: GuideCategory = {
           id: "ekleyin",
           title: "Araç ekleyin",
           blocks: [
-            { steps: ["**Araç ekle** düğmesine basın.", "**Plaka**, **Marka / model** ve **Model yılı** yazın.", "**Araç tipi** seçin: Çekici, Kamyon ya da Hizmet aracı.", "Yük aracıysa **Kasa / dorse tipi** ve **Kapasite** girin. Planlama, yükün istediği kasa ve tonajla bunları karşılaştırır.", "**Güncel kilometre**yi yazın; bakım takibi buradan başlar.", "**Şoför** seçin. Atama geçiciyse **Atama bitiş tarihi** girin, boş bırakırsanız süresiz olur.", "**Kaydı oluştur**’a basın."] },
-            { shot: "vehicle-add", alt: "Araç ekle penceresi: plaka, marka, araç tipi, kasa tipi, kapasite, kilometre ve şoför" },
+            { steps: ["**Araç ekle** düğmesine basın.", "**Plaka** yazın, **Araç tipi** seçin: Çekici, Kamyon, Dorse ya da Hizmet aracı.", "**Marka / model** ve **Model yılı** yazın. Yük aracıysa **Kasa / dorse tipi** ve **Kapasite** girin; planlama, yükün istediği kasa ve tonajla bunları karşılaştırır.", "**Güncel kilometre**yi yazın; bakım takibi buradan başlar.", "Çekiciyse bağlı olduğu **Dorse**’yi seçin; dorse henüz kayıtlı değilse sonra da bağlayabilirsiniz.", "**Şoför** seçin. Atama geçiciyse **Atama bitiş tarihi** girin, boş bırakırsanız süresiz olur.", "**Kaydı oluştur**’a basın."] },
+            { shot: "vehicle-add", alt: "Araç ekle penceresi: plaka, araç tipi, kasa tipi, marka, kapasite, kilometre, dorse ve şoför" },
+            { tip: "Filonuz Excel’de duruyorsa tek tek eklemeyin; [listenizi aktarın](setup-data-import)." },
+          ],
+        },
+        {
+          id: "dorse",
+          title: "Dorseleri ekleyin",
+          blocks: [
+            { p: "Her dorse kendi plakasıyla bir araç kaydıdır; böylece muayenesi, bakımı ve masrafı ayrı izlenir." },
+            { steps: ["**Araç ekle**’ye basın, **Araç tipi** olarak **Dorse** seçin.", "**Kasa / dorse tipi**ni ve **Kapasite**yi girin. Şoför ve kilometre sorulmaz.", "**Kaydı oluştur**’a basın.", "Bağlamak için çekicinin kartını açıp dorseyi seçin. Bkz. [Araç kartı](vehicle-card#dorse)."] },
+            { list: ["Yük dorsede taşındığı için planlama, kasa tipini ve kapasiteyi bağlı dorseden okur.", "Dorse tek başına sefere atanmaz; çekicisiyle birlikte gider.", "Dorseler paketinizdeki araç sınırına **sayılmaz**."] },
           ],
         },
         {
           id: "liste",
           title: "Listeyi okuyun",
           blocks: [
-            { shot: "fleet", alt: "Araç listesi: tip ve kapasite, atanan çalışan, kilometre, durum ve sıradaki bakım" },
-            { p: "**Durum** sütunu seferlerden kendiliğinden güncellenir: Müsait, Yüklemede, Yolda. **Bakımda** durumunu siz seçersiniz; bakımdaki araca sefer atanamaz. **Bakım / atama** sütunu sıradaki bakımı ve şoför atamasının süresini gösterir." },
+            { shot: "fleet", alt: "Araç listesi: tip, kapasite ve dorse, atanan çalışan, kilometre, durum ve sıradaki bakım" },
+            { p: "Üstteki kutular sahadaki ve bakımdaki araçları, belgesi dolan ve zorunlu belgesi eksik araçları sayar. **Durum** sütunu seferlerden kendiliğinden güncellenir: Müsait, Yüklemede, Yolda. **Bakımda** durumunu siz seçersiniz; bakımdaki araca sefer atanamaz. Belgesi yaklaşan ya da dolan araç aynı sütunda yazar. Şoför ataması süreliyse bitiş günü şoförün altındadır." },
           ],
         },
         {
           id: "siradaki",
           title: "Sıradaki adım: belgeler",
           blocks: [
-            { p: "Araç eklendiğinde zorunlu belgeleri henüz yoktur ve **Eksik belgeler** listesine düşer. [Belgelerini yükleyin](upload-documents); aksi hâlde sefer planlarken uyarı alırsınız." },
+            { p: "Araç eklendiğinde zorunlu belgeleri henüz yoktur ve **Eksik belgeler** listesine düşer. [Belgelerini yükleyin ya da tarihlerini Excel’den aktarın](upload-documents); aksi hâlde sefer planlarken uyarı alırsınız." },
           ],
         },
       ],
@@ -316,7 +328,7 @@ export const setup: GuideCategory = {
       title: "Müşteriler",
       description: "Sefer, teklif ve fatura için gereken müşteri kartlarını açın.",
       purpose: "Yük taşıdığınız firmaları tanımlar. Sefer, teklif, tarife, fatura ve cari hesap aynı karta bağlanır.",
-      when: ["Kurulumda", "Yeni bir firmayla çalışmaya başladığınızda", "Müşterinin yetkilisi ya da vadesi değiştiğinde"],
+      when: ["Kurulumda", "Yeni bir firmayla çalışmaya başladığınızda", "Müşterinin yetkilisi, telefonu ya da e-postası değiştiğinde"],
       who: "Şirket yöneticisi, Müdür ve Satış",
       place: "Müşteri & teklif › Müşteriler",
       sections: [
@@ -344,52 +356,74 @@ export const setup: GuideCategory = {
     {
       slug: "setup-data-import",
       title: "Toplu veri aktarımı",
-      description: "Müşteri, araç ve çalışan listelerinizi CSV dosyasıyla tek seferde yükleyin.",
-      purpose: "Onlarca kaydı tek tek yazmak yerine Excel listenizden aktarır. Dosya önce kontrol edilir; hata varsa hiçbir satır kaydedilmez.",
-      when: ["Kurulumda, listeniz uzunsa", "Başka bir programdan Seferhane’ye geçerken", "Filoya ya da ekibe topluca katılım olduğunda"],
-      who: "İlgili modülde kayıt ekleme yetkisi olanlar",
-      place: "Müşteriler, Araçlar ve Çalışanlar listelerinde İçe aktar",
+      description: "Elinizdeki Excel’i olduğu gibi yükleyin: müşteriler, araçlar, çalışanlar, belge tarihleri, yakıt ve HGS ekstreleri.",
+      purpose: "Kayıtları tek tek yazmak yerine kullandığınız listeyi yükletir. Sütun adlarını sizin yerinize eşleştirir, yeni kayıtları ekler, var olanları günceller.",
+      when: ["Kurulumda, listeleriniz Excel’deyse", "Başka bir programdan Seferhane’ye geçerken", "Filoya ya da ekibe topluca katılım olduğunda", "Kilometreleri veya belge tarihlerini topluca güncellerken"],
+      who: "İlgili modülde kayıt ekleme yetkisi olanlar; var olanı güncellemek için düzenleme yetkisi de gerekir",
+      place: "Müşteriler, Araçlar, Çalışanlar ve Belge & uyum listelerinde İçe aktar",
       sections: [
         {
           id: "aktarin",
-          title: "Listeyi aktarın",
+          title: "Listenizi aktarın",
           blocks: [
-            { steps: ["İlgili listede (Müşteriler, Araçlar ya da Çalışanlar) **İçe aktar**’a basın.", "**Şablonu indir** ile örnek dosyayı alın ve Excel’de açın.", "Başlık satırına dokunmadan kayıtlarınızı yazın.", "Excel’de **Farklı kaydet › CSV UTF-8** seçeneğiyle kaydedin.", "Dosyayı pencereye bırakın. Panel satırları kontrol eder ve sorunlu olanları nedeniyle birlikte gösterir.", "Hata yoksa **İçe aktar** düğmesiyle kaydedin."] },
-            { shot: "import", alt: "Araçları içe aktar penceresi: şablonu indir, CSV dosyası seçme alanı ve son aktarımlar" },
+            { steps: ["İlgili listede **İçe aktar**’a basın.", "Excel (.xlsx, .xls) ya da CSV dosyanızı pencereye bırakın. Şablona taşımanıza, sütun adlarını değiştirmenize gerek yok.", "Panel dosyayı hemen kontrol eder. Kaç kaydın ekleneceğini, kaçının güncelleneceğini ve alınamayacak satırları nedeniyle birlikte gösterir.", "**İçe aktar** düğmesiyle kaydedin. Hatalı satırlar atlanır, ötekiler alınır."] },
+            { shot: "import", alt: "Araçları içe aktar penceresi: dosya bırakma alanı ve boş şablon bağlantısı" },
+            { shot: "import-check", alt: "Kontrol sonucu: 3 araç eklenecek, 6 araç güncellenecek; alınamayacak 1 satır nedeniyle birlikte" },
+            { tip: "Alınamayan satırları **Bu satırları indir** ile ayrı bir dosya olarak alın, düzeltip yalnızca onları yeniden yükleyin." },
           ],
         },
         {
           id: "sutunlar",
-          title: "Şablondaki sütunlar",
+          title: "Sütunları kontrol edin",
           blocks: [
+            { p: "Panel sütunları adından tanır: “Plaka no”, “Sürücü adı soyadı”, “Güncel km” gibi yaygın adlar kendiliğinden eşleşir. **… sütun eşleşti** satırını açarsanız dosyanızdaki her sütunun karşılığını görürsünüz." },
+            { shot: "import-columns", alt: "Sütun eşleştirme tablosu: dosyadaki sütun, örnek değer ve Seferhane’deki karşılığı" },
+            { list: ["Yanlış ya da boş kalan bir sütunun karşılığını listeden seçin; almak istemediğinizde **Kullanma** kalsın.", "Dosyanızda olmayan ama gerekli bir bilgi varsa pencere bir kez sorar. Örneğin bütün araçlar çekiciyse **Tür** için “Çekici” seçmeniz yeterlidir; değer yalnızca yeni eklenen kayıtlara yazılır."] },
             {
               table: {
-                head: ["Liste", "Sütunlar"],
+                head: ["Liste", "Neler alınır?"],
                 rows: [
                   ["Müşteriler", "Firma adı, Sektör, Vergi no, Yetkili, E-posta, Telefon, Ülke"],
-                  ["Araçlar", "Plaka, Marka / model, Yıl, Tür, Kapasite, Kilometre"],
-                  ["Çalışanlar", "Ad soyad, Görev, Telefon, E-posta, İşe giriş, SRC"],
+                  ["Araçlar", "Plaka, Marka / model, Yıl, Tür, Kasa tipi, Kapasite, Sahiplik, Kilometre, Şoför, Dorse plakası"],
+                  ["Çalışanlar", "Ad soyad, Görev, Telefon, E-posta, İşe giriş, Departman, SRC, Araç plakası"],
+                  ["Belge tarihleri", "Araçlarda plaka, şoförlerde ad soyad; yanında her belge için bir bitiş tarihi sütunu (Muayene, Trafik sigortası, Ehliyet…)"],
+                  ["Yakıt ve HGS ekstresi", "Plaka, tarih, saat ve tutar. Bkz. [Araç masrafları](vehicle-costs#ekstre)"],
                 ],
               },
             },
           ],
         },
         {
+          id: "ne-olur",
+          title: "Kayıtlı olanlara ne olur?",
+          blocks: [
+            { list: ["**Aynı kayıt ikinci kez açılmaz.** Kayıtlı plakanın, firmanın ya da çalışanın bilgileri dosyadakilerle güncellenir.", "**Boş hücre bilgi silmez.** Yalnızca dolu hücreler yazılır; bütün kilometreleri güncellemek için plaka ve kilometre sütunu yeter.", "**Dorse plakası** kayıtlı değilse o plakayla yeni bir dorse kaydı açılır ve çekicisine bağlanır.", "**Belge tarihinde ileri olan kalır.** Panelde daha geç bitiş tarihli bir belge varsa dosyadaki eski tarih onu değiştirmez."] },
+          ],
+        },
+        {
+          id: "belge-tarihleri",
+          title: "Belge tarihleri aynı dosyadaysa",
+          blocks: [
+            { p: "Araç ve şoför listelerinde muayene, sigorta, ehliyet gibi tarihler çoğu zaman yan sütunlardadır. Panel bunları görünce **Bu dosyada belge tarihleri de var** der. Listeyi aktardıktan sonra **Onları da aktar**’a basın; aynı dosyayı yeniden seçmeniz gerekmez." },
+            { p: "Yalnızca tarihleri aktaracaksanız **Belge & uyum › İçe aktar**’ı kullanın. Boş şablonda kayıtlı araçlarınız ya da şoförleriniz yazılı gelir; tarihleri doldurup yüklersiniz." },
+          ],
+        },
+        {
           id: "bilinmesi-gerekenler",
           title: "Bilmeniz gerekenler",
           blocks: [
-            { list: ["Bir dosyada en fazla **500 satır** olabilir; daha uzun listeyi bölün.", "Tek bir satır bile hatalıysa hiçbiri kaydedilmez. Düzeltip aynı dosyayı yeniden yükleyin; yarım kalan aktarım olmaz.", "Aynı plaka ya da aynı firma ikinci kez eklenemez.", "Seferler, tarifeler ve belgeler dosyayla aktarılmaz; panelden girilir."] },
-            { warning: "Türkçe harfler bozuk görünüyorsa dosya “CSV UTF-8” yerine düz “CSV” olarak kaydedilmiştir. Doğru seçenekle yeniden kaydedin." },
+            { list: ["Bir dosyada en fazla **2.000 satır** olabilir; ekstrelerde sınır **20.000 satır**dır.", "Listeniz yoksa penceredeki **Boş şablonu indirin** bağlantısıyla başlayın.", "Seferler, tarifeler, elle girilen araç masrafları ve cari açılış bakiyeleri dosyayla aktarılmaz; panelden girilir."] },
+            { tip: "Önce çalışanları, sonra araçları aktarın. Araç listesindeki şoför adları kayıtlı çalışanlarla eşleşir ve atamalar kendiliğinden yapılır." },
           ],
         },
       ],
-      related: ["setup-employees", "setup-vehicles", "setup-customers", "data-export"],
-      keywords: "excel csv içe aktar toplu yükleme şablon veri taşıma import",
+      related: ["setup-employees", "setup-vehicles", "setup-customers", "vehicle-costs"],
+      keywords: "excel csv içe aktar toplu yükleme şablon veri taşıma import xlsx sütun eşleştirme liste yükle",
     },
     {
       slug: "upload-documents",
       title: "Araç ve şoför belgelerini yükleme",
-      description: "Ruhsat, muayene, sigorta, ehliyet, SRC… bitiş tarihiyle yükleyin, gerisini panel takip etsin.",
+      description: "Ruhsat, muayene, sigorta, ehliyet, SRC… bitiş tarihiyle yükleyin ya da tarihleri Excel’den aktarın, gerisini panel takip etsin.",
       purpose: "Belgeleri tek yerde toplar ve bitiş tarihlerini izler. Süresi dolan belgeyle yanlışlıkla sefere çıkılmasını engeller.",
       when: ["Kurulumda, araç ve şoförleri ekledikten sonra", "Yeni araç ya da şoför geldiğinde", "Bir belge yenilendiğinde"],
       who: "Şirket yöneticisi, Müdür, Filo, Kalite; Operasyon ve İK yükler, onaya düşer",
@@ -414,6 +448,15 @@ export const setup: GuideCategory = {
           ],
         },
         {
+          id: "excelden",
+          title: "Tarihler Excel’deyse: topluca aktarın",
+          blocks: [
+            { p: "Yüzlerce belgeyi tek tek yüklemeden takibe başlayabilirsiniz. Bitiş tarihleri aktarıldığında süre takibi, uyarılar ve planlama kontrolü hemen çalışır; belgenin dosyasını sonradan eklersiniz." },
+            { steps: ["**Belge & uyum**’da **İçe aktar**’a basın.", "**Araçlar** ya da **Şoförler** seçin.", "Listenizi bırakın: her satırda plaka (ya da ad soyad), yanında belgelerin bitiş tarihleri. Listeniz yoksa boş şablonu indirin; araçlarınız ve şoförleriniz içinde yazılı gelir.", "Sonucu kontrol edip içe aktarın."] },
+            { info: "Panelde daha ileri tarihli bir belge varsa dosyadaki tarih onu değiştirmez. Ayrıntısı: [Toplu veri aktarımı](setup-data-import)." },
+          ],
+        },
+        {
           id: "onay",
           title: "Yüklediğim belge neden “Onay bekliyor”?",
           blocks: [
@@ -422,7 +465,7 @@ export const setup: GuideCategory = {
         },
       ],
       related: ["document-compliance", "expiring-documents", "vehicle-check"],
-      keywords: "evrak yükle ruhsat muayene kasko sigorta ehliyet src bitiş tarihi fotoğraf",
+      keywords: "evrak yükle ruhsat muayene kasko sigorta ehliyet src bitiş tarihi fotoğraf excel tarih aktar",
     },
   ],
 };

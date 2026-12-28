@@ -8,9 +8,9 @@ export const fleet: GuideCategory = {
     {
       slug: "vehicle-card",
       title: "Araç kartı ve şoför ataması",
-      description: "Aracın şoförünü, kilometresini, belgelerini ve bakım planını tek pencerede yönetin.",
-      purpose: "Bir araçla ilgili her şeyi tek pencerede toplar. Şoför değişikliği ve kilometre güncellemesi buradan yapılır.",
-      when: ["Araca yeni şoför atarken ya da şoförü değiştirirken", "Kilometre güncellerken", "Aracın belgesini, bakımını veya masrafını kontrol ederken"],
+      description: "Aracın şoförünü, dorsesini, kilometresini, belgelerini ve bakım planını tek pencerede yönetin.",
+      purpose: "Bir araçla ilgili her şeyi tek pencerede toplar. Şoför ve dorse değişikliği, kilometre güncellemesi buradan yapılır.",
+      when: ["Araca yeni şoför atarken ya da şoförü değiştirirken", "Çekiciye dorse bağlarken", "Kilometre güncellerken", "Aracın belgesini, bakımını veya masrafını kontrol ederken"],
       who: "Filo, Müdür ve Şirket yöneticisi; Operasyon ve Planlama görür",
       place: "Filo & bakım › Araçlar › araç satırı",
       sections: [
@@ -18,8 +18,8 @@ export const fleet: GuideCategory = {
           id: "kart",
           title: "Kartı okuyun",
           blocks: [
-            { shot: "vehicle-card", alt: "Araç kartı: durum, şoför, kilometre, bağlı belgeler ve bakım planı" },
-            { p: "**Bağlı belgeler** bölümü aracın belgelerini kalan süreleriyle gösterir; süresi dolan belge kırmızıdır. Belge adına basınca belge açılır." },
+            { shot: "vehicle-card", alt: "Araç kartı: durum, şoför, dorse, kilometre, sıradaki bakım, bakım aralığı ve bağlı belgeler" },
+            { p: "**Bağlı belgeler** bölümü aracın belgelerini kalan süreleriyle gösterir; süresi dolan belge kırmızıdır. Zorunlu olup hiç yüklenmemiş belge **Eksik** olarak yazar. Belge adına basınca belge açılır." },
           ],
         },
         {
@@ -28,6 +28,15 @@ export const fleet: GuideCategory = {
           blocks: [
             { steps: ["Araç satırına basıp kartı açın.", "Kartın ortasındaki listeden yeni şoförü seçin; seçtiğiniz anda kaydedilir.", "Atama geçiciyse yanındaki alana bitiş tarihini girin. Boş bırakırsanız atama süresiz olur."] },
             { info: "Bu değişiklik aracın bundan sonraki seferleri içindir. Yalnızca tek bir seferin şoförünü değiştirecekseniz [sefer dosyasından](trip-changes) yapın." },
+          ],
+        },
+        {
+          id: "dorse",
+          title: "Çekiciye dorse bağlayın",
+          blocks: [
+            { p: "Dorseler de filonuza kendi plakasıyla eklenir ([araç tipi: Dorse](setup-vehicles#dorse)); böylece muayenesi ve bakımı ayrı izlenir." },
+            { steps: ["Çekicinin kartını açın.", "Şoförün altındaki listeden dorseyi seçin; seçtiğiniz anda kaydedilir.", "Dorse değiştiğinde aynı yerden yenisini seçin."] },
+            { list: ["Yük dorsede taşındığı için **kasa tipi ve kapasite dorseden okunur**.", "Dorsenin muayenesi dolmuşsa ya da dorse bakımdaysa çekici sefere verilemez.", "Bir dorse aynı anda tek çekiciye bağlıdır; başka çekicide seçerseniz eskisinden ayrılır."] },
           ],
         },
         {
@@ -41,12 +50,14 @@ export const fleet: GuideCategory = {
           id: "durum",
           title: "Aracı bakıma alın veya bilgilerini değiştirin",
           blocks: [
-            { p: "**Kartı düzenle** ile plaka, tip, kapasite ve **Durum** değişir. Araç servisteyken durumu **Bakımda** yapın: planlamada boş görünmez ve sefere atanamaz. Servisten çıkınca **Müsait**’e çevirin." },
+            { p: "**Kartı düzenle** ile plaka, tip, kapasite ve **Durum** değişir. Araç servisteyken durumu **Bakımda** yapın: planlamada boş görünmez ve sefere atanamaz." },
+            { shot: "vehicle-maintenance-until", alt: "Araç kartını düzenle: durum Bakımda, bakımdan dönüş tarihi 30 Aralık 2026" },
+            { p: "**Bakımdan dönüş tarihi**ni de yazarsanız araç o gün kendiliğinden **Müsait** olur ve dönüşten sonrası için şimdiden sefer planlayabilirsiniz. Tarih yazmazsanız servisten çıkınca durumu siz değiştirirsiniz." },
           ],
         },
       ],
       related: ["maintenance", "vehicle-costs", "offboarding"],
-      keywords: "şoför değiştir atama kilometre araç detayı zimmet",
+      keywords: "şoför değiştir atama kilometre araç detayı zimmet dorse bağla bakımda dönüş tarihi",
     },
     {
       slug: "vehicle-costs",
@@ -67,6 +78,16 @@ export const fleet: GuideCategory = {
           ],
         },
         {
+          id: "ekstre",
+          title: "Yakıt kartı ve HGS ekstresini yükleyin",
+          blocks: [
+            { p: "Yakıtı ve geçişleri tek tek yazmak yerine firmanızdan gelen ekstreyi olduğu gibi yükleyin. Panel her satırı plakaya ve güne göre doğru yere yazar: araç o gün seferdeyse sefer giderine, değilse araç masrafına." },
+            { steps: ["**Ekstre yükle**’ye basıp **Yakıt kartı ekstresi** ya da **HGS ekstresi**ni seçin.", "Excel veya CSV dosyasını bırakın. Sütunlar kendiliğinden eşleşir.", "Sonucu okuyun: kaç satır işlenecek, kaçı seferlere, kaçı araçlara yazılacak.", "**Satırı içe aktar** düğmesine basın."] },
+            { shot: "statement-check", alt: "Yakıt kartı ekstresi yükle penceresi: işlenecek satırlar, seferlere ve araçlara düşen tutar, alınamayacak satır ve elle girilmiş yakıt uyarısı" },
+            { list: ["**Alınamayacak satırlar:** plakası filonuzda olmayan satırlar aktarılmaz. **Bu satırları indir** ile ayrı bir dosya olarak alabilirsiniz.", "**Bilmeniz gerekenler:** aynı seferde elle girilmiş yakıt gideri varsa uyarır; ikisi aynı harcamaysa birini silin.", "**Aynı ekstreyi iki kez yüklerseniz** satırlar tekrar yazılmaz.", "**Yanlış dosya yüklerseniz** aynı pencereyi yeniden açın, alttaki **Son aktarımlar** listesinde **Geri al** deyin; o ekstreden yazılan bütün giderler kalkar."] },
+          ],
+        },
+        {
           id: "grafikler",
           title: "Grafikleri okuyun",
           blocks: [
@@ -79,29 +100,41 @@ export const fleet: GuideCategory = {
           id: "liste",
           title: "Kayıtları listeleyin veya düzeltin",
           blocks: [
-            { p: "**Liste** görünümü her masrafı satır satır gösterir. Yanlış girilen masrafı açıp **Masrafı iptal et** deyin ve doğrusunu yeniden ekleyin." },
-            { shot: "vehicle-costs-list", alt: "Masraf listesi: tarih, plaka, kalem, açıklama, fatura / fiş ve tutar" },
+            { p: "**Liste** görünümü her masrafı satır satır gösterir. Arama alanına plakayı ya da açıklamadan bir sözcük yazarak aradığınızı bulun." },
+            { shot: "vehicle-costs-list", alt: "Masraf listesi: arama alanı, tarih, plaka, kalem, açıklama, fatura / fiş ve tutar" },
+            { p: "Yanlış girilen masrafı açıp **Düzenle** ile düzeltin. Hiç olmaması gereken bir kayıtsa **Masrafı iptal et** deyin; toplamlardan çıkar." },
           ],
         },
       ],
       related: ["maintenance", "vehicle-card", "trip-costs"],
-      keywords: "masraf gider yakıt lastik kasko sigorta ceza servis kilometre başı maliyet",
+      keywords: "masraf gider yakıt lastik kasko sigorta ceza servis kilometre başı maliyet ekstre yakıt kartı hgs yükle",
     },
     {
       slug: "maintenance",
       title: "Bakım planı",
-      description: "Tarihe ya da kilometreye göre bakım planlayın; yaklaşınca panel hatırlatsın.",
-      purpose: "Periyodik bakımların unutulmasını önler. Bakım yapıldığında masrafı ve sıradaki bakımı aynı anda kaydeder.",
+      description: "Bakım aralığını bir kez girin; sıradaki bakımı panel hesaplasın, yaklaşınca hatırlatsın.",
+      purpose: "Periyodik bakımların unutulmasını önler. Aralığı bir kez verirsiniz; her bakımdan sonra sıradaki tarih ve kilometre kendiliğinden yazılır.",
       when: ["Yeni araç eklediğinizde", "Araç bakıma girdiğinde ve çıktığında", "Aylık bakım programını hazırlarken"],
       who: "Filo, Müdür ve Şirket yöneticisi",
       place: "Filo & bakım › Araç maliyetleri › Sıradaki bakımlar",
       sections: [
         {
-          id: "planlayin",
-          title: "Bakım planlayın",
+          id: "aralik",
+          title: "Bütün filoya bakım aralığı verin",
           blocks: [
-            { steps: ["**Bakım planla**’ya basın.", "**Araç** seçin.", "**Bakım tarihi**, **Bakım kilometresi** ya da ikisini birden girin. İkisi de varsa hangisi önce gelirse bakım zamanı odur.", "**Planı kaydet**’e basın."] },
-            { shot: "maintenance-plan", alt: "Bakım planla penceresi: araç, bakım tarihi ve bakım kilometresi" },
+            { p: "Araçları tek tek planlamanız gerekmez. Örneğin bütün çekicilere “60.000 kilometrede veya 12 ayda bir” demeniz yeterlidir." },
+            { steps: ["**Sıradaki bakımlar** kartında **Bakım aralığı ver**’e basın.", "**Araçlar** alanından bütün araçları ya da yalnızca çekicileri, kamyonları, dorseleri veya hizmet araçlarını seçin.", "**Kaç kilometrede bir?** ve **Kaç ayda bir?** alanlarını doldurun. İkisini de girerseniz hangisi önce dolarsa bakım zamanı odur.", "**Aralığı kaydet**’e basın."] },
+            { shot: "service-interval", alt: "Bakım aralığı ver penceresi: çekiciler, 60.000 kilometrede bir, 12 ayda bir" },
+            { info: "Bakım planı olmayan araçların sıradaki bakımı bugünden başlayarak hesaplanır. Planı olan araçların planı değişmez; aralık bir sonraki bakımdan sonra işler." },
+            { tip: "Yalnızca birkaç araca vermek için **Araçlar** listesinde satırları işaretleyip üstte çıkan **Bakım aralığı ver**’i kullanın." },
+          ],
+        },
+        {
+          id: "planlayin",
+          title: "Tek bir aracın bakımını planlayın",
+          blocks: [
+            { steps: ["**Bakım planla**’ya basıp **Araç** seçin.", "Aracın aralığını kontrol edin.", "Son bakımın ne zaman yapıldığını biliyorsanız **Sıradaki bakım tarihi** ya da **Sıradaki bakım kilometresi**ni yazın. Boş bırakırsanız aralık bugünden sayılır.", "**Planı kaydet**’e basın."] },
+            { shot: "maintenance-plan", alt: "Bakım planla penceresi: araç, bakım aralığı, sıradaki bakım tarihi ve kilometresi" },
           ],
         },
         {
@@ -110,20 +143,22 @@ export const fleet: GuideCategory = {
           blocks: [
             { shot: "vehicle-maintenance", alt: "Sıradaki bakımlar listesi: zamanı gelen ve yaklaşan bakımlar, Bakım yapıldı düğmeleri" },
             { p: "Liste en yakın bakımı üstte gösterir. Kilometreye bağlı bakımların doğru çalışması için araçların kilometresi güncel olmalıdır; sefer kapanışında girilen dönüş kilometresi bunu sizin yerinize yapar." },
+            { info: "Bakıma 15 gün ya da 1.000 kilometre kala bildirim gelir. Zamanı gelen araçlar [Genel bakış](dashboard) sayfasında da görünür." },
           ],
         },
         {
           id: "yapildi",
           title: "Bakımı tamamlayın",
           blocks: [
-            { steps: ["Listede aracın yanındaki **Bakım yapıldı**’ya basın. Masraf penceresi, **Planlanan bakım yapıldı** işaretli açılır.", "Tarihi ve tutarı girin, faturasını ekleyin.", "**Sonraki bakım tarihi** ya da **kilometresi**ni yazın. İkisi de boş kalırsa aracın bakım planı kalmaz.", "**Masrafı ekle**’ye basın. Tutar araç masraflarına eklenir, yeni bakım listeye girer."] },
-            { shot: "maintenance-done", alt: "Planlanan bakım yapıldı işaretli masraf penceresi: tarih, tutar ve sonraki bakım bilgisi" },
+            { steps: ["Listede aracın yanındaki **Bakım yapıldı**’ya basın. Masraf penceresi, **Periyodik bakım yapıldı** işaretli açılır.", "Tarihi ve tutarı girin, faturasını ekleyin.", "Altta yazan sıradaki bakımı kontrol edin; aralıktan kendiliğinden hesaplanır.", "**Masrafı ekle**’ye basın. Tutar araç masraflarına eklenir, yeni bakım listeye girer."] },
+            { shot: "maintenance-done", alt: "Periyodik bakım yapıldı işaretli masraf penceresi: tarih, tutar ve kendiliğinden hesaplanan sıradaki bakım" },
+            { p: "Araca aralık verilmemişse panel sonraki bakımın tarihini ve kilometresini bu pencerede sorar." },
             { tip: "Araç serviste kalacaksa [araç kartından](vehicle-card) durumunu **Bakımda** yapın; o süre içinde yanlışlıkla sefere yazılmaz." },
           ],
         },
       ],
       related: ["vehicle-costs", "vehicle-card", "automation"],
-      keywords: "bakım servis periyodik yağ değişimi hatırlatma kilometre",
+      keywords: "bakım servis periyodik yağ değişimi hatırlatma kilometre bakım aralığı toplu bakım planı",
     },
     {
       slug: "leaves",
@@ -139,7 +174,7 @@ export const fleet: GuideCategory = {
           id: "talep",
           title: "İzin talebi girin",
           blocks: [
-            { steps: ["**İzinler** sekmesinde **İzin ekle**’ye basın.", "**Çalışan**’ı ve izin tarihlerini seçin.", "**Onaylayan** alanında **Tüm yöneticiler** kalırsa onay yetkisi olan herkes onaylayabilir; bir kişi seçerseniz yalnızca o kişi onaylar.", "**Açıklama**’ya nedenini yazın (yıllık izin, sağlık izni…).", "**İzni kaydet**’e basın. Onaylayacak kişilere bildirim gider."] },
+            { steps: ["**İzinler** sekmesinde **İzin ekle**’ye basın.", "**Çalışan**’ı seçin, izin tarihlerini takvimden işaretleyin ya da yazın.", "**Onaylayan** alanında **Tüm yöneticiler** kalırsa onay yetkisi olan herkes onaylayabilir; bir kişi seçerseniz yalnızca o kişi onaylar.", "**Açıklama**’ya nedenini yazın (yıllık izin, sağlık izni…).", "**İzni kaydet**’e basın. Onaylayacak kişilere bildirim gider."] },
             { shot: "leave-add", alt: "İzin ekle penceresi: çalışan, izin tarihleri, onaylayan ve açıklama" },
           ],
         },
@@ -166,32 +201,43 @@ export const fleet: GuideCategory = {
     {
       slug: "advances",
       title: "Avanslar",
-      description: "Maaş avansı ve sefer avans farklarını tek listede izleyin.",
-      purpose: "Çalışanlara verilen avansları ve sefer sonunda çıkan farkları kaydeder; kimden ne alınacağı belli olur.",
-      when: ["Çalışana avans verdiğinizde", "Sefer avansı hesaplaşması açık kaldığında", "Ay sonunda maaş hazırlığı yaparken"],
+      description: "Her çalışanın verilen avansını, harcadığını ve kalanını tek hesapta görün.",
+      purpose: "Her çalışanın tek bir avans hesabı vardır. Verilen avanslar, yolda ödenen giderler ve geri alınan tutarlar aynı hesapta toplanır; kimden ne alınacağı ya da kime ne ödeneceği her an bellidir.",
+      when: ["Çalışana avans verdiğinizde", "Şoförle hesaplaşırken", "Ay sonunda maaş hazırlığı yaparken"],
       who: "İK, Müdür ve Şirket yöneticisi",
       place: "Çalışanlar & İK › Avanslar",
       plan: "compliance",
       sections: [
         {
           id: "liste",
-          title: "Avans ekleyin ve izleyin",
+          title: "Hesapları izleyin",
           blocks: [
-            { shot: "advances", alt: "Avans listesi: verilen avanslar, seferlerden kalan avans farkları, tarih, durum ve tutar" },
-            { steps: ["**Avanslar** sekmesinde **Avans ekle**’ye basın.", "Çalışanı, tutarı ve tarihi girin.", "Açıklamaya nasıl geri alınacağını yazın (ör. “Ocak maaşından düşülecek”).", "İsterseniz dekontu ya da imzalı belgeyi ekleyip kaydedin."] },
+            { shot: "advances", alt: "Avans hesapları: çalışan, verilen, harcanan, kapatılan, kalan ve son hareket" },
+            { list: ["**Verilen:** çalışana verdiğiniz bütün avanslar.", "**Harcanan:** seferlerde **Şoför ödedi** işaretiyle girilen giderler.", "**Kapatılan:** elden geri alınan ya da ödenen tutarlar.", "**Kalan:** sarıysa çalışandan geri alınacak, kırmızıysa çalışana ödenecek para vardır."] },
           ],
         },
         {
-          id: "sefer-farki",
-          title: "Sefer avansından gelen kayıtlar",
+          id: "avans-verin",
+          title: "Avans verin",
           blocks: [
-            { p: "Sefer kapanışında verilen avans ile şoförün harcadığı tutar eşit değilse fark buraya kendiliğinden düşer. Para el değiştirip seferde **Ödendi işaretle** denince durum **Ödendi** olur." },
-            { info: "Bu kayıtlar yalnızca [sefer kapanışından](trip-closing) düzeltilir. Gideri ya da avansı orada değiştirdiğinizde buradaki tutar da güncellenir." },
+            { steps: ["**Avanslar** sekmesinde **Avans ver**’e basın.", "Çalışanı seçip tutarı yazın.", "İsterseniz dekontu ya da imzalı belgeyi ekleyin, açıklamaya notunuzu yazın (ör. “Ocak maaşından düşülecek”).", "**Avansı kaydet**’e basın."] },
+            { shot: "advance-add", alt: "Avans ver penceresi: çalışan, tutar, dekont ve açıklama" },
+            { p: "Sefer dosyasından verilen avans da aynı hesaba yazılır; iki yerde ayrı ayrı girmezsiniz." },
+          ],
+        },
+        {
+          id: "hareketler",
+          title: "Hareketlere bakın ve hesabı kapatın",
+          blocks: [
+            { p: "Çalışana basınca hesabının bütün hareketleri açılır: avanslar, yol giderleri, kapatmalar ve hangi seferden geldikleri." },
+            { shot: "advance-account", alt: "Bir şoförün avans hesabı: verilen, harcanan, geri alınacak tutar ve seferlere göre hareketler" },
+            { list: ["**Hesabı kapat:** kalan parayı elden aldığınızda ya da ödediğinizde. Tamamını almadıysanız aldığınız tutarı yazın, gerisi hesapta durur.", "**Düzenle:** yanlış yazılan avansın tutarını ya da tarihini düzeltir.", "**Geri al:** yanlış girilen kaydı hesaptan çıkarır."] },
+            { info: "Yol giderleri [sefer dosyasından](trip-costs) düzeltilir; orada değiştirdiğinizde hesap da güncellenir." },
           ],
         },
       ],
       related: ["trip-closing", "leaves"],
-      keywords: "avans maaş şoför borcu mahsup",
+      keywords: "avans maaş şoför borcu mahsup avans hesabı hesabı kapat dekont harcanan kalan",
     },
     {
       slug: "driver-performance",
