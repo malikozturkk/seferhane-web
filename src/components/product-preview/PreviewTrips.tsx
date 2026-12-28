@@ -1,15 +1,17 @@
 import { ArrowRight } from "lucide-react";
 import { cx } from "@/lib/format";
-import { previewTrips } from "./previewContent";
+import { previewTrips, type PreviewText } from "./previewContent";
 import styles from "./PreviewTrips.module.css";
 
-export function PreviewTrips() {
+type PreviewTripsProps = { text: PreviewText["trips"]; cities: PreviewText["cities"] };
+
+export function PreviewTrips({ text, cities }: PreviewTripsProps) {
   return (
     <>
       <div className={styles.heading}>
-        <strong>Güncel seferler</strong>
+        <strong>{text.title}</strong>
         <span>
-          Tümünü gör
+          {text.all}
           <ArrowRight size={9} />
         </span>
       </div>
@@ -22,11 +24,11 @@ export function PreviewTrips() {
               <small>{trip.customer}</small>
             </p>
             <span className={styles.route}>
-              {trip.from}
+              {cities[trip.from]}
               <ArrowRight size={8} />
-              {trip.to}
+              {cities[trip.to]}
             </span>
-            <b className={cx(styles.status, trip.status === "Yüklemede" && styles.amber)}>{trip.status}</b>
+            <b className={cx(styles.status, trip.status === "loading" && styles.amber)}>{text.statuses[trip.status]}</b>
           </div>
         ))}
       </div>

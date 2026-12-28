@@ -1,10 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { useMessages } from "@/i18n/client";
 import { ContactModal } from "./ContactModal";
 import { useDemoRequest } from "./useDemoRequest";
-
-export const DEFAULT_CONTACT_TITLE = "Birlikte doğru çözümü bulalım";
 
 type ContactContextValue = {
   openContact: (title?: string) => void;
@@ -13,16 +12,17 @@ type ContactContextValue = {
 const ContactContext = createContext<ContactContextValue | null>(null);
 
 export function ContactProvider({ children }: { children: ReactNode }) {
+  const { defaultTitle } = useMessages("contact");
   const [title, setTitle] = useState<string | null>(null);
   /** Her açılışta modalı sıfırdan başlatmak için kullanılır. */
   const [session, setSession] = useState(0);
   /** Talep bilgileri modal kapansa da korunur. */
   const demoRequest = useDemoRequest();
 
-  const openContact = useCallback((nextTitle = DEFAULT_CONTACT_TITLE) => {
+  const openContact = useCallback((nextTitle = defaultTitle) => {
     setTitle(nextTitle);
     setSession((value) => value + 1);
-  }, []);
+  }, [defaultTitle]);
 
   const value = useMemo(() => ({ openContact }), [openContact]);
 

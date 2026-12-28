@@ -1,33 +1,33 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { Overline } from "@/components/ui/Overline";
 import { routes } from "@/config/site";
 import { shots } from "@/content/academy/shots";
+import { Link } from "@/i18n/Link";
+import { getMessages } from "@/i18n/server";
 import styles from "./AcademyTeaser.module.css";
 
 const [width, height] = shots["planning-week"];
 
-export function AcademyTeaser() {
+export async function AcademyTeaser() {
+  const { academy: text } = (await getMessages()).home;
+
   return (
     <section className={styles.teaser}>
       <Container className={styles.inner}>
         <div>
-          <Overline>SEFERHANE AKADEMİ</Overline>
+          <Overline>{text.overline}</Overline>
           <h2 className={styles.title}>
-            İlk seferden itibaren
-            <br />
-            kendinizden emin olun.
+            <FormattedText>{text.title}</FormattedText>
           </h2>
           <p className={styles.text}>
-            Panelin bütün modülleri, gerçek ekran görüntüleriyle.
-            <br />
-            Kurulum, sefer, belge, filo, müşteri ve finans.
+            <FormattedText>{text.text}</FormattedText>
           </p>
           <ButtonLink href={routes.academy} variant="outline">
-            Akademi’yi keşfedin
+            {text.action}
             <ArrowRight size={16} />
           </ButtonLink>
         </div>
@@ -36,11 +36,9 @@ export function AcademyTeaser() {
             <Image src="/academy/planning-week.webp" alt="" width={width} height={height} unoptimized />
           </span>
           <div className={styles.cardBody}>
-            <span className={styles.cardLabel}>KURULUM REHBERİ</span>
+            <span className={styles.cardLabel}>{text.cardLabel}</span>
             <h3 className={styles.cardTitle}>
-              Sıfırdan ilk sefere,
-              <br />
-              adım adım.
+              <FormattedText>{text.cardTitle}</FormattedText>
             </h3>
             <span className={styles.arrow}>
               <ArrowUpRight size={19} />

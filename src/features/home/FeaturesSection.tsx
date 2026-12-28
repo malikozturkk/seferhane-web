@@ -1,52 +1,51 @@
 import { Route, ShieldCheck, TrendingUp } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { routes } from "@/config/site";
+import { getMessages } from "@/i18n/server";
 import { FeatureCard } from "./FeatureCard";
 import { DocumentsIllustration, PlanningIllustration, ProfitIllustration } from "./FeatureIllustrations";
 import styles from "./FeaturesSection.module.css";
 
-export function FeaturesSection() {
+export async function FeaturesSection() {
+  const { home, preview } = await getMessages();
+  const { planning, documents, profit, ...text } = home.features;
+
   return (
     <Container as="section" section>
       <SectionHeading
-        overline="DAHA AZ KARMAŞA. DAHA ÇOK KONTROL."
-        title={
-          <>
-            Parçalar değil,
-            <br />
-            birlikte çalışan bir operasyon.
-          </>
-        }
-        description="Dağınık tabloları, kaybolan evrakı ve bitmeyen telefon trafiğini geride bırakın. Her bilgi, ait olduğu yerde."
+        overline={text.overline}
+        title={<FormattedText>{text.title}</FormattedText>}
+        description={text.description}
       />
       <div className={styles.grid}>
         <FeatureCard
           href={routes.product}
           tone="planning"
           icon={Route}
-          label="PLANLI"
-          title="Her seferin bir planı var."
-          text="Yükü, aracı ve şoförü uygunluk kontrolüyle eşleştirin. Gününüzü tek tahtadan yönetin."
-          illustration={<PlanningIllustration />}
+          label={planning.label}
+          title={planning.title}
+          text={planning.text}
+          illustration={<PlanningIllustration preview={preview} />}
         />
         <FeatureCard
           href={routes.product}
           tone="documents"
           icon={ShieldCheck}
-          label="YERİNDE"
-          title="Evrakınız yolda kalmasın."
-          text="POD’dan sigortaya, tüm belgeler bağlı dosyada. Süreler dolmadan haberiniz olsun."
-          illustration={<DocumentsIllustration />}
+          label={documents.label}
+          title={documents.title}
+          text={documents.text}
+          illustration={<DocumentsIllustration text={documents} preview={preview} />}
         />
         <FeatureCard
           href={routes.product}
           tone="profit"
           icon={TrendingUp}
-          label="GÖRÜNÜR"
-          title="Her seferin karşılığını bilin."
-          text="Gelir ve giderleri kaynağında toplayın. Kârınızı ay sonunda değil, sefer anında görün."
-          illustration={<ProfitIllustration />}
+          label={profit.label}
+          title={profit.title}
+          text={profit.text}
+          illustration={<ProfitIllustration text={profit} />}
         />
       </div>
     </Container>

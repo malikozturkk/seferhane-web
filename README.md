@@ -8,6 +8,7 @@ Seferhane'nin tanıtım (landing) sitesi — Next.js 16 (App Router, Cache Compo
 npm install
 npm run dev      # http://localhost:3000
 npm run build && npm start
+npm run check:i18n   # Akademi ve sözlükler bütün dillerde aynı iskelette mi?
 ```
 
 Ortam değişkeni (isteğe bağlı):
@@ -18,6 +19,8 @@ Ortam değişkeni (isteğe bağlı):
 | `NEXT_PUBLIC_APP_URL` | `https://panel.seferhane.com` | "Panele giriş" bağlantısının hedefi |
 
 ## Sayfalar
+
+Türkçe adresler öneksizdir; öteki diller aynı yolların önüne kendi önekini alır (`/en`, `/en/pricing` …).
 
 | Rota | İçerik |
 | --- | --- |
@@ -32,10 +35,11 @@ Ortam değişkeni (isteğe bağlı):
 
 ```
 src/
-  app/          Rotalar, layout ve global stiller (sıfırlama + başlık tipografisi)
+  app/          Rotalar (`[lang]/` altında), layout ve global stiller (sıfırlama + başlık tipografisi)
   components/   Sayfalar arası paylaşılan bileşenler (ui, layout, contact, product-preview, ...)
   features/     Sayfaya özel bölümler (home, product, academy, pricing)
-  content/      Metin ve veri kaynakları (modüller, rehberler, fiyatlar, SSS)
+  content/      Dilden bağımsız veri (modüller, fiyatlar) ve her dilde Akademi rehberleri
+  i18n/         Diller, dil sözlükleri ve dile göre bağlantı
   config/       Rotalar, navigasyon ve site ayarları
   lib/          Küçük yardımcılar (biçimlendirme, className birleştirme)
 ```
@@ -45,19 +49,38 @@ src/
   `.ebeveyn .cocuk` biçiminde daha yüksek özgüllükle yazar.
 - Fiyatlar `src/content/pricing.ts` içindedir; yıllık avantaj yüzdesi bu fiyatlardan hesaplanır.
 
+## Diller
+
+Diller tek yerde tanımlıdır: `src/i18n/config.ts`. Yönlendirme, dil seçici, `hreflang`, sitemap ve statik üretim bu listeden
+beslenir. Bugün Türkçe (varsayılan, öneksiz) ve İngilizce (`/en`) var.
+
+- **Metinler:** `src/i18n/messages/<dil>/`. Türkçe sözlük tipi belirler; başka dilde eksik kalan metin derlemeyi durdurur.
+  `\n` satır başı, `*x*` vurgu, `**x**` kalın (`FormattedText`), `{ad}` sonradan doldurulan alandır (`fill`).
+- **Sunucu bileşeni:** `await getMessages()`, `await getLocale()`. **İstemci bileşeni:** `useMessages("bölüm")`, `useLocale()`;
+  tarayıcıya hangi bölümlerin gideceğini en yakın `<ClientMessages namespaces={[…]}>` söyler.
+- **Bağlantılar:** `@/i18n/Link` okuyucunun dilinde kalır; `next/link` ESLint ile kapalıdır.
+- **Adresler:** sayfalar `app/[lang]/` altındadır; öneksiz adresleri `next.config.ts` varsayılan dile bağlar.
+
+**Dil eklemek:** `config.ts` içindeki `locales` listesine dili yazın, `messages/<dil>/` ve `content/academy/<dil>/` klasörlerini
+çevirip `messages/index.ts` ile `content/academy/index.ts` içine ekleyin. TypeScript ve `npm run check:i18n` eksikleri gösterir.
+
 ## Akademi
 
-Panelin kullanım kılavuzu. Rehberler `src/content/academy/` altında, her kategori kendi dosyasındadır; menü, arama,
+Panelin kullanım kılavuzu. Rehberler `src/content/academy/<dil>/` altında, her kategori kendi dosyasındadır; menü, arama,
 önceki/sonraki bağlantıları, sitemap ve sayfalar bu verilerden üretilir.
 
 **Rehber eklemek:** ilgili kategori dosyasına bir `Guide` ekleyin (`types.ts` alanları anlatır). Dosyadaki sıra, menüdeki ve
 "Sıradaki" bağlantısındaki sıradır. Metinlerde `**kalın**`, `[yazı](rehber)` ve `[yazı](rehber#bolum)` kullanılabilir.
-Yeni kurulum adımıysa `index.ts` içindeki `setupStages` listesine de yazın.
+Yeni kurulum adımıysa `<dil>/index.ts` içindeki `setupStages` listesine de yazın. Rehberi bütün dillerde ekleyin: adresler, bölüm
+kimlikleri, blok sırası ve görüntüler her dilde aynıdır (`npm run check:i18n`).
+
+**İngilizce rehberler:** panel yalnızca Türkçe olduğu için düğme ve menü adları ekrandaki gibi kalın ve Türkçe yazılır, İngilizcesi
+parantezle verilir: `**Yeni sefer** (New trip)`. Panel çok dilli olunca adlar ve görüntüler de çevrilecek.
 
 **Görüntü eklemek:** panelin iki kat çözünürlüklü görüntüsünü `public/academy/<ad>.webp` olarak koyun, ekrandaki (yarı) boyutunu
 `src/content/academy/shots.ts` içine yazın ve rehberde `{ shot: "<ad>", alt: "…" }` ile kullanın. Görüntülerde gerçek müşteri
 verisi bulunmaz; hepsi örnek "Academy" şirketinden alınmıştır.
 
-**Panel değişince:** ilgili rehberin metnini ve görüntüsünü yenileyin, `index.ts` içindeki `guidesUpdatedAt` tarihini güncelleyin.
+**Panel değişince:** ilgili rehberin metnini bütün dillerde ve görüntüsünü yenileyin, `index.ts` içindeki `guidesUpdatedAt` tarihini güncelleyin.
 
 Bir rehberin adresi değişirse eskisini `next.config.ts` içindeki yönlendirmelere ekleyin.

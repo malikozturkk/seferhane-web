@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { useLocale, useMessages } from "@/i18n/client";
+import { defaultLocale, type Locale } from "@/i18n/config";
 import {
   DEFAULT_PHONE_COUNTRY,
   formatNational,
@@ -9,6 +11,7 @@ import {
   phoneCountry,
   phoneFlag,
   PHONE_COUNTRIES,
+  type PhoneCountry,
 } from "@/lib/phone";
 import styles from "./ContactModal.module.css";
 
@@ -19,8 +22,14 @@ type PhoneFieldProps = {
   required?: boolean;
 };
 
+/** `lib/phone.ts` (shared with the panel) names the countries in Turkish; other languages come from the browser. */
+const countryName = ({ iso, name }: PhoneCountry, locale: Locale) =>
+  locale === defaultLocale ? name : (new Intl.DisplayNames(locale, { type: "region" }).of(iso) ?? name);
+
 /** Country code + national number laid out while typing (532 123 45 67). */
 export function PhoneField({ value, onChange, required }: PhoneFieldProps) {
+  const locale = useLocale();
+  const text = useMessages("contact");
   const [chosen, setChosen] = useState(DEFAULT_PHONE_COUNTRY);
   const parsed = value ? parsePhone(value, chosen) : undefined;
   const country = parsed?.country ?? phoneCountry(chosen) ?? PHONE_COUNTRIES[0];
@@ -35,7 +44,7 @@ export function PhoneField({ value, onChange, required }: PhoneFieldProps) {
         </span>
         <ChevronDown size={12} aria-hidden="true" />
         <select
-          aria-label="Ülke kodu"
+          aria-label={text.countryCode}
           value={country.iso}
           onChange={(event) => {
             const next = phoneCountry(event.target.value) ?? country;
@@ -45,13 +54,13 @@ export function PhoneField({ value, onChange, required }: PhoneFieldProps) {
         >
           {PHONE_COUNTRIES.map((c) => (
             <option key={c.iso} value={c.iso}>
-              {phoneFlag(c.iso)} +{c.dial} {c.name}
+              {phoneFlag(c.iso)} +{c.dial} {countryName(c, locale)}
             </option>
           ))}
         </select>
       </span>
       <input
-        aria-label="Telefon numaranız"
+        aria-label={text.phone}
         required={required}
         type="tel"
         inputMode="tel"

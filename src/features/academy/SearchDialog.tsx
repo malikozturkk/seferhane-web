@@ -1,39 +1,46 @@
 "use client";
 
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CornerDownLeft, Search, X } from "lucide-react";
 import { routes } from "@/config/site";
 import type { SearchEntry } from "@/content/academy/search";
-import { cx } from "@/lib/format";
+import { useLocale, useMessages } from "@/i18n/client";
+import type { Locale } from "@/i18n/config";
+import { Link } from "@/i18n/Link";
+import { localePath } from "@/i18n/routing";
+import { cx, fill } from "@/lib/format";
 import { prepareIndex, searchGuides } from "./searchGuides";
 import styles from "./SearchDialog.module.css";
 
 type Index = ReturnType<typeof prepareIndex>;
 
-const suggestions = ["sefer oluştur", "belge yenileme", "fatura", "kullanıcı davet", "avans", "teklif"];
+const loading = new Map<Locale, Promise<Index>>();
 
-let loading: Promise<Index> | undefined;
+/** Dilin dizini ilk aramada bir kez indirilir. */
+function loadIndex(locale: Locale) {
+  const started = loading.get(locale);
+  if (started) return started;
 
-/** Dizin ilk aramada bir kez indirilir. */
-function loadIndex() {
-  loading ??= fetch(routes.academySearch)
+  const index = fetch(localePath(locale, routes.academySearch))
     .then((response) => {
       if (!response.ok) throw new Error(`Arama dizini alınamadı (${response.status})`);
       return response.json() as Promise<SearchEntry[]>;
     })
     .then(prepareIndex)
     .catch((error: unknown) => {
-      loading = undefined;
+      loading.delete(locale);
       throw error;
     });
-  return loading;
+  loading.set(locale, index);
+  return index;
 }
 
 type SearchDialogProps = { open: boolean; onOpen: () => void; onClose: () => void };
 
 export function SearchDialog({ open, onOpen, onClose }: SearchDialogProps) {
+  const locale = useLocale();
+  const { search: text } = useMessages("guides");
   const router = useRouter();
   const listId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -63,14 +70,14 @@ export function SearchDialog({ open, onOpen, onClose }: SearchDialogProps) {
     }
     if (!dialog.open) dialog.showModal();
     let current = true;
-    loadIndex().then(
+    loadIndex(locale).then(
       (loaded) => current && setIndex(loaded),
       () => current && setFailed(true),
     );
     return () => {
       current = false;
     };
-  }, [open]);
+  }, [open, locale]);
 
   const search = (value: string) => {
     setQuery(value);
@@ -82,7 +89,7 @@ export function SearchDialog({ open, onOpen, onClose }: SearchDialogProps) {
     if (event.key === "ArrowDown") setActive((active + 1) % hits.length);
     else if (event.key === "ArrowUp") setActive((active - 1 + hits.length) % hits.length);
     else if (event.key === "Enter") {
-      router.push(hits[active].href);
+      router.push(localePath(locale, hits[active].href));
       onClose();
     } else return;
     event.preventDefault();
@@ -94,7 +101,7 @@ export function SearchDialog({ open, onOpen, onClose }: SearchDialogProps) {
     <dialog
       ref={dialogRef}
       className={styles.dialog}
-      aria-label="Rehberlerde ara"
+      aria-label={text.label}
       onClose={onClose}
       onClick={(event) => event.target === event.currentTarget && onClose()}
     >
@@ -109,20 +116,20 @@ export function SearchDialog({ open, onOpen, onClose }: SearchDialogProps) {
             aria-expanded={hits.length > 0}
             aria-controls={listId}
             aria-activedescendant={hits.length ? `${listId}-${active}` : undefined}
-            aria-label="Rehberlerde ara"
-            placeholder="Ne yapmak istiyorsunuz?"
+            aria-label={text.label}
+            placeholder={text.trigger}
             autoComplete="off"
             spellCheck={false}
             value={query}
             onChange={(event) => search(event.target.value)}
             onKeyDown={handleKey}
           />
-          <button type="button" className={styles.close} onClick={onClose} aria-label="Aramayı kapat">
+          <button type="button" className={styles.close} onClick={onClose} aria-label={text.close}>
             <X size={18} />
           </button>
         </div>
 
-        <div id={listId} role="listbox" aria-label="Arama sonuçları" className={styles.results}>
+        <div id={listId} role="listbox" aria-label={text.results} className={styles.results}>
           {hits.map((hit, i) => (
             <Link
               key={hit.href}
@@ -147,20 +154,16 @@ export function SearchDialog({ open, onOpen, onClose }: SearchDialogProps) {
         </div>
 
         <div aria-live="polite">
-          {failed && !index && (
-            <p className={styles.empty}>Arama şu an açılamadı. Sayfayı yenileyip yeniden deneyin.</p>
-          )}
+          {failed && !index && <p className={styles.empty}>{text.failed}</p>}
           {typed && index && !hits.length && query === deferredQuery && (
-            <p className={styles.empty}>
-              “{query}” için rehber bulunamadı. Daha kısa bir sözcük deneyin; örneğin “belge” ya da “araç”.
-            </p>
+            <p className={styles.empty}>{fill(text.empty, { query })}</p>
           )}
         </div>
 
         {!typed && (
           <div className={styles.suggestions}>
-            <span>Sık arananlar</span>
-            {suggestions.map((suggestion) => (
+            <span>{text.popular}</span>
+            {text.suggestions.map((suggestion) => (
               <button key={suggestion} type="button" onClick={() => search(suggestion)}>
                 {suggestion}
               </button>

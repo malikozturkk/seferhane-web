@@ -1,9 +1,12 @@
-import Link from "next/link";
 import { routes } from "@/config/site";
-import { getGuide, routines } from "@/content/academy";
+import { getAcademy } from "@/content/academy";
+import { Link } from "@/i18n/Link";
+import { getLocale } from "@/i18n/server";
 import styles from "./Routines.module.css";
 
-export function Routines() {
+export async function Routines() {
+  const { getGuide, routines } = getAcademy(await getLocale());
+
   return (
     <div className={styles.routines}>
       {routines.map((routine) => (

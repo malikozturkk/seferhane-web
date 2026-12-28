@@ -1,7 +1,9 @@
-import type { PreviewMetric } from "./previewContent";
+import type { PreviewText, PreviewVariant } from "./previewContent";
 import styles from "./PreviewMetrics.module.css";
 
-export function PreviewMetrics({ metrics }: { metrics: PreviewMetric[] }) {
+type PreviewMetricsProps = { metrics: PreviewText["variants"][PreviewVariant]["metrics"] };
+
+export function PreviewMetrics({ metrics }: PreviewMetricsProps) {
   return (
     <div className={styles.metrics}>
       {metrics.map((metric) => (

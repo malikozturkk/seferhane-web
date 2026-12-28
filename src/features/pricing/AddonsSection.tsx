@@ -1,35 +1,32 @@
 import { Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { starterAddons } from "@/content/pricing";
+import { getMessages } from "@/i18n/server";
 import { AddonPicker } from "./AddonPicker";
 import { CapacityStrip } from "./CapacityStrip";
-import { PriceList } from "./PriceList";
+import { StarterAddonPrices } from "./StarterAddonPrices";
 import styles from "./AddonsSection.module.css";
 
-export function AddonsSection() {
+export async function AddonsSection() {
+  const { addons, starterAddons } = (await getMessages()).pricing;
+
   return (
     <Container as="section" className={styles.section}>
       <SectionHeading
         compact
-        overline="PAKETİNİZ SİZİNLE BÜYÜSÜN."
-        title="Daha fazlasına hazır olduğunuzda."
-        description={
-          <>
-            Profesyonel paketinize eklentileri seçin.
-            <br />
-            Yukarıdaki aylık toplam anında güncellensin.
-          </>
-        }
+        overline={addons.overline}
+        title={addons.title}
+        description={<FormattedText>{addons.description}</FormattedText>}
       />
       <AddonPicker />
       <CapacityStrip
         icon={Sparkles}
-        title="Başlangıç paketini mi kullanıyorsunuz?"
-        actionLabel="Eklentileri konuşalım"
-        contactTitle="Başlangıç paketime eklenti ekleyelim"
+        title={starterAddons.title}
+        actionLabel={starterAddons.action}
+        contactTitle={starterAddons.contactTitle}
       >
-        <PriceList items={starterAddons} /> — her ikisi de Profesyonel pakette dahildir.
+        <StarterAddonPrices /> {starterAddons.note}
       </CapacityStrip>
     </Container>
   );

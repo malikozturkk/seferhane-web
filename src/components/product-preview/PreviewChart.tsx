@@ -1,19 +1,21 @@
 import { ChevronDown } from "lucide-react";
-import { chartDays } from "./previewContent";
+import type { PreviewText } from "./previewContent";
 import styles from "./PreviewChart.module.css";
 
-export function PreviewChart({ id }: { id: string }) {
+type PreviewChartProps = { id: string; text: PreviewText["chart"] };
+
+export function PreviewChart({ id, text }: PreviewChartProps) {
   const gradientId = `preview-chart-${id}`;
   return (
     <div className={styles.chart}>
       <div className={styles.header}>
-        <strong>Gelir & gider görünümü</strong>
+        <strong>{text.title}</strong>
         <span>
-          Bu hafta
+          {text.period}
           <ChevronDown size={8} />
         </span>
       </div>
-      <svg className={styles.graph} viewBox="0 0 390 112" role="img" aria-label="Örnek haftalık gelir eğilimi">
+      <svg className={styles.graph} viewBox="0 0 390 112" role="img" aria-label={text.alt}>
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
             <stop stopColor="#4e9c7c" stopOpacity=".18" />
@@ -34,7 +36,7 @@ export function PreviewChart({ id }: { id: string }) {
         <path d="M15 89 65 72 115 77 165 43 215 53 265 23 315 31 375 12" stroke="#419272" strokeWidth="2" fill="none" />
       </svg>
       <div className={styles.days}>
-        {chartDays.map((day) => (
+        {text.days.map((day) => (
           <span key={day}>{day}</span>
         ))}
       </div>

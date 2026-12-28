@@ -6,22 +6,25 @@ import { ContactTrigger } from "@/components/contact/ContactTrigger";
 import { ProductPreview } from "@/components/product-preview/ProductPreview";
 import type { PreviewVariant } from "@/components/product-preview/previewContent";
 import { Container } from "@/components/ui/Container";
+import { useMessages } from "@/i18n/client";
 import { cx } from "@/lib/format";
 import styles from "./ProductShowcase.module.css";
 
 const views = [
-  { id: "dashboard", label: "Operasyon görünümü", icon: LayoutDashboard },
-  { id: "documents", label: "Belge & uyum", icon: ShieldCheck },
-  { id: "profit", label: "Maliyet & kârlılık", icon: TrendingUp },
-] satisfies { id: PreviewVariant; label: string; icon: typeof LayoutDashboard }[];
+  { id: "dashboard", icon: LayoutDashboard },
+  { id: "documents", icon: ShieldCheck },
+  { id: "profit", icon: TrendingUp },
+] satisfies { id: PreviewVariant; icon: typeof LayoutDashboard }[];
 
-export function ProductShowcase({ contactTitle }: { contactTitle: string }) {
+export function ProductShowcase() {
+  const { contactTitle, showcase: text } = useMessages("product");
+  const preview = useMessages("preview");
   const [view, setView] = useState<PreviewVariant>("dashboard");
 
   return (
     <Container as="section" size="narrow" id="onizleme">
-      <div className={styles.tabs} role="tablist" aria-label="Ürün görünümleri">
-        {views.map(({ id, label, icon: Icon }) => (
+      <div className={styles.tabs} role="tablist" aria-label={text.label}>
+        {views.map(({ id, icon: Icon }) => (
           <button
             key={id}
             type="button"
@@ -31,20 +34,20 @@ export function ProductShowcase({ contactTitle }: { contactTitle: string }) {
             onClick={() => setView(id)}
           >
             <Icon size={17} />
-            {label}
+            {text[id]}
           </button>
         ))}
       </div>
       <div className={styles.stage}>
-        <ProductPreview variant={view} size="showcase" />
+        <ProductPreview text={preview} variant={view} size="showcase" />
       </div>
       <div className={styles.footer}>
         <span>
           <CircleCheck size={16} />
-          Aynı veri, birbirine bağlı ekranlar.
+          {text.note}
         </span>
         <ContactTrigger title={contactTitle} className={styles.contact}>
-          Demo hesabı için bize ulaşın
+          {text.contact}
           <ArrowRight size={15} />
         </ContactTrigger>
       </div>

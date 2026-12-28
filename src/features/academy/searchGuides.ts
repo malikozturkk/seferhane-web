@@ -1,3 +1,4 @@
+import { routes } from "@/config/site";
 import type { SearchEntry } from "@/content/academy/search";
 
 export type SearchHit = { href: string; title: string; category: string; detail: string };
@@ -68,7 +69,7 @@ export function searchGuides(index: Indexed[], query: string, limit = 8): Search
         {
           score,
           hit: {
-            href: `/academy/${slug}${section ? `#${section.id}` : ""}`,
+            href: routes.guide(section ? `${slug}#${section.id}` : slug),
             title,
             category,
             detail: section ? section.heading : description,

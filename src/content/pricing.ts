@@ -1,4 +1,7 @@
 import { UsersRound, Workflow, type LucideIcon } from "lucide-react";
+import type { Messages } from "@/i18n/messages";
+
+type PricingTexts = Messages["pricing"];
 
 export type BillingCycle = "monthly" | "annual";
 
@@ -16,150 +19,40 @@ export const monthlyPriceFor = (annualMonthlyPrice: number, cycle: BillingCycle)
 /** Yıllık ödemenin aylık ödemeye göre sağladığı avantaj (%). */
 export const annualSavingsPercent = Math.round((1 - 1 / MONTHLY_BILLING_MULTIPLIER) * 100);
 
+/** Fiyatlar ve kurallar; adlar, açıklamalar ve özellikler dil sözlüğündeki `pricing` altındadır. */
 export type Plan = {
-  id: "starter" | "professional" | "enterprise";
-  name: string;
-  label: string;
-  capacity: string;
+  id: keyof PricingTexts["plans"];
   /** Yıllık ödemedeki ay karşılığı; Kurumsal pakette fiyat görüşmeyle belirlenir. */
   annualMonthlyPrice: number | null;
-  customPriceNote?: string;
-  cta: string;
   featured?: boolean;
   /** Eklentiler yalnızca bu pakete eklenebilir. */
   acceptsAddons?: boolean;
-  features: string[];
 };
 
 export const plans: Plan[] = [
-  {
-    id: "starter",
-    name: "Başlangıç",
-    label: "Düzenli bir operasyonun ilk adımı.",
-    capacity: "10 araca kadar · Küçük ekipler",
-    annualMonthlyPrice: 4000,
-    cta: "Bu paketle tanışın",
-    features: [
-      "10 araca kadar kapasite",
-      "2 ofis kullanıcısı",
-      "Operasyon çekirdeği: genel bakış, sefer planlama, operasyon dosyaları",
-      "Sefer kapanışı: WhatsApp’tan gelen POD, fiş, yakıt & km girişi, avans mutabakatı",
-      "Belge & uyum (süre takibi ve uyarılar), görev & iş akışı",
-      "Cari hesaplar ve vade uyarıları",
-      "Filo, çalışan ve hasar kayıtları (temel) + araç maliyetleri",
-      "Temel raporlar, ayarlar & kullanıcı yönetimi",
-      "20 GB depolama · E-posta desteği",
-    ],
-  },
-  {
-    id: "professional",
-    name: "Profesyonel",
-    label: "Operasyon ve kârlılık aynı merkezde.",
-    capacity: "10–50 araç · Büyüyen ekipler",
-    annualMonthlyPrice: 12000,
-    cta: "Bu paketle tanışın",
-    featured: true,
-    acceptsAddons: true,
-    features: [
-      "50 araca kadar kapasite",
-      "10 ofis kullanıcısı",
-      "Başlangıç paketindeki her şey",
-      "Ticari paket: müşteri & online teklif sayfası, tam maliyet & kârlılık, fatura hazırlığı & tahsilat",
-      "Uyum paketi: kalite & denetim, geçiş belgesi kotaları, tam İK, Hasar Pro",
-      "200 GB depolama",
-      "Öncelikli destek: e-posta + iş saatlerinde telefonla canlı destek",
-    ],
-  },
-  {
-    id: "enterprise",
-    name: "Kurumsal",
-    label: "İhtiyaçlarınıza özel bir çalışma merkezi.",
-    capacity: "50+ araç · Büyük filolar & çok şube",
-    annualMonthlyPrice: null,
-    customPriceNote: "Yıllık ödemede ₺28.000/ay’dan başlayan, size özel teklif.",
-    cta: "Fiyat için bize ulaşın",
-    features: [
-      "Sınırsız araç & ofis kullanıcısı",
-      "Tüm özellik paketleri",
-      "Çoklu şube yönetimi",
-      "Analitik & otomasyon, müşteri portalı dahil",
-      "1 TB depolama",
-      "Özel müşteri temsilcisi",
-      "SSO planlaması · Faz 3",
-    ],
-  },
+  { id: "starter", annualMonthlyPrice: 4000 },
+  { id: "professional", annualMonthlyPrice: 12000, featured: true, acceptsAddons: true },
+  { id: "enterprise", annualMonthlyPrice: null },
 ];
 
 export type Addon = {
-  id: string;
-  name: string;
-  description: string;
+  id: keyof PricingTexts["addons"]["items"];
   annualMonthlyPrice: number;
   icon: LucideIcon;
 };
 
 export const addons: Addon[] = [
-  {
-    id: "external",
-    name: "Dış dünya",
-    description: "Müşteri portalı, duyurular, hizmet raporları.",
-    annualMonthlyPrice: 3000,
-    icon: UsersRound,
-  },
-  {
-    id: "analytics",
-    name: "Analitik & otomasyon",
-    description: "Gelişmiş raporlar, kural tasarlayıcı ve otomasyon.",
-    annualMonthlyPrice: 2500,
-    icon: Workflow,
-  },
+  { id: "external", annualMonthlyPrice: 3000, icon: UsersRound },
+  { id: "analytics", annualMonthlyPrice: 2500, icon: Workflow },
 ];
 
-export type PricedItem = {
-  label: string;
+export type StarterAddon = {
+  id: keyof PricingTexts["starterAddons"]["items"];
   annualMonthlyPrice: number;
 };
 
 /** Başlangıç paketine eklenebilen, Profesyonel pakette dahil olan eklentiler. */
-export const starterAddons: PricedItem[] = [
-  { label: "Ticari eklentisi", annualMonthlyPrice: 2500 },
-  { label: "Uyum eklentisi", annualMonthlyPrice: 2000 },
-];
-
-export type Faq = {
-  question: string;
-  answer: string;
-};
-
-export const faqs: Faq[] = [
-  {
-    question: "Şoförlerim için kullanıcı açmam gerekir mi?",
-    answer:
-      "Hayır. Şoförler Seferhane’ye giriş yapmaz; fotoğraf ve bilgileri WhatsApp’tan iletir, ofis ekibiniz dosyaya işler. Müşteri portalı kullanıcıları tüm paketlerde ücretsizdir. Fiyatlandırma araç kapasitesi ve ofis kullanıcısı dilimi üzerinden yapılır. Dorseler araç sayısına dahil edilmez.",
-  },
-  {
-    question: "TMS veya muhasebe programım varsa kullanabilir miyim?",
-    answer:
-      "Evet. Seferhane operasyon, belge, saha ve maliyet süreçlerinizi birleştirir. Fatura kalemlerini hazırlar; fatura kesme ve muhasebe işlemleri mevcut ERP’nizde kalır. Gerçek entegrasyonlar ayrıca değerlendirilir.",
-  },
-  {
-    question: "Nasıl başlıyoruz? Demo hesabı alabilir miyim?",
-    answer:
-      "Bize ulaşın; ekibimiz operasyonunuzu dinler ve şirketinize özel bir demo hesabı hazırlar. Demonun ardından kurulum, veri taşıma ve eğitim birlikte planlanır; 1–2 hafta içinde canlıya geçersiniz.",
-  },
-  {
-    question: "Paketimi daha sonra büyütebilir miyim?",
-    answer:
-      "Evet. Başlangıç paketine Ticari ve Uyum eklentilerini, Profesyonel pakete Dış dünya ve Analitik & otomasyon eklentilerini ekleyebilirsiniz. Daha fazla araç veya ofis kullanıcısı gerektiğinde bir üst pakete geçersiniz. Eklenti ücretleri, yukarıda seçtiğiniz ödeme dönemine göre gösterilir; yıllık ödemede paketlerle aynı oranda avantajlıdır.",
-  },
-  {
-    question: "Kurulum ve veri taşıma dahil mi?",
-    answer:
-      "Veri taşıma, şablon kurulumu ve eğitim gereksinimleri şirketinize göre değerlendirilir. Tek seferlik kurulum ve veri taşıma bedeli, kapsama göre ₺20.000–₺60.000 arasındadır.",
-  },
-  {
-    question: "Fiyatlara KDV dahil mi?",
-    answer:
-      "Hayır. Sayfadaki tüm fiyatlar KDV hariçtir; faturaya %20 KDV eklenir. Yıllık ödemede yıllık tutar tek faturayla, aylık ödemede her ay faturalandırılır.",
-  },
+export const starterAddons: StarterAddon[] = [
+  { id: "commercial", annualMonthlyPrice: 2500 },
+  { id: "compliance", annualMonthlyPrice: 2000 },
 ];

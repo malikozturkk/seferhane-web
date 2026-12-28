@@ -1,0 +1,82 @@
+export const home = {
+  metaTitle: "Lojistiğin tamamı tek merkezde · Seferhane",
+  hero: {
+    overline: "LOJİSTİĞİN YENİ ÇALIŞMA ŞEKLİ",
+    title: "Bütün yollarınız\ntek bir merkezde\n*birleşsin.*",
+    lead: "Sefer planından teslimat kanıtına, belge uyumundan kârlılığa. Lojistik operasyonunuzun tamamını Seferhane ile bir arada yönetin.",
+    action: "Operasyonunuzu ileri taşıyın",
+    contactTitle: "Operasyonunuzu birlikte konuşalım",
+    secondary: "Ürünü keşfedin",
+    assurances: ["1–2 haftada canlıya geçiş", "Tek, bağlı operasyon", "Türkçe arayüz"],
+    visualLabel: "OPERASYONUNUZ, YOLUNDA.",
+    delivered: "Teslimat tamamlandı.",
+    deliveredText: "POD, operasyon dosyasına eklendi.",
+    stamp: "Planla. Taşı. Tamamla.",
+  },
+  segments: {
+    intro: "Filonuzun büyüklüğü değişir.\n**Kontrol sizde kalır.**",
+    owned: "Öz mal filolar",
+    corporate: "Kurumsal filolar",
+    international: "Uluslararası taşımacılar",
+    distribution: "Dağıtım & 3PL filoları",
+  },
+  features: {
+    overline: "DAHA AZ KARMAŞA. DAHA ÇOK KONTROL.",
+    title: "Parçalar değil,\nbirlikte çalışan bir operasyon.",
+    description:
+      "Dağınık tabloları, kaybolan evrakı ve bitmeyen telefon trafiğini geride bırakın. Her bilgi, ait olduğu yerde.",
+    planning: {
+      label: "PLANLI",
+      title: "Her seferin bir planı var.",
+      text: "Yükü, aracı ve şoförü uygunluk kontrolüyle eşleştirin. Gününüzü tek tahtadan yönetin.",
+    },
+    documents: {
+      label: "YERİNDE",
+      title: "Evrakınız yolda kalmasın.",
+      text: "POD’dan sigortaya, tüm belgeler bağlı dosyada. Süreler dolmadan haberiniz olsun.",
+      insuranceNote: "34 ABC 123 · Süre takibi",
+      proof: "Teslimat kanıtı",
+    },
+    profit: {
+      label: "GÖRÜNÜR",
+      title: "Her seferin karşılığını bilin.",
+      text: "Gelir ve giderleri kaynağında toplayın. Kârınızı ay sonunda değil, sefer anında görün.",
+      amountLabel: "SEFER BRÜT KÂRI",
+      amount: "₺6.300",
+      margin: "+%25,7 marj",
+    },
+  },
+  story: {
+    photoAlt: "Yeşil tarlalar arasındaki yolda ilerleyen lojistik aracı",
+    photoLabel: "YOLUNUZ AÇIK OLSUN.",
+    photoText: "İşiniz yolda.\nKontrolü Seferhane’de.",
+    overline: "RİSK, YOLA ÇIKMADAN YAKALANIR.",
+    title: "Ceza ve belge riskini\nyolda değil, ekranda yakalayın.",
+    lead: "Sigortası geçen araç, süresi dolan SRC, kaçan muayene… Seferhane her tarihli belgeyi sizin yerinize izler, dolmadan uyarır ve riskli aracı sefere çıkarmaz. Ceza da sürpriz de yolda değil, daha plan ekranındayken yakalanır.",
+    steps: [
+      {
+        title: "Süreler sizi takip eder.",
+        text: "Sigorta, muayene, SRC ve tüm tarihli belgeler için 30/15/7 gün kala uyarı ve otomatik görev oluşur.",
+      },
+      {
+        title: "Riskli atama baştan engellenir.",
+        text: "Atama anında araç ve şoför belgeleri ile saat çakışması kontrol edilir; “yola çıkabilir mi?” ışığı yanmadan sefer başlamaz.",
+      },
+      {
+        title: "Denetime her an hazırsınız.",
+        text: "Belgeler versiyonlu tek arşivde durur; denetim günü klasör karıştırmak yerine tek aramayla evraka ulaşırsınız.",
+      },
+    ],
+    link: "Belge & uyum nasıl çalışır?",
+  },
+  academy: {
+    overline: "SEFERHANE AKADEMİ",
+    title: "İlk seferden itibaren\nkendinizden emin olun.",
+    text: "Panelin bütün modülleri, gerçek ekran görüntüleriyle.\nKurulum, sefer, belge, filo, müşteri ve finans.",
+    action: "Akademi’yi keşfedin",
+    cardLabel: "KURULUM REHBERİ",
+    cardTitle: "Sıfırdan ilk sefere,\nadım adım.",
+  },
+  contactTitle: "Seferhane ile tanışın",
+  secondaryAction: "Paketleri inceleyin",
+};

@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import { cx } from "@/lib/format";
 import styles from "./TextLink.module.css";
 

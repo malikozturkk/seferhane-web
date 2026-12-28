@@ -1,28 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { FilterTabs, type FilterTabOption } from "@/components/ui/FilterTabs";
+import { FilterTabs } from "@/components/ui/FilterTabs";
 import { moduleGroups, productModules, type ModuleGroup } from "@/content/modules";
-import { capitalizeTr } from "@/lib/format";
+import { useMessages } from "@/i18n/client";
 import { ModuleItem } from "./ModuleItem";
 import styles from "./ModuleExplorer.module.css";
 
 type GroupFilter = ModuleGroup | "all";
 
-const filterOptions: FilterTabOption<GroupFilter>[] = [
-  { value: "all", label: "Tüm modüller" },
-  ...moduleGroups.map((group) => ({ value: group, label: capitalizeTr(group) })),
-];
-
 export function ModuleExplorer() {
+  const text = useMessages("modules");
   const [group, setGroup] = useState<GroupFilter>("all");
   const [expanded, setExpanded] = useState<string | null>(null);
 
+  const filterOptions = [
+    { value: "all" as const, label: text.all },
+    ...moduleGroups.map((value) => ({ value, label: text.groups[value] })),
+  ];
   const visibleModules = productModules.filter((module) => group === "all" || module.group === group);
 
   return (
     <>
-      <FilterTabs label="Modül grupları" options={filterOptions} value={group} onChange={setGroup} />
+      <FilterTabs label={text.filterLabel} options={filterOptions} value={group} onChange={setGroup} />
       <div className={styles.grid}>
         {visibleModules.map((module) => (
           <ModuleItem

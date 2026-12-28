@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMessages } from "@/i18n/client";
 import { cx } from "@/lib/format";
 import styles from "./GuideToc.module.css";
 
@@ -8,6 +9,7 @@ type GuideTocProps = { sections: { id: string; title: string }[] };
 
 /** Sağdaki "Bu sayfada" listesi; okunan bölümü işaretler. */
 export function GuideToc({ sections }: GuideTocProps) {
+  const { toc } = useMessages("guides");
   const [active, setActive] = useState<string | undefined>(sections[0]?.id);
 
   useEffect(() => {
@@ -21,8 +23,8 @@ export function GuideToc({ sections }: GuideTocProps) {
   }, [sections]);
 
   return (
-    <nav className={styles.toc} aria-label="Bu sayfada">
-      <p className={styles.title}>Bu sayfada</p>
+    <nav className={styles.toc} aria-label={toc}>
+      <p className={styles.title}>{toc}</p>
       <ul>
         {sections.map((section) => (
           <li key={section.id}>

@@ -1,19 +1,20 @@
 import type { ReactNode } from "react";
 import { Info, Lightbulb, TriangleAlert } from "lucide-react";
 import type { Block } from "@/content/academy/types";
-import { cx } from "@/lib/format";
+import type { Messages } from "@/i18n/messages";
+import { cx, fill } from "@/lib/format";
 import { RichText } from "./RichText";
 import { Shot } from "./Shot";
 import styles from "./GuideBlocks.module.css";
 
-const callouts = {
-  tip: { label: "İpucu", icon: Lightbulb },
-  info: { label: "Bilgi", icon: Info },
-  warning: { label: "Dikkat", icon: TriangleAlert },
-};
+type ArticleText = Messages["academy"]["article"];
 
-function Callout({ tone, children }: { tone: keyof typeof callouts; children: string }) {
-  const { label, icon: Icon } = callouts[tone];
+const calloutIcons = { tip: Lightbulb, info: Info, warning: TriangleAlert };
+
+type CalloutProps = { tone: keyof typeof calloutIcons; label: string; children: string };
+
+function Callout({ tone, label, children }: CalloutProps) {
+  const Icon = calloutIcons[tone];
   return (
     <aside className={cx(styles.callout, styles[tone])}>
       <Icon size={18} aria-hidden="true" />
@@ -25,7 +26,7 @@ function Callout({ tone, children }: { tone: keyof typeof callouts; children: st
   );
 }
 
-function BlockView({ block }: { block: Block }): ReactNode {
+function BlockView({ block, text }: { block: Block; text: ArticleText }): ReactNode {
   if ("p" in block) {
     return (
       <p>
@@ -68,13 +69,14 @@ function BlockView({ block }: { block: Block }): ReactNode {
       </div>
     );
   }
-  if ("tip" in block) return <Callout tone="tip">{block.tip}</Callout>;
-  if ("info" in block) return <Callout tone="info">{block.info}</Callout>;
-  if ("warning" in block) return <Callout tone="warning">{block.warning}</Callout>;
+  if ("tip" in block) return <Callout tone="tip" label={text.tip}>{block.tip}</Callout>;
+  if ("info" in block) return <Callout tone="info" label={text.info}>{block.info}</Callout>;
+  if ("warning" in block) return <Callout tone="warning" label={text.warning}>{block.warning}</Callout>;
 
   const { head, rows } = block.table;
+  const label = fill(text.table, { columns: head.filter(Boolean).join(", ") });
   return (
-    <div className={styles.tableScroll} tabIndex={0} role="group" aria-label={`Tablo: ${head.filter(Boolean).join(", ")}`}>
+    <div className={styles.tableScroll} tabIndex={0} role="group" aria-label={label}>
       <table className={cx(styles.table, head.length > 3 && styles.wide)}>
         <thead>
           <tr>
@@ -107,11 +109,11 @@ function BlockView({ block }: { block: Block }): ReactNode {
   );
 }
 
-export function GuideBlocks({ blocks }: { blocks: Block[] }) {
+export function GuideBlocks({ blocks, text }: { blocks: Block[]; text: ArticleText }) {
   return (
     <div className={styles.blocks}>
       {blocks.map((block, i) => (
-        <BlockView key={i} block={block} />
+        <BlockView key={i} block={block} text={text} />
       ))}
     </div>
   );

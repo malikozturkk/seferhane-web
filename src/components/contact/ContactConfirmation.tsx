@@ -2,10 +2,13 @@
 
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { Overline } from "@/components/ui/Overline";
+import { useMessages } from "@/i18n/client";
+import { fill } from "@/lib/format";
+import { formatPhone } from "@/lib/phone";
 import type { DemoRequest } from "./useDemoRequest";
 import styles from "./ContactModal.module.css";
-import { formatPhone } from "@/lib/phone";
 
 type ContactConfirmationProps = {
   request: DemoRequest;
@@ -13,34 +16,28 @@ type ContactConfirmationProps = {
 };
 
 export function ContactConfirmation({ request, onClose }: ContactConfirmationProps) {
+  const { confirmation: text } = useMessages("contact");
   const firstName = request.name.trim().split(" ")[0] || "";
+
   return (
     <div className={styles.confirmation}>
       <span className={styles.confirmationIcon}>
         <Check size={28} />
       </span>
-      <Overline className={styles.confirmationOverline}>TALEBİNİZ ALINDI</Overline>
+      <Overline className={styles.confirmationOverline}>{text.overline}</Overline>
       <h2 className={styles.title}>
-        Teşekkürler{firstName ? "," : "."}
-        {firstName && (
-          <>
-            <br />
-            {firstName}.
-          </>
-        )}
+        <FormattedText>{firstName ? fill(text.titleWithName, { name: firstName }) : text.title}</FormattedText>
       </h2>
       <p className={styles.confirmationText}>
-        <strong>{request.company}</strong> için talebiniz ekibimize ulaştı. En kısa sürede
-        bu numaradan veya e-postanızdan sizinle iletişime geçeceğiz, operasyonunuzu dinleyip
-        şirketinize özel demo hesabınızı hazırlayacağız.
+        <FormattedText>{fill(text.text, { company: request.company })}</FormattedText>
       </p>
       <div className={styles.preview}>
-        <span>İletişim bilgileriniz</span>
+        <span>{text.details}</span>
         <strong>{request.email}</strong>
         <strong>{formatPhone(request.phone)}</strong>
       </div>
       <Button className={styles.confirmationButton} onClick={onClose}>
-        Harika, teşekkürler
+        {text.done}
         <Check size={16} />
       </Button>
     </div>

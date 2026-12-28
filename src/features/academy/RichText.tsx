@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { routes } from "@/config/site";
+import { Link } from "@/i18n/Link";
 
 /** Rehber metinlerindeki **kalın** ve [bağlantı](rehber) işaretlerini çizer. */
 export function RichText({ children }: { children: string }): ReactNode {

@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { Check, ChevronDown, List, Search, X } from "lucide-react";
 import { routes } from "@/config/site";
 import type { NavCategory } from "@/content/academy";
+import { useMessages } from "@/i18n/client";
+import { Link } from "@/i18n/Link";
 import { cx } from "@/lib/format";
 import { SearchDialog } from "./SearchDialog";
 import { useCompletedGuides } from "./useCompletedGuides";
@@ -14,6 +15,7 @@ import styles from "./GuideMenu.module.css";
 type GuideTreeProps = { categories: NavCategory[]; current: string | null; onNavigate?: () => void };
 
 function GuideTree({ categories, current, onNavigate }: GuideTreeProps) {
+  const { menu: text } = useMessages("guides");
   const { completed } = useCompletedGuides();
   const currentCategory = categories.find((category) => category.guides.some((guide) => guide.slug === current))?.id;
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
@@ -52,7 +54,7 @@ function GuideTree({ categories, current, onNavigate }: GuideTreeProps) {
                     onClick={onNavigate}
                   >
                     <span>{guide.title}</span>
-                    {completed.has(guide.slug) && <Check size={13} aria-label="tamamlandı" />}
+                    {completed.has(guide.slug) && <Check size={13} aria-label={text.completed} />}
                   </Link>
                 </li>
               ))}
@@ -65,6 +67,7 @@ function GuideTree({ categories, current, onNavigate }: GuideTreeProps) {
 }
 
 export function GuideMenu({ categories }: { categories: NavCategory[] }) {
+  const { menu: text } = useMessages("guides");
   const current = useSelectedLayoutSegment();
   const [searching, setSearching] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -101,11 +104,11 @@ export function GuideMenu({ categories }: { categories: NavCategory[] }) {
         <div className={styles.searchArea}>
           <button type="button" className={styles.search} aria-haspopup="dialog" onClick={openSearch}>
             <Search size={16} aria-hidden="true" />
-            <span>Rehberde ara</span>
+            <span>{text.search}</span>
             <kbd>⌘K</kbd>
           </button>
         </div>
-        <nav aria-label="Rehberler">
+        <nav aria-label={text.guides}>
           <GuideTree categories={categories} current={current} />
         </nav>
       </aside>
@@ -113,10 +116,10 @@ export function GuideMenu({ categories }: { categories: NavCategory[] }) {
       <div className={styles.bar}>
         <button type="button" className={styles.barMenu} aria-haspopup="dialog" onClick={() => setMenuOpen(true)}>
           <List size={18} aria-hidden="true" />
-          <span>{currentTitle ?? "Rehberler"}</span>
+          <span>{currentTitle ?? text.guides}</span>
           <ChevronDown size={16} aria-hidden="true" />
         </button>
-        <button type="button" className={styles.barSearch} aria-label="Rehberde ara" aria-haspopup="dialog" onClick={openSearch}>
+        <button type="button" className={styles.barSearch} aria-label={text.search} aria-haspopup="dialog" onClick={openSearch}>
           <Search size={18} />
         </button>
       </div>
@@ -124,20 +127,20 @@ export function GuideMenu({ categories }: { categories: NavCategory[] }) {
       <dialog
         ref={drawerRef}
         className={styles.drawer}
-        aria-label="Rehberler"
+        aria-label={text.guides}
         onClose={closeMenu}
         onClick={(event) => event.target === event.currentTarget && closeMenu()}
       >
         <div className={styles.drawerPanel}>
           <div className={styles.drawerHead}>
             <Link href={routes.academy} onClick={closeMenu}>
-              Akademi
+              {text.academy}
             </Link>
-            <button type="button" aria-label="Menüyü kapat" onClick={closeMenu}>
+            <button type="button" aria-label={text.close} onClick={closeMenu}>
               <X size={20} />
             </button>
           </div>
-          <nav aria-label="Rehberler">
+          <nav aria-label={text.guides}>
             <GuideTree categories={categories} current={current} onNavigate={closeMenu} />
           </nav>
         </div>

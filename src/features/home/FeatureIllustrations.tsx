@@ -1,12 +1,16 @@
 import { ArrowRight, CircleCheck, FileCheck2, FileText, Truck } from "lucide-react";
+import type { Messages } from "@/i18n/messages";
 import styles from "./FeatureIllustrations.module.css";
 
-const planningRows = [
-  { plate: "34 ABC 123", from: "İstanbul", to: "Ankara", status: "Yolda" },
-  { plate: "16 SR 902", from: "Bursa", to: "Gaziantep", status: "Planlandı" },
-];
+type PreviewText = Messages["preview"];
+type FeatureTexts = Messages["home"]["features"];
 
-export function PlanningIllustration() {
+const planningRows = [
+  { plate: "34 ABC 123", from: "istanbul", to: "ankara", status: "onRoad" },
+  { plate: "16 SR 902", from: "bursa", to: "gaziantep", status: "planned" },
+] as const;
+
+export function PlanningIllustration({ preview }: { preview: PreviewText }) {
   return (
     <div className={styles.planning}>
       {planningRows.map((row, index) => (
@@ -16,10 +20,10 @@ export function PlanningIllustration() {
             {row.plate}
           </span>
           <div className={styles.trip}>
-            {row.from}
+            {preview.cities[row.from]}
             <ArrowRight size={13} />
-            {row.to}
-            <i>{row.status}</i>
+            {preview.cities[row.to]}
+            <i>{preview.trips.statuses[row.status]}</i>
           </div>
         </div>
       ))}
@@ -27,20 +31,25 @@ export function PlanningIllustration() {
   );
 }
 
-export function DocumentsIllustration() {
+type DocumentsIllustrationProps = { text: FeatureTexts["documents"]; preview: PreviewText };
+
+export function DocumentsIllustration({ text, preview }: DocumentsIllustrationProps) {
+  const { insurance } = preview.documents;
   return (
     <div className={styles.documents}>
       <div className={styles.document}>
         <FileText size={20} className={styles.documentIcon} />
         <span className={styles.documentName}>
-          Trafik sigortası<small>34 ABC 123 · Süre takibi</small>
+          {insurance.name}
+          <small>{text.insuranceNote}</small>
         </span>
-        <span className={styles.status}>5 gün kaldı</span>
+        <span className={styles.status}>{insurance.status}</span>
       </div>
       <div className={styles.document}>
         <FileCheck2 size={20} className={styles.documentIcon} />
         <span className={styles.documentName}>
-          Teslimat kanıtı<small>SFR-2026-0842 · POD</small>
+          {text.proof}
+          <small>SFR-2026-0842 · POD</small>
         </span>
         <CircleCheck size={17} />
       </div>
@@ -50,12 +59,13 @@ export function DocumentsIllustration() {
 
 const profitBars = [32, 48, 39, 62, 53, 78, 67, 91];
 
-export function ProfitIllustration() {
+export function ProfitIllustration({ text }: { text: FeatureTexts["profit"] }) {
   return (
     <div className={styles.profit}>
-      <span className={styles.profitLabel}>SEFER BRÜT KÂRI</span>
+      <span className={styles.profitLabel}>{text.amountLabel}</span>
       <strong className={styles.profitValue}>
-        ₺6.300<small>+%25,7 marj</small>
+        {text.amount}
+        <small>{text.margin}</small>
       </strong>
       <div className={styles.bars}>
         {profitBars.map((height, index) => (

@@ -1,30 +1,31 @@
 "use client";
 
 import { annualSavingsPercent, type BillingCycle } from "@/content/pricing";
-import { cx } from "@/lib/format";
+import { useMessages } from "@/i18n/client";
+import { cx, fill } from "@/lib/format";
 import { usePricing } from "./PricingProvider";
 import styles from "./BillingSwitch.module.css";
 
-const options: { value: BillingCycle; label: string }[] = [
-  { value: "monthly", label: "Aylık ödeme" },
-  { value: "annual", label: "Yıllık ödeme" },
-];
+const options: BillingCycle[] = ["monthly", "annual"];
 
 export function BillingSwitch() {
+  const { billing: text } = useMessages("pricing");
   const { cycle, setCycle } = usePricing();
 
   return (
-    <div className={styles.switch} role="group" aria-label="Ödeme dönemi">
+    <div className={styles.switch} role="group" aria-label={text.label}>
       {options.map((option) => (
         <button
-          key={option.value}
+          key={option}
           type="button"
-          aria-pressed={cycle === option.value}
-          className={cx(styles.option, cycle === option.value && styles.active)}
-          onClick={() => setCycle(option.value)}
+          aria-pressed={cycle === option}
+          className={cx(styles.option, cycle === option && styles.active)}
+          onClick={() => setCycle(option)}
         >
-          {option.label}
-          {option.value === "annual" && <span className={styles.badge}>%{annualSavingsPercent} avantaj</span>}
+          {text[option]}
+          {option === "annual" && (
+            <span className={styles.badge}>{fill(text.savings, { percent: annualSavingsPercent })}</span>
+          )}
         </button>
       ))}
     </div>

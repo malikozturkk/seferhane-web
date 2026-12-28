@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import { buttonClassName, type ButtonStyleProps } from "./buttonStyles";
 
 type ButtonProps = ComponentProps<"button"> & ButtonStyleProps;

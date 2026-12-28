@@ -1,5 +1,6 @@
 import { Minus, Plus } from "lucide-react";
 import type { ProductModule } from "@/content/modules";
+import { useLocale, useMessages } from "@/i18n/client";
 import styles from "./ModuleItem.module.css";
 
 type ModuleItemProps = {
@@ -9,6 +10,9 @@ type ModuleItemProps = {
 };
 
 export function ModuleItem({ module, expanded, onToggle }: ModuleItemProps) {
+  const locale = useLocale();
+  const text = useMessages("modules");
+  const { name, description } = text.items[module.id];
   const Icon = module.icon;
   const detailId = `module-${module.id}`;
 
@@ -25,15 +29,15 @@ export function ModuleItem({ module, expanded, onToggle }: ModuleItemProps) {
           <Icon size={20} />
         </span>
         <div className={styles.copy}>
-          <span>{module.group}</span>
-          <h3>{module.name}</h3>
+          <span>{text.groups[module.group].toLocaleUpperCase(locale)}</span>
+          <h3>{name}</h3>
         </div>
         {expanded ? <Minus size={16} /> : <Plus size={16} />}
       </button>
       {expanded && (
         <div id={detailId} className={styles.detail}>
-          <p>{module.description}</p>
-          <span className={styles.phase}>{module.phase === "MVP" ? "Temel sürüm · MVP" : module.phase}</span>
+          <p>{description}</p>
+          <span className={styles.phase}>{text.phases[module.phase]}</span>
         </div>
       )}
     </div>

@@ -1,26 +1,31 @@
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import { cacheLife } from "next/cache";
 import { ArrowUpRight } from "lucide-react";
 import { Brand } from "@/components/brand/Brand";
 import { ContactTrigger } from "@/components/contact/ContactTrigger";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { routes } from "@/config/site";
+import type { Messages } from "@/i18n/messages";
+import { getMessages } from "@/i18n/server";
+import { fill } from "@/lib/format";
+import { LanguageLinks } from "./LanguageLinks";
 import styles from "./SiteFooter.module.css";
 
-const footerColumns = [
+const footerColumns = (text: Messages["footer"]) => [
   {
-    title: "ÜRÜN",
+    title: text.product,
     links: [
-      { label: "Tüm özellikler", href: routes.product },
-      { label: "Modüller", href: `${routes.product}#moduller` },
-      { label: "Canlı önizleme", href: `${routes.product}#onizleme` },
-      { label: "Fiyatlandırma", href: routes.pricing },
+      { label: text.allFeatures, href: routes.product },
+      { label: text.modules, href: `${routes.product}#moduller` },
+      { label: text.preview, href: `${routes.product}#onizleme` },
+      { label: text.pricing, href: routes.pricing },
     ],
   },
   {
-    title: "KAYNAKLAR",
+    title: text.resources,
     links: [
-      { label: "Seferhane Akademi", href: routes.academy },
-      { label: "Kurulum rehberi", href: routes.guide("step-by-step-setup") },
+      { label: text.academy, href: routes.academy },
+      { label: text.setupGuide, href: routes.guide("step-by-step-setup") },
     ],
   },
 ];
@@ -32,6 +37,7 @@ async function currentYear() {
 }
 
 export async function SiteFooter() {
+  const { footer: text } = await getMessages();
   const year = await currentYear();
 
   return (
@@ -41,13 +47,11 @@ export async function SiteFooter() {
           <div className={styles.about}>
             <Brand inverse className={styles.brand} />
             <p>
-              Her sefer planlı.
-              <br />
-              Her detay yerinde.
+              <FormattedText>{text.slogan}</FormattedText>
             </p>
-            <span>Sefer planından kâra kadar.</span>
+            <span>{text.note}</span>
           </div>
-          {footerColumns.map((column) => (
+          {footerColumns(text).map((column) => (
             <div key={column.title}>
               <h4 className={styles.columnTitle}>{column.title}</h4>
               <ul>
@@ -62,24 +66,23 @@ export async function SiteFooter() {
             </div>
           ))}
           <div className={styles.contact}>
-            <h4 className={styles.columnTitle}>BİRLİKTE BAŞLAYALIM</h4>
+            <h4 className={styles.columnTitle}>{text.contactTitle}</h4>
             <p>
-              Operasyonunuzu konuşalım.
-              <br />
-              Doğru çözümü birlikte bulalım.
+              <FormattedText>{text.contactText}</FormattedText>
             </p>
             <ContactTrigger className={styles.contactButton}>
-              Bize ulaşın
+              {text.contactAction}
               <ArrowUpRight size={16} />
             </ContactTrigger>
           </div>
         </div>
         <div className={styles.bottom}>
-          <span>© {year} Seferhane. Lojistiğin çalışma merkezi.</span>
-          <span className={styles.locale}>
-            Türkçe <span className={styles.localeDot} aria-hidden="true" />
-            Türkiye için tasarlandı.
-          </span>
+          <span>{fill(text.copyright, { year })}</span>
+          <div className={styles.locale}>
+            <LanguageLinks className={styles.languages} />
+            <span className={styles.localeDot} aria-hidden="true" />
+            {text.madeFor}
+          </div>
         </div>
       </div>
     </footer>

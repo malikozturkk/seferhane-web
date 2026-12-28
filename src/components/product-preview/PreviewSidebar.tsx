@@ -1,22 +1,24 @@
 import { BrandSymbol } from "@/components/brand/BrandSymbol";
 import { cx } from "@/lib/format";
-import { previewNav } from "./previewContent";
+import { previewNav, type PreviewText } from "./previewContent";
 import styles from "./PreviewSidebar.module.css";
 
-export function PreviewSidebar({ activeIndex }: { activeIndex: number }) {
+type PreviewSidebarProps = { active: keyof PreviewText["nav"]; text: PreviewText };
+
+export function PreviewSidebar({ active, text }: PreviewSidebarProps) {
   return (
     <aside className={styles.sidebar}>
       <BrandSymbol className={styles.symbol} />
       <div className={styles.company}>
         A
         <span>
-          Alp Cengiz Lojistik<small>Çalışma alanı</small>
+          Alp Cengiz Lojistik<small>{text.workspace}</small>
         </span>
       </div>
-      {previewNav.map(({ icon: Icon, label }, index) => (
-        <div key={label} className={cx(styles.item, index === activeIndex && styles.active)}>
+      {previewNav.map(({ icon: Icon, id }) => (
+        <div key={id} className={cx(styles.item, id === active && styles.active)}>
           <Icon size={10} />
-          <span>{label}</span>
+          <span>{text.nav[id]}</span>
         </div>
       ))}
       <span className={styles.user}>

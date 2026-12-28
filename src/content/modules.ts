@@ -19,172 +19,46 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
+import type { Messages } from "@/i18n/messages";
 
-export const moduleGroups = [
-  "OPERASYON",
-  "UYUM & BELGE",
-  "KAYNAKLAR",
-  "TİCARİ",
-  "YÖNETİM",
-  "SİSTEM",
-] as const;
+type ModuleTexts = Messages["modules"];
 
-export type ModuleGroup = (typeof moduleGroups)[number];
+export type ModuleGroup = keyof ModuleTexts["groups"];
 
+export const moduleGroups: ModuleGroup[] = [
+  "operations",
+  "compliance",
+  "resources",
+  "commercial",
+  "management",
+  "system",
+];
+
+/** Modülün adı ve açıklaması dil sözlüğündeki `modules.items` altındadır. */
 export type ProductModule = {
-  id: string;
-  name: string;
+  id: keyof ModuleTexts["items"];
   group: ModuleGroup;
   icon: LucideIcon;
-  phase: "MVP" | "Faz 2" | "Faz 3";
-  description: string;
+  phase: keyof ModuleTexts["phases"];
 };
 
 export const productModules: ProductModule[] = [
-  {
-    id: "dashboard",
-    name: "Genel bakış",
-    group: "OPERASYON",
-    icon: LayoutDashboard,
-    phase: "MVP",
-    description: "Operasyonunuzun nabzı, tek bir ekranda.",
-  },
-  {
-    id: "planning",
-    name: "Sefer planlama",
-    group: "OPERASYON",
-    icon: Route,
-    phase: "MVP",
-    description: "Doğru yük, doğru araç, doğru zamanda.",
-  },
-  {
-    id: "operations",
-    name: "Operasyon dosyaları",
-    group: "OPERASYON",
-    icon: FolderOpen,
-    phase: "MVP",
-    description: "Seferden evrak kapanışına, tüm operasyonlarınız.",
-  },
-  {
-    id: "documents",
-    name: "Belge & uyum",
-    group: "UYUM & BELGE",
-    icon: ShieldCheck,
-    phase: "MVP",
-    description: "Her belge yerinde, her sefer güvenle yolda.",
-  },
-  {
-    id: "quality",
-    name: "Kalite & denetim",
-    group: "UYUM & BELGE",
-    icon: ClipboardCheck,
-    phase: "Faz 2",
-    description: "Denetime her zaman hazır bir operasyon.",
-  },
-  {
-    id: "fleet",
-    name: "Filo & bakım",
-    group: "KAYNAKLAR",
-    icon: Truck,
-    phase: "MVP",
-    description: "Filonuzun sağlığı, kapasitesi ve tüm geçmişi.",
-  },
-  {
-    id: "people",
-    name: "Çalışanlar & İK",
-    group: "KAYNAKLAR",
-    icon: UsersRound,
-    phase: "MVP",
-    description:
-      "Şoförleriniz ve ofis ekibiniz; belgeler, araç zimmeti ve özlük bilgileri bir arada.",
-  },
-  {
-    id: "customers",
-    name: "Müşteri & teklif",
-    group: "TİCARİ",
-    icon: Building2,
-    phase: "Faz 2",
-    description: "Müşteri ilişkilerinden onaylanan tekliflere.",
-  },
-  {
-    id: "costs",
-    name: "Maliyet & kârlılık",
-    group: "TİCARİ",
-    icon: ChartNoAxesCombined,
-    phase: "MVP",
-    description: "Her seferin maliyeti, her kararın karşılığı görünür.",
-  },
-  {
-    id: "invoices",
-    name: "Fatura & tahsilat",
-    group: "TİCARİ",
-    icon: ReceiptText,
-    phase: "Faz 2",
-    description: "Eksiksiz evraktan, eksiksiz fatura hazırlığına.",
-  },
-  {
-    id: "ledger",
-    name: "Cari hesaplar",
-    group: "TİCARİ",
-    icon: Wallet,
-    phase: "MVP",
-    description:
-      "Kimin kime ne kadar borcu var, ne zaman tahsil edilecek — tek ekranda.",
-  },
-  {
-    id: "tasks",
-    name: "Görev & iş akışı",
-    group: "YÖNETİM",
-    icon: ListTodo,
-    phase: "MVP",
-    description: "Her işin bir sahibi, her adımın bir zamanı var.",
-  },
-  {
-    id: "claims",
-    name: "Hasar & şikâyet",
-    group: "YÖNETİM",
-    icon: ShieldAlert,
-    phase: "MVP",
-    description: "İlk bildirimden çözüme, tüm süreç kontrolünüzde.",
-  },
-  {
-    id: "messages",
-    name: "Duyurular",
-    group: "YÖNETİM",
-    icon: MessagesSquare,
-    phase: "Faz 2",
-    description: "Ekibinizin görmesi gerekenler; herkese bildirim olarak gider.",
-  },
-  {
-    id: "reports",
-    name: "Raporlar & analitik",
-    group: "YÖNETİM",
-    icon: ChartPie,
-    phase: "MVP",
-    description: "Verinizi, bir sonraki doğru karara dönüştürün.",
-  },
-  {
-    id: "automation",
-    name: "Otomasyon",
-    group: "YÖNETİM",
-    icon: Workflow,
-    phase: "Faz 3",
-    description: "Tekrarlayan işleri kurallara, zamanınızı operasyona bırakın.",
-  },
-  {
-    id: "portal",
-    name: "Müşteri portalı",
-    group: "YÖNETİM",
-    icon: PanelsTopLeft,
-    phase: "Faz 2",
-    description: "Müşterileriniz için şeffaf, güvenli bir çalışma alanı.",
-  },
-  {
-    id: "settings",
-    name: "Ayarlar & kullanıcılar",
-    group: "SİSTEM",
-    icon: Settings2,
-    phase: "MVP",
-    description: "Seferhane’yi şirketinizin çalışma şekline uyarlayın.",
-  },
+  { id: "dashboard", group: "operations", icon: LayoutDashboard, phase: "mvp" },
+  { id: "planning", group: "operations", icon: Route, phase: "mvp" },
+  { id: "operations", group: "operations", icon: FolderOpen, phase: "mvp" },
+  { id: "documents", group: "compliance", icon: ShieldCheck, phase: "mvp" },
+  { id: "quality", group: "compliance", icon: ClipboardCheck, phase: "phase2" },
+  { id: "fleet", group: "resources", icon: Truck, phase: "mvp" },
+  { id: "people", group: "resources", icon: UsersRound, phase: "mvp" },
+  { id: "customers", group: "commercial", icon: Building2, phase: "phase2" },
+  { id: "costs", group: "commercial", icon: ChartNoAxesCombined, phase: "mvp" },
+  { id: "invoices", group: "commercial", icon: ReceiptText, phase: "phase2" },
+  { id: "ledger", group: "commercial", icon: Wallet, phase: "mvp" },
+  { id: "tasks", group: "management", icon: ListTodo, phase: "mvp" },
+  { id: "claims", group: "management", icon: ShieldAlert, phase: "mvp" },
+  { id: "messages", group: "management", icon: MessagesSquare, phase: "phase2" },
+  { id: "reports", group: "management", icon: ChartPie, phase: "mvp" },
+  { id: "automation", group: "management", icon: Workflow, phase: "phase3" },
+  { id: "portal", group: "management", icon: PanelsTopLeft, phase: "phase2" },
+  { id: "settings", group: "system", icon: Settings2, phase: "mvp" },
 ];

@@ -86,6 +86,17 @@
   gap: 10px;
 }
 
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.languages a:hover,
+.languages a[aria-current] {
+  color: #d3e4b8;
+}
+
 .localeDot {
   display: inline-block;
   width: 3px;

@@ -4,6 +4,7 @@ import type { ShotName } from "./shots";
  * Rehber metinlerinde iki işaret kullanılır:
  *   **kalın**            ekrandaki düğme, alan ve menü adları
  *   [yazı](rehber-adı)   başka bir rehbere bağlantı ([yazı](rehber-adı#bolum) da olur)
+ * Rehber adları, bölüm kimlikleri ve görüntüler bütün dillerde aynıdır; yalnızca metinler çevrilir.
  */
 export type Block =
   | { p: string }
@@ -57,4 +58,17 @@ export type GuideCategory = {
   title: string;
   description: string;
   guides: Guide[];
+};
+
+type GuideList = { title: string; description: string; slugs: string[] };
+
+/** Akademinin bir dildeki bütün içeriği. */
+export type AcademyContent = {
+  categories: GuideCategory[];
+  /** Paket bilgisinin okuyucuya söylenişi. */
+  packageNotes: Record<PackageKey, string>;
+  /** Akademi ana sayfasındaki sıralı kurulum yolu. */
+  setupStages: GuideList[];
+  /** Panel kullanılırken hangi rehbere ne zaman dönülür? */
+  routines: GuideList[];
 };

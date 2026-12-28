@@ -6,12 +6,13 @@ import { PreviewDocuments } from "./PreviewDocuments";
 import { PreviewMetrics } from "./PreviewMetrics";
 import { PreviewSidebar } from "./PreviewSidebar";
 import { PreviewTrips } from "./PreviewTrips";
-import { previewVariants, type PreviewVariant } from "./previewContent";
+import { activeNav, type PreviewText, type PreviewVariant } from "./previewContent";
 import styles from "./ProductPreview.module.css";
 
 export type PreviewSize = "hero" | "showcase";
 
 type ProductPreviewProps = {
+  text: PreviewText;
   variant?: PreviewVariant;
   /** "showcase" masaüstünde daha büyük bir ölçek kullanır. */
   size?: PreviewSize;
@@ -19,26 +20,27 @@ type ProductPreviewProps = {
 };
 
 /** Seferhane panelinin dekoratif, etkileşimsiz önizlemesi. */
-export function ProductPreview({ variant = "dashboard", size = "hero", className }: ProductPreviewProps) {
-  const content = previewVariants[variant];
+export function ProductPreview({ text, variant = "dashboard", size = "hero", className }: ProductPreviewProps) {
+  const content = text.variants[variant];
 
   return (
     <div className={cx(styles.preview, className)} data-size={size} aria-hidden="true">
       <PreviewChrome />
       <div className={styles.body}>
-        <PreviewSidebar activeIndex={content.navIndex} />
+        <PreviewSidebar active={activeNav[variant]} text={text} />
         <section className={styles.main}>
           <div className={styles.heading}>
-            <span>OPERASYON MERKEZİNİZ</span>
+            <span>{text.heading}</span>
             <span className={styles.date}>
-              <Pulse />3 Kasım 2026
+              <Pulse />
+              {text.date}
             </span>
           </div>
           <h3 className={styles.title}>{content.title}</h3>
           <p className={styles.subtitle}>{content.subtitle}</p>
           <PreviewMetrics metrics={content.metrics} />
-          {variant === "documents" ? <PreviewDocuments /> : <PreviewChart id={variant} />}
-          <PreviewTrips />
+          {variant === "documents" ? <PreviewDocuments text={text.documents} /> : <PreviewChart id={variant} text={text.chart} />}
+          <PreviewTrips text={text.trips} cities={text.cities} />
         </section>
       </div>
     </div>

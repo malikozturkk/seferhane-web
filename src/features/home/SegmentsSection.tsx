@@ -1,26 +1,28 @@
 import { Route, Truck, UsersRound, Workflow } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { FormattedText } from "@/components/ui/FormattedText";
+import { getMessages } from "@/i18n/server";
 import styles from "./SegmentsSection.module.css";
 
 const segments = [
-  { icon: Truck, label: "Öz mal filolar" },
-  { icon: UsersRound, label: "Kurumsal filolar" },
-  { icon: Route, label: "Uluslararası taşımacılar" },
-  { icon: Workflow, label: "Dağıtım & 3PL filoları" },
-];
+  { icon: Truck, id: "owned" },
+  { icon: UsersRound, id: "corporate" },
+  { icon: Route, id: "international" },
+  { icon: Workflow, id: "distribution" },
+] as const;
 
-export function SegmentsSection() {
+export async function SegmentsSection() {
+  const { segments: text } = (await getMessages()).home;
+
   return (
     <Container as="section" className={styles.segments}>
       <p className={styles.intro}>
-        Filonuzun büyüklüğü değişir.
-        <br />
-        <strong>Kontrol sizde kalır.</strong>
+        <FormattedText>{text.intro}</FormattedText>
       </p>
-      {segments.map(({ icon: Icon, label }) => (
-        <div key={label} className={styles.segment}>
+      {segments.map(({ icon: Icon, id }) => (
+        <div key={id} className={styles.segment}>
           <Icon size={20} />
-          <span>{label}</span>
+          <span>{text[id]}</span>
         </div>
       ))}
     </Container>

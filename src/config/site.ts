@@ -1,3 +1,6 @@
+import type { Messages } from "@/i18n/messages";
+
+/** Dilden bağımsız adresler; `@/i18n/Link` ve `localePath` açık olan dilin önekini ekler. */
 export const routes = {
   home: "/",
   product: "/product",
@@ -14,16 +17,14 @@ export type NavItem = {
   tag?: string;
 };
 
-export const mainNav: NavItem[] = [
-  { href: routes.product, label: "Ürün" },
-  { href: routes.academy, label: "Akademi", tag: "ÖĞRENİN" },
-  { href: routes.pricing, label: "Fiyatlandırma" },
+export const mainNav = (text: Messages["header"]): NavItem[] => [
+  { href: routes.product, label: text.product },
+  { href: routes.academy, label: text.academy, tag: text.academyTag },
+  { href: routes.pricing, label: text.pricing },
 ];
 
 export const siteConfig = {
   name: "Seferhane",
-  description:
-    "Seferhane — Sefer planından kâra kadar, lojistiğin tamamı tek ekranda.",
   /** Sitenin yayındaki adresi (canonical, sitemap ve Open Graph için). */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://seferhane.com",
   /** Yönetim paneline giriş adresi (merkezi giriş hub'ı). */

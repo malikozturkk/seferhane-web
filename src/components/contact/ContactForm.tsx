@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { BrandSymbol } from "@/components/brand/BrandSymbol";
 import { Button } from "@/components/ui/Button";
 import { Overline } from "@/components/ui/Overline";
+import { useMessages } from "@/i18n/client";
 import { PhoneField } from "./PhoneField";
 import { fleetSizes, type DemoRequest } from "./useDemoRequest";
 import styles from "./ContactModal.module.css";
@@ -18,13 +19,15 @@ type ContactFormProps = {
 };
 
 export function ContactForm({ title, request, onChange, onSubmit, submitting, error }: ContactFormProps) {
+  const text = useMessages("contact");
+
   return (
     <>
       <BrandSymbol className={styles.symbol} />
-      <Overline className={styles.overline}>HER İYİ OPERASYON BİR SOHBETLE BAŞLAR.</Overline>
+      <Overline className={styles.overline}>{text.overline}</Overline>
       <h2 className={styles.title}>{title}</h2>
       <p className={styles.lead}>
-        Ekibinize ve çalışma şeklinize uygun Seferhane deneyimini birlikte planlayalım.
+        {text.lead}
       </p>
       <form
         className={styles.form}
@@ -34,50 +37,52 @@ export function ContactForm({ title, request, onChange, onSubmit, submitting, er
         }}
       >
         <label className={styles.field}>
-          Adınız soyadınız
+          {text.name}
           <input
             autoFocus
             required
             autoComplete="name"
             value={request.name}
             onChange={(event) => onChange("name", event.target.value)}
-            placeholder="Adınız soyadınız"
+            placeholder={text.namePlaceholder}
           />
         </label>
         <label className={styles.field}>
-          İş e-posta adresiniz
+          {text.email}
           <input
             required
             type="email"
             autoComplete="email"
             value={request.email}
             onChange={(event) => onChange("email", event.target.value)}
-            placeholder="adiniz@sirketiniz.com"
+            placeholder={text.emailPlaceholder}
           />
         </label>
         <label className={styles.field}>
-          Telefon numaranız
+          {text.phone}
           <PhoneField required value={request.phone} onChange={(value) => onChange("phone", value)} />
         </label>
         <div className={styles.fieldRow}>
           <label className={styles.field}>
-            Şirket adı
+            {text.company}
             <input
               required
               autoComplete="organization"
               value={request.company}
               onChange={(event) => onChange("company", event.target.value)}
-              placeholder="Şirketiniz"
+              placeholder={text.companyPlaceholder}
             />
           </label>
           <label className={styles.field}>
-            Filo büyüklüğü
+            {text.fleet}
             <select
               value={request.fleet}
               onChange={(event) => onChange("fleet", event.target.value as DemoRequest["fleet"])}
             >
               {fleetSizes.map((size) => (
-                <option key={size}>{size}</option>
+                <option key={size} value={size}>
+                  {text.fleetSizes[size]}
+                </option>
               ))}
             </select>
           </label>
@@ -88,11 +93,11 @@ export function ContactForm({ title, request, onChange, onSubmit, submitting, er
           </p>
         )}
         <Button type="submit" block className={styles.submit} disabled={submitting}>
-          {submitting ? "Gönderiliyor…" : "Demo talebi gönder"}
+          {submitting ? text.submitting : text.submit}
           {!submitting && <ArrowRight size={16} />}
         </Button>
         <p className={styles.disclaimer}>
-          Bilgileriniz yalnızca sizinle iletişime geçmek için kullanılır.
+          {text.disclaimer}
         </p>
       </form>
     </>

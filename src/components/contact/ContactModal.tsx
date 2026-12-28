@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import { useMessages } from "@/i18n/client";
 import { ContactConfirmation } from "./ContactConfirmation";
 import { ContactForm } from "./ContactForm";
 import { type DemoRequest, submitDemoRequest } from "./useDemoRequest";
@@ -15,6 +16,7 @@ type ContactModalProps = {
 };
 
 export function ContactModal({ title, request, onChange, onClose }: ContactModalProps) {
+  const text = useMessages("contact");
   const [status, setStatus] = useState<"form" | "sending" | "done">("form");
   const [error, setError] = useState<string | null>(null);
 
@@ -33,7 +35,7 @@ export function ContactModal({ title, request, onChange, onClose }: ContactModal
     if (result.ok) {
       setStatus("done");
     } else {
-      setError(result.message);
+      setError(text.errors[result.error]);
       setStatus("form");
     }
   };
@@ -47,7 +49,7 @@ export function ContactModal({ title, request, onChange, onClose }: ContactModal
         className={styles.modal}
         onClick={(event) => event.stopPropagation()}
       >
-        <button type="button" className={styles.close} aria-label="Kapat" onClick={onClose}>
+        <button type="button" className={styles.close} aria-label={text.close} onClick={onClose}>
           <X size={21} />
         </button>
         {status === "done" ? (

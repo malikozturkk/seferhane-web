@@ -1,16 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import type { Messages } from "@/i18n/messages";
 import { toE164 } from "@/lib/phone";
 
-export const fleetSizes = ["10 araca kadar", "10–50 araç", "50+ araç"] as const;
+type FleetSize = keyof Messages["contact"]["fleetSizes"];
+
+/** Talep satış ekibine Türkçe e-postayla gider; filo büyüklüğü sitenin dilinden bağımsız olarak böyle yazılır. */
+const fleetSizeValues: Record<FleetSize, string> = {
+  small: "10 araca kadar",
+  medium: "10–50 araç",
+  large: "50+ araç",
+};
+
+export const fleetSizes = Object.keys(fleetSizeValues) as FleetSize[];
 
 export type DemoRequest = {
   name: string;
   email: string;
   phone: string;
   company: string;
-  fleet: (typeof fleetSizes)[number];
+  fleet: FleetSize;
 };
 
 const emptyRequest: DemoRequest = {
@@ -18,7 +28,7 @@ const emptyRequest: DemoRequest = {
   email: "",
   phone: "",
   company: "",
-  fleet: "10–50 araç",
+  fleet: "medium",
 };
 
 export function useDemoRequest() {
@@ -32,12 +42,12 @@ export function useDemoRequest() {
 const CONTACT_ENDPOINT =
   process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "/api/v1/contact";
 
-export type SubmitResult = { ok: true } | { ok: false; message: string };
+export type SubmitResult = { ok: true } | { ok: false; error: keyof Messages["contact"]["errors"] };
 
-/** Sends the demo request to the backend. Never throws; returns a friendly result. */
+/** Sends the demo request to the backend. Never throws; returns the key of a friendly message. */
 export async function submitDemoRequest(request: DemoRequest): Promise<SubmitResult> {
-  if (!toE164(request.phone))
-    return { ok: false, message: "Lütfen telefon numaranızı ülke koduyla birlikte eksiksiz girin." };
+  const phone = toE164(request.phone);
+  if (!phone) return { ok: false, error: "phone" };
   try {
     const response = await fetch(CONTACT_ENDPOINT, {
       method: "POST",
@@ -45,23 +55,17 @@ export async function submitDemoRequest(request: DemoRequest): Promise<SubmitRes
       body: JSON.stringify({
         name: request.name,
         email: request.email,
-        phone: toE164(request.phone),
+        phone,
         company: request.company,
-        fleetSize: request.fleet,
+        fleetSize: fleetSizeValues[request.fleet],
       }),
     });
     if (response.ok) return { ok: true };
-    if (response.status === 429)
-      return { ok: false, message: "Çok fazla deneme yapıldı. Lütfen bir süre sonra tekrar deneyin." };
-    const problem = (await response.json().catch(() => null)) as { detail?: string } | null;
-    return {
-      ok: false,
-      message: problem?.detail ?? "Talebiniz gönderilemedi. Lütfen daha sonra tekrar deneyin.",
-    };
+    if (response.status === 400) return { ok: false, error: "invalid" };
+    if (response.status === 429) return { ok: false, error: "tooMany" };
+    const problem = (await response.json().catch(() => null)) as { code?: string } | null;
+    return { ok: false, error: problem?.code === "already_registered" ? "alreadyRegistered" : "failed" };
   } catch {
-    return {
-      ok: false,
-      message: "Bağlantı kurulamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",
-    };
+    return { ok: false, error: "offline" };
   }
 }

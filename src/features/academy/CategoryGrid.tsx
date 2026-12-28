@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   Compass,
   Globe,
@@ -13,7 +12,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { routes } from "@/config/site";
-import { guideCategories } from "@/content/academy";
+import { getAcademy } from "@/content/academy";
+import { Link } from "@/i18n/Link";
+import { getLocale } from "@/i18n/server";
 import styles from "./CategoryGrid.module.css";
 
 const icons: Record<string, LucideIcon> = {
@@ -29,10 +30,12 @@ const icons: Record<string, LucideIcon> = {
   account: LifeBuoy,
 };
 
-export function CategoryGrid() {
+export async function CategoryGrid() {
+  const { categories } = getAcademy(await getLocale());
+
   return (
     <div className={styles.grid}>
-      {guideCategories.map((category) => {
+      {categories.map((category) => {
         const Icon = icons[category.id];
         return (
           <section key={category.id} id={category.id} className={styles.category}>

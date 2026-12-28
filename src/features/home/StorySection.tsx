@@ -1,47 +1,34 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { FormattedText } from "@/components/ui/FormattedText";
 import { Overline } from "@/components/ui/Overline";
 import { TextLink } from "@/components/ui/TextLink";
 import { routes } from "@/config/site";
+import { getMessages } from "@/i18n/server";
 import { padStep } from "@/lib/format";
 import styles from "./StorySection.module.css";
 
 const storyPhoto =
   "https://images.unsplash.com/photo-1618582948377-cd7eb0e8cb14?auto=format&fit=crop&w=1200&q=85";
 
-const steps = [
-  {
-    title: "Süreler sizi takip eder.",
-    text: "Sigorta, muayene, SRC ve tüm tarihli belgeler için 30/15/7 gün kala uyarı ve otomatik görev oluşur.",
-  },
-  {
-    title: "Riskli atama baştan engellenir.",
-    text: "Atama anında araç ve şoför belgeleri ile saat çakışması kontrol edilir; “yola çıkabilir mi?” ışığı yanmadan sefer başlamaz.",
-  },
-  {
-    title: "Denetime her an hazırsınız.",
-    text: "Belgeler versiyonlu tek arşivde durur; denetim günü klasör karıştırmak yerine tek aramayla evraka ulaşırsınız.",
-  },
-];
+export async function StorySection() {
+  const { story: text } = (await getMessages()).home;
 
-export function StorySection() {
   return (
     <Container as="section" className={styles.story}>
       <div className={styles.media}>
         <Image
           src={storyPhoto}
-          alt="Yeşil tarlalar arasındaki yolda ilerleyen lojistik aracı"
+          alt={text.photoAlt}
           fill
           sizes="(max-width: 580px) 100vw, (max-width: 1100px) 50vw, 600px"
           className={styles.image}
         />
         <div className={styles.caption}>
-          <span>YOLUNUZ AÇIK OLSUN.</span>
+          <span>{text.photoLabel}</span>
           <p>
-            İşiniz yolda.
-            <br />
-            Kontrolü Seferhane’de.
+            <FormattedText>{text.photoText}</FormattedText>
           </p>
         </div>
         <a href="https://unsplash.com/@seffen99" target="_blank" rel="noreferrer" className={styles.credit}>
@@ -49,19 +36,13 @@ export function StorySection() {
         </a>
       </div>
       <div className={styles.copy}>
-        <Overline className={styles.overline}>RİSK, YOLA ÇIKMADAN YAKALANIR.</Overline>
+        <Overline className={styles.overline}>{text.overline}</Overline>
         <h2 className={styles.title}>
-          Ceza ve belge riskini
-          <br />
-          yolda değil, ekranda yakalayın.
+          <FormattedText>{text.title}</FormattedText>
         </h2>
-        <p className={styles.lead}>
-          Sigortası geçen araç, süresi dolan SRC, kaçan muayene… Seferhane her tarihli belgeyi sizin
-          yerinize izler, dolmadan uyarır ve riskli aracı sefere çıkarmaz. Ceza da sürpriz de yolda
-          değil, daha plan ekranındayken yakalanır.
-        </p>
+        <p className={styles.lead}>{text.lead}</p>
         <ol>
-          {steps.map((step, index) => (
+          {text.steps.map((step, index) => (
             <li key={step.title} className={styles.step}>
               <span className={styles.stepNumber}>{padStep(index)}</span>
               <div>
@@ -72,7 +53,7 @@ export function StorySection() {
           ))}
         </ol>
         <TextLink href={routes.guide("document-compliance")} className={styles.link}>
-          Belge & uyum nasıl çalışır?
+          {text.link}
           <ArrowRight size={17} />
         </TextLink>
       </div>

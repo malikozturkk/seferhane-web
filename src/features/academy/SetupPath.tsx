@@ -1,9 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { routes } from "@/config/site";
-import { cx } from "@/lib/format";
+import { useMessages } from "@/i18n/client";
+import { Link } from "@/i18n/Link";
+import { cx, fill } from "@/lib/format";
 import { useCompletedGuides } from "./useCompletedGuides";
 import styles from "./SetupPath.module.css";
 
@@ -11,6 +12,7 @@ type Stage = { title: string; description: string; guides: { slug: string; title
 
 /** Sıfırdan başlayan şirketin izleyeceği sıra; tamamlanan adımlar işaretli görünür. */
 export function SetupPath({ stages }: { stages: Stage[] }) {
+  const { progress: text } = useMessages("guides");
   const { completed } = useCompletedGuides();
   const steps = stages.flatMap((stage) => stage.guides);
   const done = steps.filter((step) => completed.has(step.slug)).length;
@@ -19,15 +21,13 @@ export function SetupPath({ stages }: { stages: Stage[] }) {
   return (
     <>
       <div className={styles.progress}>
-        <div className={styles.track} role="progressbar" aria-label="Kurulum ilerlemesi" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={done}>
+        <div className={styles.track} role="progressbar" aria-label={text.label} aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={done}>
           <span style={{ width: `${(done / steps.length) * 100}%` }} />
         </div>
-        <p>
-          {done ? `${steps.length} adımın ${done} tanesi tamam` : `Toplam ${steps.length} adım`}
-        </p>
+        <p>{fill(done ? text.done : text.total, { total: steps.length, done })}</p>
         {upcoming && done > 0 && (
           <Link href={routes.guide(upcoming.slug)}>
-            Devam edin: {upcoming.title}
+            {fill(text.resume, { title: upcoming.title })}
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
         )}
@@ -46,7 +46,7 @@ export function SetupPath({ stages }: { stages: Stage[] }) {
                 return (
                   <li key={guide.slug}>
                     <Link href={routes.guide(guide.slug)} className={cx(isDone && styles.done)}>
-                      <span className={styles.tick}>{isDone && <Check size={12} strokeWidth={3} aria-label="Tamamlandı" />}</span>
+                      <span className={styles.tick}>{isDone && <Check size={12} strokeWidth={3} aria-label={text.completed} />}</span>
                       {guide.title}
                     </Link>
                   </li>

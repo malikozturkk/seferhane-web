@@ -1,0 +1,41 @@
+import type { Messages } from "..";
+
+export const contact: Messages["contact"] = {
+  defaultTitle: "Let’s find the right solution together",
+  close: "Close",
+  overline: "EVERY GOOD OPERATION STARTS WITH A CONVERSATION.",
+  lead: "Let’s plan a Seferhane experience that suits your team and the way you work.",
+  name: "Your full name",
+  namePlaceholder: "Your full name",
+  email: "Your work email",
+  emailPlaceholder: "you@yourcompany.com",
+  phone: "Your phone number",
+  countryCode: "Country code",
+  company: "Company name",
+  companyPlaceholder: "Your company",
+  fleet: "Fleet size",
+  fleetSizes: {
+    small: "Up to 10 vehicles",
+    medium: "10–50 vehicles",
+    large: "50+ vehicles",
+  },
+  submit: "Send demo request",
+  submitting: "Sending…",
+  disclaimer: "Your details are used only to get in touch with you.",
+  errors: {
+    phone: "Please enter your full phone number, including the country code.",
+    invalid: "Please check the fields in the form.",
+    tooMany: "Too many attempts. Please try again in a while.",
+    alreadyRegistered: "We already have a record for this email address. Our team will be in touch with you shortly.",
+    failed: "Your request could not be sent. Please try again later.",
+    offline: "Could not connect. Check your internet connection and try again.",
+  },
+  confirmation: {
+    overline: "REQUEST RECEIVED",
+    title: "Thank you.",
+    titleWithName: "Thank you,\n{name}.",
+    text: "Your request for **{company}** has reached our team. We will contact you by phone or email as soon as possible, listen to how your operation works and set up a demo account for your company.",
+    details: "Your contact details",
+    done: "Great, thank you",
+  },
+};

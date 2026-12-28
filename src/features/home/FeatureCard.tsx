@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/Link";
 import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import { Overline } from "@/components/ui/Overline";
 import { cx } from "@/lib/format";
