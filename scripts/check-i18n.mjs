@@ -1,6 +1,6 @@
 /**
  * Akademinin bütün dillerde aynı iskeleti taşıdığını denetler: rehberler, bölümler, blok türleri, görüntüler,
- * iç bağlantılar ve tablo ölçüleri. Sözlüklerin eksiksizliğini TypeScript denetler; burada yalnızca {alan} adları karşılaştırılır.
+ * iç bağlantılar ve tablo ölçüleri; her görüntünün her dilde dosyası olduğunu da. Sözlüklerin eksiksizliğini TypeScript denetler; burada yalnızca {alan} adları karşılaştırılır.
  * Çalıştırma: npm run check:i18n
  */
 import { existsSync, statSync } from "node:fs";
@@ -24,6 +24,8 @@ registerHooks({
 
 const { defaultLocale, localeCodes } = await import(new URL("i18n/config.ts", src).href);
 const { messages } = await import(new URL("i18n/messages/index.ts", src).href);
+const { getShot } = await import(new URL("content/academy/getShot.ts", src).href);
+const { shots } = await import(new URL("content/academy/shots.ts", src).href);
 const { getAcademy } = await import(new URL("content/academy/index.ts", src).href);
 
 const problems = [];
@@ -71,6 +73,10 @@ for (const locale of localeCodes) {
   const academy = getAcademy(locale);
   for (const text of textsOf(academy.categories)) {
     if ((text.match(/\*\*/g) ?? []).length % 2) report(locale, `kapanmamış ** → ${text.slice(0, 80)}`);
+  }
+  for (const name of Object.keys(shots[locale])) {
+    const { src: file } = getShot(locale, name);
+    if (!existsSync(fileURLToPath(new URL(`../public${file}`, src)))) report(locale, `görüntü yok → public${file}`);
   }
   if (locale === defaultLocale) continue;
 

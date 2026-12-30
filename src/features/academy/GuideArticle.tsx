@@ -7,7 +7,6 @@ import { fill, formatDate } from "@/lib/format";
 import { CompleteGuide } from "./CompleteGuide";
 import { GuideBlocks } from "./GuideBlocks";
 import { GuideToc } from "./GuideToc";
-import { PanelLanguageNote } from "./PanelLanguageNote";
 import { RichText } from "./RichText";
 import styles from "./GuideArticle.module.css";
 
@@ -40,7 +39,6 @@ export async function GuideArticle({ guide }: { guide: PlacedGuide }) {
             {fill(text.readingTime, { minutes: readingMinutes(guide) })} <span aria-hidden="true">·</span>{" "}
             {fill(text.updated, { date: formatDate(guidesUpdatedAt, locale) })}
           </p>
-          <PanelLanguageNote />
         </header>
 
         <section className={styles.summary} aria-label={text.summary}>
@@ -108,7 +106,7 @@ export async function GuideArticle({ guide }: { guide: PlacedGuide }) {
         {guide.sections.map((section) => (
           <section key={section.id} className={styles.section}>
             <h2 id={section.id}>{section.title}</h2>
-            <GuideBlocks blocks={section.blocks} text={text} />
+            <GuideBlocks blocks={section.blocks} locale={locale} text={text} />
           </section>
         ))}
 

@@ -4,7 +4,7 @@ import { tr } from "./tr";
 import type { AcademyContent, Block, Guide, GuideCategory } from "./types";
 
 /** Metinlerin panelle son karşılaştırıldığı gün. */
-export const guidesUpdatedAt = "2026-12-28";
+export const guidesUpdatedAt = "2026-12-30";
 
 export type PlacedGuide = Guide & { category: Pick<GuideCategory, "id" | "title"> };
 

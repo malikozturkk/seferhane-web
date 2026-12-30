@@ -3,20 +3,19 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { Maximize2, X } from "lucide-react";
-import { shots, type ShotName } from "@/content/academy/shots";
+import type { ShotImage } from "@/content/academy/getShot";
 import { useMessages } from "@/i18n/client";
 import { cx, fill } from "@/lib/format";
 import styles from "./Shot.module.css";
 
-type ShotProps = { name: ShotName; alt: string };
+type ShotProps = { image: ShotImage; alt: string };
 
 /** Panel görüntüsü; basınca gerçek boyutunda açılır. */
-export function Shot({ name, alt }: ShotProps) {
+export function Shot({ image, alt }: ShotProps) {
   const { shot: text } = useMessages("guides");
   const [zoomed, setZoomed] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [width, height] = shots[name];
-  const src = `/academy/${name}.webp`;
+  const { src, width, height } = image;
   const close = () => setZoomed(false);
 
   useEffect(() => {

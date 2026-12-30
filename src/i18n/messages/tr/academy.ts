@@ -4,8 +4,6 @@ export const academy = {
   metaDescription:
     "Seferhane panelinin adım adım kullanım rehberi: kurulum, sefer, belge, filo, müşteri, fatura ve raporlar; gerçek ekran görüntüleriyle.",
   guideMetaTitle: "{title} · Akademi",
-  /** Panel bu dilde değilse okuyucuya not; Türkçede boştur. */
-  panelLanguageNote: "",
   hero: {
     label: "Seferhane Akademi",
     title: "Seferhane’yi adım adım öğrenin.",

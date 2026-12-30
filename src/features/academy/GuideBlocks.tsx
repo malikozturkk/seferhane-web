@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Info, Lightbulb, TriangleAlert } from "lucide-react";
+import { getShot } from "@/content/academy/getShot";
 import type { Block } from "@/content/academy/types";
+import type { Locale } from "@/i18n/config";
 import type { Messages } from "@/i18n/messages";
 import { cx, fill } from "@/lib/format";
 import { RichText } from "./RichText";
@@ -26,7 +28,9 @@ function Callout({ tone, label, children }: CalloutProps) {
   );
 }
 
-function BlockView({ block, text }: { block: Block; text: ArticleText }): ReactNode {
+type BlockViewProps = { block: Block; locale: Locale; text: ArticleText };
+
+function BlockView({ block, locale, text }: BlockViewProps): ReactNode {
   if ("p" in block) {
     return (
       <p>
@@ -59,12 +63,12 @@ function BlockView({ block, text }: { block: Block; text: ArticleText }): ReactN
       </ul>
     );
   }
-  if ("shot" in block) return <Shot name={block.shot} alt={block.alt} />;
+  if ("shot" in block) return <Shot image={getShot(locale, block.shot)} alt={block.alt} />;
   if ("phones" in block) {
     return (
       <div className={styles.phones}>
         {block.phones.map((phone) => (
-          <Shot key={phone.shot} name={phone.shot} alt={phone.alt} />
+          <Shot key={phone.shot} image={getShot(locale, phone.shot)} alt={phone.alt} />
         ))}
       </div>
     );
@@ -109,11 +113,13 @@ function BlockView({ block, text }: { block: Block; text: ArticleText }): ReactN
   );
 }
 
-export function GuideBlocks({ blocks, text }: { blocks: Block[]; text: ArticleText }) {
+type GuideBlocksProps = { blocks: Block[]; locale: Locale; text: ArticleText };
+
+export function GuideBlocks({ blocks, locale, text }: GuideBlocksProps) {
   return (
     <div className={styles.blocks}>
       {blocks.map((block, i) => (
-        <BlockView key={i} block={block} text={text} />
+        <BlockView key={i} block={block} locale={locale} text={text} />
       ))}
     </div>
   );

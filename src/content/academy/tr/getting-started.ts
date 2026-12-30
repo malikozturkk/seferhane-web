@@ -199,13 +199,22 @@ export const gettingStarted: GuideCategory = {
           title: "Şifrenizi yenileyin veya değiştirin",
           blocks: [
             { list: ["**Unuttuysanız:** giriş ekranındaki **Şifremi unuttum** bağlantısına basın, e-postanıza gelen bağlantıdan yeni şifre belirleyin.", "**Değiştirmek isterseniz:** sağ üstteki kullanıcı menüsünden **Şifre değiştir**’i seçin."] },
-            { shot: "user-menu", alt: "Kullanıcı menüsü: Hesap & ayarlar, Müşteri portalı, Şifre değiştir, Uygulama hakkında, Çıkış yap" },
+            { shot: "user-menu", alt: "Kullanıcı menüsü: Hesap & ayarlar, Müşteri portalı, Panel dili, Şifre değiştir, Uygulama hakkında, Çıkış yap" },
             { tip: "Ortak bir bilgisayarda çalışıyorsanız işiniz bitince **Çıkış yap**’ı seçin; bütün çalışma alanlarındaki oturumunuz birlikte kapanır." },
+          ],
+        },
+        {
+          id: "dil",
+          title: "Panel dilini değiştirin",
+          blocks: [
+            { steps: ["Sağ üstteki kullanıcı menüsünden **Panel dili**’ni seçin. Ayarları görebiliyorsanız **Ayarlar & kullanıcılar › Dil** sekmesi de aynı işi yapar.", "**Türkçe** veya **English** seçeneğini işaretleyin.", "**Dili değiştir** düğmesine basın; sayfa seçtiğiniz dilde yeniden açılır."] },
+            { shot: "settings-language", alt: "Ayarlar sayfasındaki Dil sekmesi: Türkçe ve English seçenekleri, Dili değiştir düğmesi" },
+            { info: "Dil yalnızca size aittir: ekibinizdeki diğer kişilerin paneli değişmez. Seçiminiz hesabınızda saklanır, başka bir bilgisayardan girdiğinizde de geçerlidir. Panelin size gönderdiği e-postalar da bu dilde gelir." },
           ],
         },
       ],
       related: ["navigation", "setup-users"],
-      keywords: "login parola şifremi unuttum davetiye hesap açma çalışma alanı",
+      keywords: "login parola şifremi unuttum davetiye hesap açma çalışma alanı dil ingilizce english türkçe language",
     },
     {
       slug: "navigation",

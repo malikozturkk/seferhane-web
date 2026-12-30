@@ -4,18 +4,16 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { routes } from "@/config/site";
 import { getAcademy } from "@/content/academy";
-import { shots } from "@/content/academy/shots";
+import { getShot } from "@/content/academy/getShot";
 import { getLocale, getMessages } from "@/i18n/server";
 import { fill } from "@/lib/format";
 import { HeroSearch } from "./HeroSearch";
-import { PanelLanguageNote } from "./PanelLanguageNote";
 import styles from "./AcademyHero.module.css";
-
-const [width, height] = shots.dashboard;
 
 export async function AcademyHero() {
   const { hero: text } = (await getMessages()).academy;
-  const { guides, categories } = getAcademy(await getLocale());
+  const locale = await getLocale();
+  const { guides, categories } = getAcademy(locale);
 
   return (
     <section className={styles.hero}>
@@ -24,7 +22,6 @@ export async function AcademyHero() {
           <p className={styles.label}>{text.label}</p>
           <h1 className={styles.title}>{text.title}</h1>
           <p className={styles.lead}>{text.lead}</p>
-          <PanelLanguageNote />
           <HeroSearch />
           <div className={styles.actions}>
             <ButtonLink href={routes.guide("step-by-step-setup")}>
@@ -37,7 +34,7 @@ export async function AcademyHero() {
           </div>
         </div>
         <div className={styles.visual} aria-hidden="true">
-          <Image src="/academy/dashboard.webp" alt="" width={width} height={height} unoptimized loading="eager" />
+          <Image {...getShot(locale, "dashboard")} alt="" unoptimized loading="eager" />
         </div>
       </Container>
     </section>

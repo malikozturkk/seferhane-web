@@ -9,7 +9,7 @@ export const home: Messages["home"] = {
     action: "Move your operation forward",
     contactTitle: "Let’s talk about your operation",
     secondary: "Explore the product",
-    assurances: ["Live in 1–2 weeks", "One connected operation", "Turkish-language panel"],
+    assurances: ["Live in 1–2 weeks", "One connected operation", "English and Turkish interface"],
     visualLabel: "YOUR OPERATION, ON TRACK.",
     delivered: "Delivery completed.",
     deliveredText: "POD added to the trip file.",

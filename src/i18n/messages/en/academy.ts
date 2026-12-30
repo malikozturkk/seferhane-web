@@ -5,8 +5,6 @@ export const academy: Messages["academy"] = {
   metaDescription:
     "Step-by-step user guide to the Seferhane panel: setup, trips, documents, fleet, customers, invoices and reports, with real screenshots.",
   guideMetaTitle: "{title} · Academy",
-  panelLanguageNote:
-    "The Seferhane panel is currently in Turkish, and so are the screenshots. Button and menu names appear in bold exactly as you see them on screen, with the English meaning next to them.",
   hero: {
     label: "Seferhane Academy",
     title: "Learn Seferhane step by step.",

@@ -12,23 +12,23 @@ export const portal: GuideCategory = {
       purpose: "Lets your customers answer “where is my load?” and “can you send the delivery note?” by themselves.",
       when: ["When you want to give access to a customer you work with regularly", "When the contact person on the customer’s side changes"],
       who: "Company administrator",
-      place: "Ayarlar & kullanıcılar › Kullanıcılar & roller (Settings & users › Users & roles)",
+      place: "Settings & users › Users & roles",
       plan: "external",
       sections: [
         {
           id: "davet",
           title: "Invite the customer representative",
           blocks: [
-            { steps: ["Click **Kullanıcı davet et** (Invite user).", "Enter the representative’s email address.", "Choose **Dış kullanıcı** (External user) as the role (**Rol**).", "Select the company in the **Bağlı müşteri** (Linked customer) field that appears.", "Click **Davet oluştur** (Create invitation)."] },
-            { shot: "user-invite-external", alt: "Inviting an external user: email, the Dış kullanıcı (External user) role and the linked customer" },
-            { warning: "Choose the **Bağlı müşteri** (Linked customer) carefully. The user sees all trips and documents of the company you select." },
+            { steps: ["Click **Invite user**.", "Enter the representative’s email address.", "Choose **External user** as the role (**Role**).", "Select the company in the **Linked customer** field that appears.", "Click **Create invitation**."] },
+            { shot: "user-invite-external", alt: "Inviting an external user: email, the External user role and the linked customer" },
+            { warning: "Choose the **Linked customer** carefully. The user sees all trips and documents of the company you select." },
           ],
         },
         {
           id: "izleme",
           title: "See who has access",
           blocks: [
-            { p: "The **Yönetim › Müşteri portalı** (Management › Customer portal) page lists the portal users and the companies they are linked to. To end access, use **Pasifleştir** (Deactivate) on the person’s row under **Kullanıcılar & roller** (Users & roles)." },
+            { p: "The **Management › Customer portal** page lists the portal users and the companies they are linked to. To end access, use **Deactivate** on the person’s row under **Users & roles**." },
             { shot: "portal-panel", alt: "Customer portal page: document request link and portal users" },
             { info: "Portal users are free and do not count towards your office users." },
           ],
@@ -69,14 +69,14 @@ export const portal: GuideCategory = {
           title: "Quotes",
           blocks: [
             { p: "A customer who is signed in to the portal accepts a quote right here, or rejects it and gives a reason. The answer reaches your panel as a notification." },
-            { shot: "portal-quotes", alt: "Quotes in the portal: the Kabul et (Accept) and Reddet (Reject) buttons for a quote awaiting an answer" },
+            { shot: "portal-quotes", alt: "Quotes in the portal: the Accept and Decline buttons for a quote awaiting an answer" },
           ],
         },
         {
           id: "rapor-sikayet",
           title: "Service reports and complaints",
           blocks: [
-            { p: "**Hizmet raporları** (Service reports) shows the number of trips and on-time deliveries month by month. A problem reported under **Şikâyetlerim** (My complaints) opens as a [claims & complaints](claims) file on your side." },
+            { p: "**Service reports** shows the number of trips and on-time deliveries month by month. A problem reported under **My complaints** opens as a [claims & complaints](claims) file on your side." },
             { shot: "portal-reports", alt: "Monthly service reports in the portal" },
             { shot: "portal-complaint-add", alt: "New complaint window in the portal: related trip and description" },
           ],
@@ -99,14 +99,14 @@ export const portal: GuideCategory = {
       purpose: "Lets the person who holds a missing document upload it without signing in or registering.",
       when: ["When the proof of delivery is still with the customer or the recipient", "When the customer has no portal account", "When you collect the last document holding up an invoice"],
       who: "Manager and Company administrator; uploaded documents are approved by those with document approval permission",
-      place: "Yönetim › Müşteri portalı › Evrak isteme bağlantısı (Management › Customer portal › Document request link)",
+      place: "Management › Customer portal › Document request link",
       plan: "external",
       sections: [
         {
           id: "olusturun",
           title: "Create and send the link",
           blocks: [
-            { steps: ["Select the trip from the **Evrakı eksik sefer** (Trip with missing documents) list.", "Choose how long the link is valid (**Geçerlilik**): 3, 7, 14 or 30 days.", "Click **Bağlantı oluştur** (Create link).", "Send the address with **Kopyala** (Copy) or **WhatsApp ile gönder** (Send with WhatsApp)."] },
+            { steps: ["Select the trip from the **Trip with missing documents** list.", "Choose how long the link is valid (**Validity**): 3, 7, 14 or 30 days.", "Click **Create link**.", "Send the address with **Copy** or **Send with WhatsApp**."] },
             { shot: "evrak-link-new", alt: "Document request link created: the address with Copy and Send with WhatsApp buttons" },
             { warning: "For security reasons the address of the link is shown only once. If you lose it, cancel the link and create a new one." },
           ],
@@ -123,8 +123,8 @@ export const portal: GuideCategory = {
           id: "onay",
           title: "Approve the documents you receive",
           blocks: [
-            { p: "An uploaded document arrives on the **Belge & uyum › Onay bekleyenler** (Documents & compliance › Awaiting approval) tab. When you approve it, it goes into the trip file. See [Approving documents](document-compliance#onaylayin)." },
-            { p: "The link closes by itself when the last requested document arrives or when it expires. To close it earlier, click **İptal et** (Cancel)." },
+            { p: "An uploaded document arrives on the **Documents & compliance › Awaiting approval** tab. When you approve it, it goes into the trip file. See [Approving documents](document-compliance#onaylayin)." },
+            { p: "The link closes by itself when the last requested document arrives or when it expires. To close it earlier, click **Cancel**." },
           ],
         },
       ],

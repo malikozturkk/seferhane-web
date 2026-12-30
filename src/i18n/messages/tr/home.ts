@@ -7,7 +7,7 @@ export const home = {
     action: "Operasyonunuzu ileri taşıyın",
     contactTitle: "Operasyonunuzu birlikte konuşalım",
     secondary: "Ürünü keşfedin",
-    assurances: ["1–2 haftada canlıya geçiş", "Tek, bağlı operasyon", "Türkçe arayüz"],
+    assurances: ["1–2 haftada canlıya geçiş", "Tek, bağlı operasyon", "Türkçe ve İngilizce arayüz"],
     visualLabel: "OPERASYONUNUZ, YOLUNDA.",
     delivered: "Teslimat tamamlandı.",
     deliveredText: "POD, operasyon dosyasına eklendi.",

@@ -5,12 +5,10 @@ import { Container } from "@/components/ui/Container";
 import { FormattedText } from "@/components/ui/FormattedText";
 import { Overline } from "@/components/ui/Overline";
 import { routes } from "@/config/site";
-import { shots } from "@/content/academy/shots";
+import { getShot } from "@/content/academy/getShot";
 import { Link } from "@/i18n/Link";
-import { getMessages } from "@/i18n/server";
+import { getLocale, getMessages } from "@/i18n/server";
 import styles from "./AcademyTeaser.module.css";
-
-const [width, height] = shots["planning-week"];
 
 export async function AcademyTeaser() {
   const { academy: text } = (await getMessages()).home;
@@ -33,7 +31,7 @@ export async function AcademyTeaser() {
         </div>
         <Link href={routes.guide("step-by-step-setup")} className={styles.card}>
           <span className={styles.art}>
-            <Image src="/academy/planning-week.webp" alt="" width={width} height={height} unoptimized />
+            <Image {...getShot(await getLocale(), "planning-week")} alt="" unoptimized />
           </span>
           <div className={styles.cardBody}>
             <span className={styles.cardLabel}>{text.cardLabel}</span>

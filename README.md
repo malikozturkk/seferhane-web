@@ -62,7 +62,7 @@ beslenir. Bugün Türkçe (varsayılan, öneksiz) ve İngilizce (`/en`) var.
 - **Adresler:** sayfalar `app/[lang]/` altındadır; öneksiz adresleri `next.config.ts` varsayılan dile bağlar.
 
 **Dil eklemek:** `config.ts` içindeki `locales` listesine dili yazın, `messages/<dil>/` ve `content/academy/<dil>/` klasörlerini
-çevirip `messages/index.ts` ile `content/academy/index.ts` içine ekleyin. TypeScript ve `npm run check:i18n` eksikleri gösterir.
+çevirip `messages/index.ts` ile `content/academy/index.ts` içine ekleyin, panelin o dildeki görüntülerini çekin. TypeScript ve `npm run check:i18n` eksikleri gösterir.
 
 ## Akademi
 
@@ -72,14 +72,16 @@ Panelin kullanım kılavuzu. Rehberler `src/content/academy/<dil>/` altında, he
 **Rehber eklemek:** ilgili kategori dosyasına bir `Guide` ekleyin (`types.ts` alanları anlatır). Dosyadaki sıra, menüdeki ve
 "Sıradaki" bağlantısındaki sıradır. Metinlerde `**kalın**`, `[yazı](rehber)` ve `[yazı](rehber#bolum)` kullanılabilir.
 Yeni kurulum adımıysa `<dil>/index.ts` içindeki `setupStages` listesine de yazın. Rehberi bütün dillerde ekleyin: adresler, bölüm
-kimlikleri, blok sırası ve görüntüler her dilde aynıdır (`npm run check:i18n`).
+kimlikleri, blok sırası ve görüntü adları her dilde aynıdır (`npm run check:i18n`).
 
-**İngilizce rehberler:** panel yalnızca Türkçe olduğu için düğme ve menü adları ekrandaki gibi kalın ve Türkçe yazılır, İngilizcesi
-parantezle verilir: `**Yeni sefer** (New trip)`. Panel çok dilli olunca adlar ve görüntüler de çevrilecek.
+**Çevrilen rehberler:** panel de aynı dilde kullanıldığı için düğme ve menü adları panelin o dildeki sözlüğünde geçtiği gibi yazılır
+(`seferhane-fe/src/i18n/<dil>/`): `**Yeni sefer**` → `**New trip**`.
 
-**Görüntü eklemek:** panelin iki kat çözünürlüklü görüntüsünü `public/academy/<ad>.webp` olarak koyun, ekrandaki (yarı) boyutunu
-`src/content/academy/shots.ts` içine yazın ve rehberde `{ shot: "<ad>", alt: "…" }` ile kullanın. Görüntülerde gerçek müşteri
-verisi bulunmaz; hepsi örnek "Academy" şirketinden alınmıştır.
+**Görüntü eklemek:** panelin iki kat çözünürlüklü görüntüsü her dil için ayrı alınır: `public/academy/<ad>.webp`, öteki dillerde
+`public/academy/<dil>/<ad>.webp`. Ekrandaki (yarı) boyutları `src/content/academy/shots.ts` içindedir; ikisini de
+`../academy-cekim/export.mjs` üretir. Rehberde `{ shot: "<ad>", alt: "…" }` ile kullanılır; başka bir sayfada `getShot(dil, "<ad>")`
+okuyucunun dilindeki görüntüyü verir. Dosyası eksik görüntüyü `npm run check:i18n` bildirir. Görüntülerde gerçek müşteri verisi
+bulunmaz; hepsi örnek "Academy" şirketinden alınmıştır.
 
 **Panel değişince:** ilgili rehberin metnini bütün dillerde ve görüntüsünü yenileyin, `index.ts` içindeki `guidesUpdatedAt` tarihini güncelleyin.
 
